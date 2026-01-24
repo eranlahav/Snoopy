@@ -142,12 +142,82 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| ENG-01 | Phase 1 | Pending |
+| ENG-02 | Phase 1 | Pending |
+| ENG-03 | Phase 1 | Pending |
+| ENG-04 | Phase 1 | Pending |
+| RND-01 | Phase 1 | Pending |
+| RND-02 | Phase 1 | Pending |
+| RND-03 | Phase 1 | Pending |
+| RND-04 | Phase 1 | Pending |
+| RND-05 | Phase 2 | Pending |
+| RND-06 | Phase 1 | Pending |
+| PLR-01 | Phase 2 | Pending |
+| PLR-02 | Phase 2 | Pending |
+| PLR-03 | Phase 2 | Pending |
+| PLR-04 | Phase 2 | Pending |
+| PLR-05 | Phase 2 | Pending |
+| PLR-06 | Phase 2 | Pending |
+| COL-01 | Phase 3 | Pending |
+| COL-02 | Phase 2 | Pending |
+| COL-03 | Phase 3 | Pending |
+| COL-04 | Phase 3 | Pending |
+| COL-05 | Phase 6 | Pending |
+| LVL-01 | Phase 3 | Pending |
+| LVL-02 | Phase 3 | Pending |
+| LVL-03 | Phase 3 | Pending |
+| LVL-04 | Phase 3 | Pending |
+| LVL-05 | Phase 3 | Pending |
+| LVL-06 | Phase 3 | Pending |
+| LVL-07 | Phase 6 | Pending |
+| LVL-08 | Phase 6 | Pending |
+| LVL-09 | Phase 6 | Pending |
+| LVL-10 | Phase 6 | Pending |
+| LVL-11 | Phase 6 | Pending |
+| LVL-12 | Phase 6 | Pending |
+| LVL-13 | Phase 6 | Pending |
+| LVL-14 | Phase 7 | Pending |
+| LVL-15 | Phase 7 | Pending |
+| LVL-16 | Phase 7 | Pending |
+| LVL-17 | Phase 7 | Pending |
+| LVL-18 | Phase 7 | Pending |
+| LVL-19 | Phase 7 | Pending |
+| LVL-20 | Phase 4 | Pending |
+| ENT-01 | Phase 6 | Pending |
+| ENT-02 | Phase 6 | Pending |
+| ENT-03 | Phase 6 | Pending |
+| ENT-04 | Phase 6 | Pending |
+| ENT-05 | Phase 6 | Pending |
+| ENT-06 | Phase 6 | Pending |
+| ENT-07 | Phase 3 | Pending |
+| GS-01 | Phase 4 | Pending |
+| GS-02 | Phase 4 | Pending |
+| GS-03 | Phase 4 | Pending |
+| GS-04 | Phase 4 | Pending |
+| GS-05 | Phase 4 | Pending |
+| GS-06 | Phase 4 | Pending |
+| GS-07 | Phase 4 | Pending |
+| LOOP-01 | Phase 7 | Pending |
+| LOOP-02 | Phase 7 | Pending |
+| LOOP-03 | Phase 7 | Pending |
+| LOOP-04 | Phase 7 | Pending |
+| AUD-01 | Phase 5 | Pending |
+| AUD-02 | Phase 5 | Pending |
+| AUD-03 | Phase 5 | Pending |
+| AUD-04 | Phase 5 | Pending |
+| AUD-05 | Phase 5 | Pending |
+| AUD-06 | Phase 5 | Pending |
+| QOL-01 | Phase 7 | Pending |
+| QOL-02 | Phase 7 | Pending |
+| QOL-03 | Phase 7 | Pending |
+| QOL-04 | Phase 7 | Pending |
+| QOL-05 | Phase 7 | Pending |
 
 **Coverage:**
 - v1 requirements: 64 total
-- Mapped to phases: 0
-- Unmapped: 64 ⚠️
+- Mapped to phases: 64
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-01-24*
-*Last updated: 2026-01-24 after initial definition*
+*Last updated: 2026-01-24 after roadmap creation*

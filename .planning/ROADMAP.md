@@ -1,0 +1,164 @@
+# Roadmap: Snoopy C64 Game Recreation
+
+## Overview
+
+This roadmap delivers a faithful web-based recreation of the 1984 C64 Snoopy platformer. The structure prioritizes establishing authentic "feel" (rendering, physics) before content implementation, ensuring all 20 levels build on a proven foundation. Each phase delivers something coherent and verifiable, with the core gameplay loop playable by Phase 4.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Core Engine + Pixel-Perfect Rendering** - Canvas foundation with correct scaling and game loop
+- [ ] **Phase 2: Player Physics + Stiff Controls** - Snoopy movement that matches original feel
+- [ ] **Phase 3: Level System + Static Hazards** - JSON-driven levels with basic collision
+- [ ] **Phase 4: Game State + Core Loop** - Lives, progression, death mechanics
+- [ ] **Phase 5: Audio System** - Music and sound effects
+- [ ] **Phase 6: Complex Entities** - Moving hazards, elevators, lasers, platforms
+- [ ] **Phase 7: All 20 Levels + Polish** - Complete content, special effects, QoL features
+
+## Phase Details
+
+### Phase 1: Core Engine + Pixel-Perfect Rendering
+**Goal**: Establish the visual and timing foundation that all gameplay builds upon
+**Depends on**: Nothing (first phase)
+**Requirements**: ENG-01, ENG-02, ENG-03, ENG-04, RND-01, RND-02, RND-03, RND-04, RND-06
+**Success Criteria** (what must be TRUE):
+  1. Game canvas displays at 1024x768 with crisp, non-blurry pixels
+  2. A test sprite renders with visible individual pixels (no smoothing artifacts)
+  3. Game loop runs at stable 60fps as shown by frame counter
+  4. Arrow keys register input with no perceptible lag
+  5. Background shows correct C64 cyan color with black top bar
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+- [ ] 01-03: TBD
+
+### Phase 2: Player Physics + Stiff Controls
+**Goal**: Implement Snoopy's movement that matches the original's unforgiving feel
+**Depends on**: Phase 1
+**Requirements**: PLR-01, PLR-02, PLR-03, PLR-04, PLR-05, PLR-06, COL-02, RND-05
+**Success Criteria** (what must be TRUE):
+  1. Snoopy walks left/right at consistent speed with shuffling animation
+  2. Jump commits to fixed arc - pressing opposite direction mid-jump has no effect
+  3. Snoopy lands on floor and cannot fall through solid ground
+  4. Death animation plays when triggered (freeze, flash, flip sequence)
+  5. Physics feels "stiff" not "smooth" - immediate response, no acceleration curves
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
+- [ ] 02-03: TBD
+
+### Phase 3: Level System + Static Hazards
+**Goal**: Data-driven level loading with basic hazard collision
+**Depends on**: Phase 2
+**Requirements**: LVL-01, LVL-02, LVL-03, LVL-04, LVL-05, LVL-06, ENT-07, COL-01, COL-03, COL-04
+**Success Criteria** (what must be TRUE):
+  1. Level 1 loads from JSON and displays correct pit layout
+  2. Snoopy dies instantly when touching spike or skull hazards
+  3. Snoopy dies when falling into pits
+  4. Reaching right edge of level loads next level
+  5. First 5 levels are playable from start to finish
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+- [ ] 03-03: TBD
+
+### Phase 4: Game State + Core Loop
+**Goal**: Complete core gameplay loop with lives, death, and game over
+**Depends on**: Phase 3
+**Requirements**: GS-01, GS-02, GS-03, GS-04, GS-05, GS-06, GS-07, LVL-20
+**Success Criteria** (what must be TRUE):
+  1. Player starts with 3 lives shown in top bar
+  2. Death instantly resets level (hard cut, no fade) and decrements lives
+  3. Zero lives triggers game over and returns to title screen
+  4. Level name displays in top bar with typing effect between levels
+  5. Score updates and displays correctly in top bar
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+- [ ] 04-03: TBD
+
+### Phase 5: Audio System
+**Goal**: Authentic chiptune music and sound effects
+**Depends on**: Phase 1 (can develop in parallel with Phases 3-4)
+**Requirements**: AUD-01, AUD-02, AUD-03, AUD-04, AUD-05, AUD-06
+**Success Criteria** (what must be TRUE):
+  1. "The Entertainer" plays on continuous loop during gameplay
+  2. Music continues through death sequence (does NOT restart)
+  3. Jump produces rising "bloop" sound effect
+  4. Death produces harsh buzz/crunch sound
+  5. First user click/keypress enables audio (handles autoplay policy)
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: TBD
+- [ ] 05-02: TBD
+
+### Phase 6: Complex Entities
+**Goal**: Moving hazards, timed elements, and interactive platforms
+**Depends on**: Phase 3
+**Requirements**: ENT-01, ENT-02, ENT-03, ENT-04, ENT-05, ENT-06, COL-05, LVL-07, LVL-08, LVL-09, LVL-10, LVL-11, LVL-12
+**Success Criteria** (what must be TRUE):
+  1. Moving spikes travel back and forth at correct speed (ping-pong)
+  2. Elevator rises when Snoopy touches it, holds at top, then falls
+  3. Lasers toggle on/off with visible beam matching collision box
+  4. Snoopy inherits velocity when standing on moving platforms
+  5. Levels 6-12 are playable with all entity types working
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+- [ ] 06-02: TBD
+- [ ] 06-03: TBD
+
+### Phase 7: All 20 Levels + Polish
+**Goal**: Complete game content with special effects and quality-of-life features
+**Depends on**: Phase 4, Phase 5, Phase 6
+**Requirements**: LVL-13, LVL-14, LVL-15, LVL-16, LVL-17, LVL-18, LVL-19, LOOP-01, LOOP-02, LOOP-03, LOOP-04, QOL-01, QOL-02, QOL-03, QOL-04, QOL-05
+**Success Criteria** (what must be TRUE):
+  1. All 20 levels playable from start to finish
+  2. Level 13 has invisible hazards (collision without visible sprite)
+  3. Level 19 hides Snoopy sprite (player controls invisible character)
+  4. Level 20 uses dark background palette
+  5. After completing level 20, "WELL DONE" displays and game restarts at level 1 with 10% speed increase
+  6. Pause (P), mute (M), fullscreen (F) work correctly
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+- [ ] 07-02: TBD
+- [ ] 07-03: TBD
+- [ ] 07-04: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
+
+Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Core Engine + Pixel-Perfect Rendering | 0/3 | Not started | - |
+| 2. Player Physics + Stiff Controls | 0/3 | Not started | - |
+| 3. Level System + Static Hazards | 0/3 | Not started | - |
+| 4. Game State + Core Loop | 0/3 | Not started | - |
+| 5. Audio System | 0/2 | Not started | - |
+| 6. Complex Entities | 0/3 | Not started | - |
+| 7. All 20 Levels + Polish | 0/4 | Not started | - |
+
+---
+*Roadmap created: 2026-01-24*
+*Total requirements: 64 | Phases: 7 | Target depth: standard*
