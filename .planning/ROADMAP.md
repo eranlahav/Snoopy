@@ -32,12 +32,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Game loop runs at stable 60fps as shown by frame counter
   4. Arrow keys register input with no perceptible lag
   5. Background shows correct C64 cyan color with black top bar
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md - Project setup + dual-canvas pixel-perfect renderer
+- [ ] 01-02-PLAN.md - Fixed timestep game loop + keyboard input polling
+- [ ] 01-03-PLAN.md - Test sprite + human verification
 
 ### Phase 2: Player Physics + Stiff Controls
 **Goal**: Implement Snoopy's movement that matches the original's unforgiving feel
@@ -151,7 +151,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Engine + Pixel-Perfect Rendering | 0/3 | Not started | - |
+| 1. Core Engine + Pixel-Perfect Rendering | 0/3 | Planned | - |
 | 2. Player Physics + Stiff Controls | 0/3 | Not started | - |
 | 3. Level System + Static Hazards | 0/3 | Not started | - |
 | 4. Game State + Core Loop | 0/3 | Not started | - |
@@ -161,4 +161,5 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 
 ---
 *Roadmap created: 2026-01-24*
+*Phase 1 planned: 2026-01-24*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
