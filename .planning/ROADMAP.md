@@ -49,12 +49,12 @@ Plans:
   3. Snoopy lands on floor and cannot fall through solid ground
   4. Death animation plays when triggered (freeze, flash, flip sequence)
   5. Physics feels "stiff" not "smooth" - immediate response, no acceleration curves
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md - Player state machine + physics foundation
+- [ ] 02-02-PLAN.md - Sprite rendering from bitmask data
+- [ ] 02-03-PLAN.md - Ground collision + death animation + verification
 
 ### Phase 3: Level System + Static Hazards
 **Goal**: Data-driven level loading with basic hazard collision
@@ -152,7 +152,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Engine + Pixel-Perfect Rendering | 3/3 | Complete | 2026-01-25 |
-| 2. Player Physics + Stiff Controls | 0/3 | Not started | - |
+| 2. Player Physics + Stiff Controls | 0/3 | Planned | - |
 | 3. Level System + Static Hazards | 0/3 | Not started | - |
 | 4. Game State + Core Loop | 0/3 | Not started | - |
 | 5. Audio System | 0/2 | Not started | - |
@@ -163,4 +163,5 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Roadmap created: 2026-01-24*
 *Phase 1 planned: 2026-01-24*
 *Phase 1 complete: 2026-01-25*
+*Phase 2 planned: 2026-01-25*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
