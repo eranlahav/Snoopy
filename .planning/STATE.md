@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 
 ## Current Position
 
-Phase: 5 of 7 (Audio System) - COMPLETE
-Plan: 2 of 2 in current phase
-Status: Ready for Phase 6
-Last activity: 2026-01-25 - Phase 5 verified and complete
+Phase: 6 of 7 (Complex Entities) - In Progress
+Plan: 1 of 6 in current phase
+Status: Plan 06-01 complete
+Last activity: 2026-01-25 - Completed 06-01-PLAN.md
 
-Progress: [██████████████████████████████] 80%
+Progress: [██████████████████████████████░░░░] 81%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
-- Average duration: 3.7 min
-- Total execution time: 66 min
+- Total plans completed: 17
+- Average duration: 3.6 min
+- Total execution time: 69 min
 
 **By Phase:**
 
@@ -32,9 +32,10 @@ Progress: [███████████████████████
 | 3. Level System | 5/5 | 18 min | 3.6 min |
 | 4. Game State + Core Loop | 3/3 | 11 min | 3.7 min |
 | 5. Audio System | 2/2 | 7 min | 3.5 min |
+| 6. Complex Entities | 1/6 | 3 min | 3.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-05 (2 min), 04-01 (2 min), 04-02 (4 min), 05-01 (4 min), 05-02 (3 min)
+- Last 5 plans: 04-01 (2 min), 04-02 (4 min), 05-01 (4 min), 05-02 (3 min), 06-01 (3 min)
 - Trend: Consistently fast execution
 
 *Updated after each plan completion*
@@ -91,6 +92,10 @@ Recent decisions affecting current work:
 - [05-02]: Music volume 0.25 (lower than SFX) for mix balance
 - [05-02]: No stop method - music NEVER stops during gameplay (fire-and-forget)
 - [05-02]: Schedule 100ms ahead for gapless playback
+- [06-01]: DynamicEntity stores initialX/initialY for reset() functionality
+- [06-01]: DynamicEntity getBounds() is concrete (same for all entities)
+- [06-01]: MovingSpike speed is per-frame (not dt-based) for C64 feel
+- [06-01]: Reuse existing SPIKE sprite for MovingSpike - no new art needed
 
 ### Pending Todos
 
@@ -102,9 +107,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25T10:35:00Z
-Stopped at: Completed 05-02-PLAN.md (Music Player)
+Last session: 2026-01-25T15:08:06Z
+Stopped at: Completed 06-01-PLAN.md (Dynamic Entity Foundation)
 Resume file: None
 
 ---
-*Next action: /gsd:plan-phase 6 (Complex Entities)*
+*Next action: Execute 06-02-PLAN.md (Elevator + Laser entities)*
