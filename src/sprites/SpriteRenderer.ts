@@ -181,12 +181,14 @@ export function getPlayerSprite(
  * @param sprite ImageData to render
  * @param x X position (will be floored for pixel-perfect)
  * @param y Y position (will be floored for pixel-perfect)
+ * @param flipped Whether to flip sprite vertically (upside-down for death)
  */
 export function renderSprite(
   ctx: CanvasRenderingContext2D,
   sprite: ImageData | null,
   x: number,
-  y: number
+  y: number,
+  flipped: boolean = false
 ): void {
   if (!sprite || !tempCanvas || !tempCtx) return;
 
@@ -196,7 +198,19 @@ export function renderSprite(
   // Put ImageData onto temp canvas
   tempCtx.putImageData(sprite, 0, 0);
 
-  // Draw temp canvas onto main canvas with proper compositing
   // Math.floor ensures pixel-perfect positioning
-  ctx.drawImage(tempCanvas, Math.floor(x), Math.floor(y));
+  const floorX = Math.floor(x);
+  const floorY = Math.floor(y);
+
+  if (flipped) {
+    // Flip vertically for death animation (upside-down)
+    ctx.save();
+    ctx.translate(floorX + SPRITE_CONFIG.width / 2, floorY + SPRITE_CONFIG.height / 2);
+    ctx.scale(1, -1);
+    ctx.drawImage(tempCanvas, -SPRITE_CONFIG.width / 2, -SPRITE_CONFIG.height / 2);
+    ctx.restore();
+  } else {
+    // Draw temp canvas onto main canvas with proper compositing
+    ctx.drawImage(tempCanvas, floorX, floorY);
+  }
 }

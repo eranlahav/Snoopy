@@ -77,15 +77,23 @@ function render(): void {
 
   const ctx = renderer.ctx;
 
-  // Draw player sprite
-  const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
-  renderSprite(ctx, sprite, player.x, player.y);
+  // Draw player sprite (if visible - handles flash effect)
+  if (player.isVisible()) {
+    const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
+    renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
+  }
 
   // Draw debug info in top bar
   ctx.fillStyle = C64_COLORS.WHITE;
   ctx.font = '8px monospace';
   ctx.fillText(`FPS: ${gameLoop.currentFps}`, 270, 10);
-  ctx.fillText(`State: ${player.state}`, 5, 10);
+
+  // Show death state info during death sequence
+  if (player.state === PlayerState.DEAD) {
+    ctx.fillText(`State: DEAD (sequence...)`, 5, 10);
+  } else {
+    ctx.fillText(`State: ${player.state}`, 5, 10);
+  }
   ctx.fillText(`X:${Math.floor(player.x)} Y:${Math.floor(player.y)}`, 100, 10);
 
   renderer.present();
@@ -95,5 +103,5 @@ const gameLoop = new GameLoop(update, render);
 gameLoop.start();
 
 console.log('Snoopy C64 Recreation - Phase 2');
-console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
+console.log('Arrow keys/WASD: Move | Space/Up/W: Jump | D: Test death');
 console.log('Physics: GRAVITY=' + PHYSICS.GRAVITY + ' JUMP=' + PHYSICS.JUMP_FORCE + ' WALK=' + PHYSICS.WALK_SPEED);
