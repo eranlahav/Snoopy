@@ -102,11 +102,11 @@ Plans:
   3. Jump produces rising "bloop" sound effect
   4. Death produces harsh buzz/crunch sound
   5. First user click/keypress enables audio (handles autoplay policy)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md - AudioManager singleton + sound effects (jump, walk, death)
+- [ ] 05-02-PLAN.md - MusicPlayer + game integration + verification
 
 ### Phase 6: Complex Entities
 **Goal**: Moving hazards, timed elements, and interactive platforms
@@ -157,7 +157,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | 2. Player Physics + Stiff Controls | 3/3 | Complete | 2026-01-25 |
 | 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
 | 4. Game State + Core Loop | 3/3 | Complete | 2026-01-25 |
-| 5. Audio System | 0/2 | Not started | - |
+| 5. Audio System | 0/2 | Planned | - |
 | 6. Complex Entities | 0/3 | Not started | - |
 | 7. All 20 Levels + Polish | 0/4 | Not started | - |
 
@@ -170,4 +170,6 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Phase 3 planned: 2026-01-25*
 *Phase 3 complete: 2026-01-25*
 *Phase 4 planned: 2026-01-25*
+*Phase 4 complete: 2026-01-25*
+*Phase 5 planned: 2026-01-25*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
