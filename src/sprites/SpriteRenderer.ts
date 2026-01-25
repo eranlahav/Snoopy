@@ -14,6 +14,11 @@ import {
   SNOOPY_DEAD,
   SPRITE_CONFIG,
 } from './SnoopySprites';
+import {
+  SPIKE_SPRITE,
+  SKULL_SPRITE,
+  HAZARD_CONFIG
+} from './HazardSprites';
 import { PlayerState } from '../types';
 
 // Sprite cache for pre-converted ImageData
@@ -38,16 +43,19 @@ function parseColor(hex: string): { r: number; g: number; b: number } {
 
 /**
  * Convert a bitmask array to ImageData
- * @param bitmask Array of 16 strings, each 16 chars of '0' or '1'
+ * @param bitmask Array of strings, each string is a row of '0' or '1'
  * @param color Hex color string (e.g., '#FFFFFF')
  * @param ctx Canvas context for creating ImageData
+ * @param width Sprite width (default: 16)
+ * @param height Sprite height (default: 16)
  */
 export function createSpriteFromBitmask(
   bitmask: string[],
   color: string,
-  ctx: CanvasRenderingContext2D
+  ctx: CanvasRenderingContext2D,
+  width: number = SPRITE_CONFIG.width,
+  height: number = SPRITE_CONFIG.height
 ): ImageData {
-  const { width, height } = SPRITE_CONFIG;
   const imageData = ctx.createImageData(width, height);
   const { r, g, b } = parseColor(color);
 
@@ -213,4 +221,61 @@ export function renderSprite(
     // Draw temp canvas onto main canvas with proper compositing
     ctx.drawImage(tempCanvas, floorX, floorY);
   }
+}
+
+/**
+ * Initialize hazard sprite cache
+ * Call this once after initSpriteCache with the game canvas context
+ */
+export function initHazardCache(ctx: CanvasRenderingContext2D): void {
+  const color = '#FFFFFF';  // White sprites (can be colored differently if needed)
+
+  // Create spike sprite (16x8)
+  const spikeSprite = createSpriteFromBitmask(
+    SPIKE_SPRITE,
+    color,
+    ctx,
+    HAZARD_CONFIG.spike.width,
+    HAZARD_CONFIG.spike.height
+  );
+  spriteCache.set('SPIKE', spikeSprite);
+
+  // Create skull sprite (16x16)
+  const skullSprite = createSpriteFromBitmask(
+    SKULL_SPRITE,
+    color,
+    ctx,
+    HAZARD_CONFIG.skull.width,
+    HAZARD_CONFIG.skull.height
+  );
+  spriteCache.set('SKULL', skullSprite);
+
+  // Note: Pillars are rendered as fillRect, no bitmap needed
+}
+
+/**
+ * Get a hazard sprite by type
+ * @param type Hazard type ('SPIKE' or 'SKULL')
+ */
+export function getHazardSprite(type: string): ImageData | null {
+  return spriteCache.get(type) || null;
+}
+
+/**
+ * Render a pillar (solid black rectangle)
+ * @param ctx Canvas context
+ * @param x X position
+ * @param y Y position
+ * @param width Pillar width
+ * @param height Pillar height
+ */
+export function renderPillar(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number
+): void {
+  ctx.fillStyle = '#000000';  // Black pillars
+  ctx.fillRect(Math.floor(x), Math.floor(y), width, height);
 }
