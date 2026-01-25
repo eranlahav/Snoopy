@@ -2,21 +2,28 @@ import './style.css';
 import { Renderer } from './engine/Renderer';
 import { GameLoop } from './engine/GameLoop';
 import { Input } from './engine/Input';
-import { SCREEN, C64_COLORS, PHYSICS } from './constants';
+import { SCREEN, PHYSICS, C64_COLORS } from './constants';
 import { Player } from './entities/Player';
+import { initSpriteCache, getPlayerSprite, renderSprite } from './sprites/SpriteRenderer';
 
 const renderer = new Renderer('game');
 const input = new Input();
+
+// Initialize sprite cache (must happen after renderer is created)
+initSpriteCache(renderer.ctx);
 
 // Create player at starting position
 // Place on ground (GROUND_Y - sprite height for feet on ground)
 const player = new Player(20, SCREEN.GROUND_Y - 16);
 
-function update(_dt: number): void {
+function update(dt: number): void {
   const currentInput = input.poll();
 
   // Update player physics and state
   player.update(currentInput);
+
+  // Update animation (facing direction, walk frame cycling)
+  player.updateAnimation(dt);
 
   // Simple ground collision (will be enhanced in 02-03)
   // For now, just snap to ground if below it
@@ -38,15 +45,9 @@ function render(): void {
 
   const ctx = renderer.ctx;
 
-  // Draw player as white rectangle (sprite rendering in 02-02)
-  // Use Math.floor for pixel-perfect positioning
-  ctx.fillStyle = C64_COLORS.WHITE;
-  ctx.fillRect(
-    Math.floor(player.x),
-    Math.floor(player.y),
-    player.width,
-    player.height
-  );
+  // Draw player sprite
+  const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
+  renderSprite(ctx, sprite, player.x, player.y);
 
   // Draw debug info in top bar
   ctx.fillStyle = C64_COLORS.WHITE;

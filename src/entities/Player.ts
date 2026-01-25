@@ -1,5 +1,6 @@
 import { PlayerState, InputState } from '../types';
 import { PHYSICS } from '../constants';
+import { SPRITE_CONFIG } from '../sprites/SnoopySprites';
 
 export class Player {
   // Position
@@ -21,9 +22,19 @@ export class Player {
   readonly width: number = 16;
   readonly height: number = 16;
 
+  // Animation state
+  facingRight: boolean = true;
+  private walkAnimTimer: number = 0;
+  private _walkFrame: number = 0;
+
   constructor(x: number, y: number) {
     this.x = x;
     this.y = y;
+  }
+
+  // Getter for walk animation frame (0 or 1)
+  get walkFrame(): number {
+    return this._walkFrame;
   }
 
   update(input: InputState): void {
@@ -102,6 +113,35 @@ export class Player {
     }
   }
 
+  /**
+   * Update animation state based on movement
+   * @param dt Delta time in milliseconds
+   */
+  updateAnimation(dt: number): void {
+    // Update facing direction only when grounded (preserve air direction)
+    if (this.isGrounded) {
+      if (this.velocityX > 0) {
+        this.facingRight = true;
+      } else if (this.velocityX < 0) {
+        this.facingRight = false;
+      }
+      // When velocityX is 0, keep current facing direction
+    }
+
+    // Cycle walk animation when walking
+    if (this.state === PlayerState.WALK) {
+      this.walkAnimTimer += dt;
+      if (this.walkAnimTimer >= SPRITE_CONFIG.walkFrameDuration) {
+        this.walkAnimTimer -= SPRITE_CONFIG.walkFrameDuration;
+        this._walkFrame = this._walkFrame === 0 ? 1 : 0;
+      }
+    } else {
+      // Reset animation when not walking
+      this.walkAnimTimer = 0;
+      this._walkFrame = 0;
+    }
+  }
+
   // Called by collision system when landing
   land(groundY: number): void {
     this.y = groundY - this.height;  // Snap feet to ground
@@ -129,6 +169,10 @@ export class Player {
     this.lockedVelocityX = 0;
     this.isGrounded = true;
     this.state = PlayerState.IDLE;
+    // Reset animation state
+    this.facingRight = true;
+    this.walkAnimTimer = 0;
+    this._walkFrame = 0;
   }
 
   // For collision detection
