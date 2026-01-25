@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 6 of 7 (Complex Entities) - In Progress
-Plan: 1 of 6 in current phase
-Status: Plan 06-01 complete
-Last activity: 2026-01-25 - Completed 06-01-PLAN.md
+Plan: 2 of 6 in current phase
+Status: Plan 06-02 complete
+Last activity: 2026-01-25 - Completed 06-02-PLAN.md
 
-Progress: [██████████████████████████████░░░░] 81%
+Progress: [███████████████████████████████░░░] 86%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 17
-- Average duration: 3.6 min
-- Total execution time: 69 min
+- Total plans completed: 18
+- Average duration: 3.5 min
+- Total execution time: 71 min
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [███████████████████████
 | 3. Level System | 5/5 | 18 min | 3.6 min |
 | 4. Game State + Core Loop | 3/3 | 11 min | 3.7 min |
 | 5. Audio System | 2/2 | 7 min | 3.5 min |
-| 6. Complex Entities | 1/6 | 3 min | 3.0 min |
+| 6. Complex Entities | 2/6 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2 min), 04-02 (4 min), 05-01 (4 min), 05-02 (3 min), 06-01 (3 min)
+- Last 5 plans: 04-02 (4 min), 05-01 (4 min), 05-02 (3 min), 06-01 (3 min), 06-02 (2 min)
 - Trend: Consistently fast execution
 
 *Updated after each plan completion*
@@ -96,6 +96,9 @@ Recent decisions affecting current work:
 - [06-01]: DynamicEntity getBounds() is concrete (same for all entities)
 - [06-01]: MovingSpike speed is per-frame (not dt-based) for C64 feel
 - [06-01]: Reuse existing SPIKE sprite for MovingSpike - no new art needed
+- [06-02]: Velocity tracked as frame-to-frame position difference for player inheritance
+- [06-02]: MovingPlatform isLethal() returns false - safe to stand on
+- [06-02]: Default 48x10 dimensions for log-like platform appearance
 
 ### Pending Todos
 
@@ -107,9 +110,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25T15:08:06Z
-Stopped at: Completed 06-01-PLAN.md (Dynamic Entity Foundation)
+Last session: 2026-01-25T15:14:45Z
+Stopped at: Completed 06-02-PLAN.md (MovingPlatform)
 Resume file: None
 
 ---
-*Next action: Execute 06-02-PLAN.md (Elevator + Laser entities)*
+*Next action: Execute 06-03-PLAN.md (Elevator entity)*
