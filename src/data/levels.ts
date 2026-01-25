@@ -44,10 +44,8 @@ export const LEVELS: Level[] = [
     name: 'GOOD LUCK SNOOPY',
     hint: 'Moving triangle',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
-    // NOTE: Level 4 has MOVING_SPIKE - handled in Phase 6
-    // For Phase 3, place static spike at typical start position
     entities: [
-      { type: 'SPIKE', x: 100 }
+      { type: 'MOVING_SPIKE', x: 80, startX: 60, endX: 240, speed: 1.5 }
     ]
   },
   {
@@ -60,6 +58,77 @@ export const LEVELS: Level[] = [
       { type: 'SKULL', x: 140 },
       { type: 'SKULL', x: 200 },
       { type: 'SKULL', x: 260 }
+    ]
+  },
+  // ===== LEVELS 6-12: Dynamic Entities (Phase 6) =====
+  {
+    id: 6,
+    name: "IT'S POSSIBLE SNOOPY",
+    hint: 'Jump over the logs',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'MOVING_PLATFORM', x: 50, y: 120, width: 48, height: 10, startX: 0, endX: 280, speed: 2, direction: 'horizontal' },
+      { type: 'MOVING_PLATFORM', x: 180, y: 100, width: 48, height: 10, startX: 0, endX: 280, speed: 3, direction: 'horizontal' }
+    ]
+  },
+  {
+    id: 7,
+    name: 'UP YOU GO SNOOPY',
+    hint: 'Wait for the lift',
+    layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
+    entities: [
+      { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.5 }
+    ]
+  },
+  {
+    id: 8,
+    name: 'YOU CAN DO IT',
+    hint: 'Ride the platforms',
+    layout: [1, 1, 0, 0, 0, 0, 0, 0, 1, 1],
+    entities: [
+      { type: 'MOVING_PLATFORM', x: 64, y: 130, width: 48, height: 10, startX: 64, endX: 200, speed: 1.5, direction: 'horizontal' },
+      { type: 'MOVING_PLATFORM', x: 150, y: 100, width: 48, height: 10, startX: 100, endX: 230, speed: 2, direction: 'horizontal' }
+    ]
+  },
+  {
+    id: 9,
+    name: 'LASERS',
+    hint: 'Wait for the flash',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'LASER_BEAM', x: 100, interval: 3000, activeDuration: 1000 },
+      { type: 'LASER_BEAM', x: 200, interval: 3000, activeDuration: 1000 }
+    ]
+  },
+  {
+    id: 10,
+    name: 'MORE LASERS',
+    hint: 'Faster timing',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'LASER_BEAM', x: 80, interval: 2000, activeDuration: 800 },
+      { type: 'LASER_BEAM', x: 150, interval: 2500, activeDuration: 700 },
+      { type: 'LASER_BEAM', x: 220, interval: 2000, activeDuration: 800 }
+    ]
+  },
+  {
+    id: 11,
+    name: "IT'S EASY",
+    hint: 'Wait for the gate',
+    layout: [1, 1, 1, 3, 3, 3, 1, 1, 1, 1],
+    entities: [
+      { type: 'MOVING_GATE', x: 96, startY: 80, endY: 20, width: 16, height: 70, speed: 0.8 }
+    ]
+  },
+  {
+    id: 12,
+    name: 'GOOD DOG SNOOPY',
+    hint: 'Watch the sky',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'FALLING_OBJECT', x: 80, spawnInterval: 2500, fallSpeed: 3 },
+      { type: 'FALLING_OBJECT', x: 160, spawnInterval: 1800, fallSpeed: 4 },
+      { type: 'FALLING_OBJECT', x: 240, spawnInterval: 3000, fallSpeed: 3 }
     ]
   }
 ];

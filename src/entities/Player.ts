@@ -297,4 +297,9 @@ export class Player {
   get centerX(): number {
     return this.x + this.width / 2;
   }
+
+  // For platform collision (need to know if player is falling)
+  getVelocityY(): number {
+    return this.velocityY;
+  }
 }

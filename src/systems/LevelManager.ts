@@ -5,17 +5,59 @@
  * and provides floor collision queries.
  */
 
-import { Level, EntityDef } from '../types';
+import { Level, EntityDef, DynamicEntityType } from '../types';
 import { LEVELS } from '../data/levels';
 import { SCREEN } from '../constants';
 import { isOverPit, isOnSolidGround } from './CollisionSystem';
+import { DynamicEntity } from '../entities/DynamicEntity';
+import { MovingSpike } from '../entities/MovingSpike';
+import { MovingPlatform } from '../entities/MovingPlatform';
+import { Elevator } from '../entities/Elevator';
+import { LaserBeam } from '../entities/LaserBeam';
+import { MovingGate } from '../entities/MovingGate';
+import { FallingObject } from '../entities/FallingObject';
 
 export class LevelManager {
   private levels: Level[];
   private currentIndex: number = 0;
+  private dynamicEntities: DynamicEntity[] = [];
 
   constructor() {
     this.levels = LEVELS;
+  }
+
+  // ============ Dynamic Entity Factory ============
+
+  /**
+   * Create dynamic entity instances from entity definitions
+   * @param entities Entity definitions from level data
+   */
+  private createDynamicEntities(entities: EntityDef[]): DynamicEntity[] {
+    const dynamicTypes: DynamicEntityType[] = [
+      'MOVING_SPIKE', 'ELEVATOR', 'LASER_BEAM',
+      'MOVING_PLATFORM', 'FALLING_OBJECT', 'MOVING_GATE'
+    ];
+
+    return entities
+      .filter(def => dynamicTypes.includes(def.type as DynamicEntityType))
+      .map(def => {
+        switch (def.type) {
+          case 'MOVING_SPIKE':
+            return new MovingSpike(def);
+          case 'MOVING_PLATFORM':
+            return new MovingPlatform(def);
+          case 'ELEVATOR':
+            return new Elevator(def);
+          case 'LASER_BEAM':
+            return new LaserBeam(def);
+          case 'MOVING_GATE':
+            return new MovingGate(def);
+          case 'FALLING_OBJECT':
+            return new FallingObject(def);
+          default:
+            throw new Error(`Unknown dynamic entity type: ${def.type}`);
+        }
+      });
   }
 
   /**
@@ -29,7 +71,12 @@ export class LevelManager {
       if (index < 0) index += this.levels.length;
     }
     this.currentIndex = index;
+
+    // Create dynamic entities for this level
+    this.dynamicEntities = this.createDynamicEntities(this.currentLevel.entities);
+
     console.log(`Loaded level ${this.currentLevel.id}: ${this.currentLevel.name}`);
+    console.log(`  Dynamic entities: ${this.dynamicEntities.length}`);
   }
 
   /**
@@ -139,16 +186,36 @@ export class LevelManager {
     return playerX + playerWidth >= SCREEN.GAME_WIDTH;
   }
 
+  // ============ Dynamic Entity Management ============
+
+  /**
+   * Update all dynamic entities
+   * @param dt Delta time in milliseconds
+   */
+  updateEntities(dt: number): void {
+    for (const entity of this.dynamicEntities) {
+      entity.update(dt);
+    }
+  }
+
+  /**
+   * Get all dynamic entities for collision and rendering
+   */
+  getDynamicEntities(): DynamicEntity[] {
+    return this.dynamicEntities;
+  }
+
   // ============ Level Reload/Utility ============
 
   /**
    * Reload current level (for death reset)
-   * Keeps the same level index, refreshes entity state
-   * Hook for Phase 6+ when entities need state reset on death
+   * Keeps the same level index, resets all entity states
    */
   reloadCurrentLevel(): void {
-    // Just log for now - level data doesn't change
-    // This hook exists for future entity state reset
+    // Reset all dynamic entities to initial state
+    for (const entity of this.dynamicEntities) {
+      entity.reset();
+    }
     console.log(`Reloading level ${this.currentLevel.id}: ${this.currentLevel.name}`);
   }
 

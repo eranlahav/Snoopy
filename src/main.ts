@@ -9,6 +9,9 @@ import { initSpriteCache, initHazardCache, getPlayerSprite, renderSprite } from 
 import { LevelManager } from './systems/LevelManager';
 import { StaticHazard, createHazardsFromLevel } from './entities/StaticHazard';
 import { checkAABB, Bounds } from './systems/CollisionSystem';
+import { MovingPlatform } from './entities/MovingPlatform';
+import { Elevator } from './entities/Elevator';
+import { MovingGate } from './entities/MovingGate';
 import { GameStateManager } from './systems/GameStateManager';
 import { renderHUD, renderGameOver } from './ui/HUD';
 import { AudioManager } from './audio/AudioManager';
@@ -215,6 +218,7 @@ function update(dt: number): void {
       }
 
       // Lives remaining - instant hard cut reset
+      levelManager.reloadCurrentLevel();  // Reset entity states
       player.reset(STARTING_X, STARTING_Y);
     }
     return;
@@ -228,8 +232,57 @@ function update(dt: number): void {
   // Update animation (facing direction, walk frame cycling)
   player.updateAnimation(dt);
 
-  // Floor collision
-  if (player.bottom >= SCREEN.GROUND_Y) {
+  // Update dynamic entities
+  levelManager.updateEntities(dt);
+
+  // Platform/Elevator collision - check if player is standing on one
+  const dynamicEntities = levelManager.getDynamicEntities();
+  let onPlatform = false;
+
+  for (const entity of dynamicEntities) {
+    if (entity instanceof MovingPlatform || entity instanceof Elevator) {
+      // Check if player feet are at platform top
+      const platformTop = entity.y;
+      const playerBottom = player.y + player.height;
+      const playerCenterX = player.x + player.width / 2;
+
+      // Player must be:
+      // 1. Moving downward or stationary (velocityY >= 0)
+      // 2. Feet within a few pixels of platform top
+      // 3. Horizontally overlapping the platform
+      if (
+        player.getVelocityY() >= 0 &&
+        playerBottom >= platformTop &&
+        playerBottom <= platformTop + 8 &&  // Landing tolerance
+        playerCenterX >= entity.x &&
+        playerCenterX <= entity.x + entity.width
+      ) {
+        // Snap player to platform
+        player.y = platformTop - player.height;
+        player.land(platformTop + player.height);  // This resets velocityY
+
+        // Inherit horizontal velocity from platform
+        if (entity instanceof MovingPlatform) {
+          player.x += entity.getVelocityX();
+        }
+
+        // Inherit vertical velocity (for falling platforms/elevators)
+        if (entity instanceof Elevator) {
+          player.y += entity.getVelocityY();
+          // Trigger elevator when player stands on it
+          entity.trigger();
+        } else if (entity instanceof MovingPlatform) {
+          player.y += entity.getVelocityY();
+        }
+
+        onPlatform = true;
+        break;  // Only stand on one platform at a time
+      }
+    }
+  }
+
+  // Floor collision (only if not on a platform)
+  if (!onPlatform && player.bottom >= SCREEN.GROUND_Y) {
     const floorCheck = levelManager.checkFloorCollision(
       player.x,
       player.width,
@@ -259,6 +312,31 @@ function update(dt: number): void {
     if (checkAABB(playerBounds, hazard.getBounds())) {
       triggerDeath();
       return;
+    }
+  }
+
+  // Dynamic entity hazard collision (lethal entities)
+  for (const entity of dynamicEntities) {
+    if (entity.isLethal() && checkAABB(playerBounds, entity.getBounds())) {
+      triggerDeath();
+      return;
+    }
+  }
+
+  // MovingGate collision (blocks but doesn't kill)
+  for (const entity of dynamicEntities) {
+    if (entity instanceof MovingGate) {
+      const gateBounds = entity.getBounds();
+      if (checkAABB(playerBounds, gateBounds)) {
+        // Push player out of gate (to the left side)
+        if (player.x + player.width / 2 < entity.x + entity.width / 2) {
+          // Player is on the left side - push left
+          player.x = entity.x - player.width;
+        } else {
+          // Player is on the right side - push right
+          player.x = entity.x + entity.width;
+        }
+      }
     }
   }
 
@@ -325,6 +403,12 @@ function render(): void {
     hazard.render(ctx);
   }
 
+  // Draw dynamic entities
+  const dynamicEntitiesToRender = levelManager.getDynamicEntities();
+  for (const entity of dynamicEntitiesToRender) {
+    entity.render(ctx);
+  }
+
   // Draw player sprite (if visible)
   if (player.isVisible()) {
     const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
@@ -345,7 +429,7 @@ function render(): void {
 const gameLoop = new GameLoop(update, render);
 gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 5');
+console.log('Snoopy C64 Recreation - Phase 6');
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
 console.log('D: Test death | N: Skip level');
 console.log('Press any key or click to enable audio!');
