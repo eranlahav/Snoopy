@@ -138,4 +138,26 @@ export class LevelManager {
   isLevelComplete(playerX: number, playerWidth: number): boolean {
     return playerX + playerWidth >= SCREEN.GAME_WIDTH;
   }
+
+  // ============ Level Reload/Utility ============
+
+  /**
+   * Reload current level (for death reset)
+   * Keeps the same level index, refreshes entity state
+   * Hook for Phase 6+ when entities need state reset on death
+   */
+  reloadCurrentLevel(): void {
+    // Just log for now - level data doesn't change
+    // This hook exists for future entity state reset
+    console.log(`Reloading level ${this.currentLevel.id}: ${this.currentLevel.name}`);
+  }
+
+  /**
+   * Get the next level's name (for transition display)
+   * Returns current level name if at last level (will wrap)
+   */
+  getNextLevelName(): string {
+    const nextIndex = (this.currentIndex + 1) % this.levels.length;
+    return this.levels[nextIndex].name;
+  }
 }
