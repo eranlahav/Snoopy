@@ -201,12 +201,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LOOP-02 | Phase 7 | Pending |
 | LOOP-03 | Phase 7 | Pending |
 | LOOP-04 | Phase 7 | Pending |
-| AUD-01 | Phase 5 | Pending |
-| AUD-02 | Phase 5 | Pending |
-| AUD-03 | Phase 5 | Pending |
-| AUD-04 | Phase 5 | Pending |
-| AUD-05 | Phase 5 | Pending |
-| AUD-06 | Phase 5 | Pending |
+| AUD-01 | Phase 5 | Complete |
+| AUD-02 | Phase 5 | Complete |
+| AUD-03 | Phase 5 | Complete |
+| AUD-04 | Phase 5 | Complete |
+| AUD-05 | Phase 5 | Complete |
+| AUD-06 | Phase 5 | Complete |
 | QOL-01 | Phase 7 | Pending |
 | QOL-02 | Phase 7 | Pending |
 | QOL-03 | Phase 7 | Pending |
@@ -220,4 +220,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-01-24*
-*Last updated: 2026-01-25 after Phase 2 complete*
+*Last updated: 2026-01-25 after Phase 5 complete*

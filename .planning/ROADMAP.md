@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Player Physics + Stiff Controls** - Snoopy movement that matches original feel
 - [x] **Phase 3: Level System + Static Hazards** - JSON-driven levels with basic collision
 - [x] **Phase 4: Game State + Core Loop** - Lives, progression, death mechanics
-- [ ] **Phase 5: Audio System** - Music and sound effects
+- [x] **Phase 5: Audio System** - Music and sound effects
 - [ ] **Phase 6: Complex Entities** - Moving hazards, elevators, lasers, platforms
 - [ ] **Phase 7: All 20 Levels + Polish** - Complete content, special effects, QoL features
 
@@ -105,8 +105,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md - AudioManager singleton + sound effects (jump, walk, death)
-- [ ] 05-02-PLAN.md - MusicPlayer + game integration + verification
+- [x] 05-01-PLAN.md - AudioManager singleton + sound effects (jump, walk, death)
+- [x] 05-02-PLAN.md - MusicPlayer + game integration + verification
 
 ### Phase 6: Complex Entities
 **Goal**: Moving hazards, timed elements, and interactive platforms
@@ -157,7 +157,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | 2. Player Physics + Stiff Controls | 3/3 | Complete | 2026-01-25 |
 | 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
 | 4. Game State + Core Loop | 3/3 | Complete | 2026-01-25 |
-| 5. Audio System | 0/2 | Planned | - |
+| 5. Audio System | 2/2 | Complete | 2026-01-25 |
 | 6. Complex Entities | 0/3 | Not started | - |
 | 7. All 20 Levels + Polish | 0/4 | Not started | - |
 
@@ -172,4 +172,5 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Phase 4 planned: 2026-01-25*
 *Phase 4 complete: 2026-01-25*
 *Phase 5 planned: 2026-01-25*
+*Phase 5 complete: 2026-01-25*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
