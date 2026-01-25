@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 4 of 7 (Game State + Core Loop)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-01-25 - Completed 04-01-PLAN.md
+Last activity: 2026-01-25 - Completed 04-02-PLAN.md
 
-Progress: [██████████████████░░] 60%
+Progress: [█████████████████████░░] 65%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 13
 - Average duration: 3.8 min
-- Total execution time: 50 min
+- Total execution time: 54 min
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [██████████████████░░] 60%
 | 1. Core Engine | 3/3 | 20 min | 6.7 min |
 | 2. Player Physics | 3/3 | 10 min | 3.3 min |
 | 3. Level System | 5/5 | 18 min | 3.6 min |
-| 4. Game State + Core Loop | 1/3 | 2 min | 2.0 min |
+| 4. Game State + Core Loop | 2/3 | 6 min | 3.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (3 min), 03-03 (3 min), 03-04 (8 min), 03-05 (2 min), 04-01 (2 min)
+- Last 5 plans: 03-03 (3 min), 03-04 (8 min), 03-05 (2 min), 04-01 (2 min), 04-02 (4 min)
 - Trend: Consistently fast execution
 
 *Updated after each plan completion*
@@ -80,6 +80,9 @@ Recent decisions affecting current work:
 - [04-01]: GameStateManager with private fields and getters for read-only access
 - [04-01]: handleDeath() stays in PLAYING if lives > 0 (instant retry)
 - [04-01]: HUD textAlign reset to 'left' after rendering
+- [04-02]: Mode-based game loop (check gameState.mode first, return early for non-PLAYING)
+- [04-02]: Type assertion for mode check after handleDeath() due to TS control flow
+- [04-02]: Transition phases: BLACK(500ms) -> TYPING(80ms/char) -> WAIT(500ms)
 
 ### Pending Todos
 
@@ -91,9 +94,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25T09:14:07Z
-Stopped at: Completed 04-01-PLAN.md (Game State Manager + HUD)
+Last session: 2026-01-25T09:20:26Z
+Stopped at: Completed 04-02-PLAN.md (Level Transitions)
 Resume file: None
 
 ---
-*Next action: Execute 04-02-PLAN.md - Level Transitions*
+*Next action: Execute 04-03-PLAN.md - Scoring System*
