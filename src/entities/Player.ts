@@ -1,6 +1,7 @@
 import { PlayerState, InputState } from '../types';
 import { PHYSICS } from '../constants';
 import { SPRITE_CONFIG } from '../sprites/SnoopySprites';
+import { playJumpSound, playWalkSound } from '../audio/SoundEffects';
 
 // Death animation timing constants (from Game Report.md)
 const DEATH_FREEZE_DURATION = 300;   // Freeze in place (ms)
@@ -86,6 +87,7 @@ export class Player {
   }
 
   private jump(): void {
+    playJumpSound();
     // CRITICAL: Lock horizontal velocity at moment of jump
     // This prevents ALL air control - once you jump, you're committed
     this.lockedVelocityX = this.velocityX;
@@ -151,6 +153,7 @@ export class Player {
       if (this.walkAnimTimer >= SPRITE_CONFIG.walkFrameDuration) {
         this.walkAnimTimer -= SPRITE_CONFIG.walkFrameDuration;
         this._walkFrame = this._walkFrame === 0 ? 1 : 0;
+        playWalkSound();  // Trigger on frame change
       }
     } else {
       // Reset animation when not walking

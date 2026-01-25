@@ -11,6 +11,8 @@ import { StaticHazard, createHazardsFromLevel } from './entities/StaticHazard';
 import { checkAABB, Bounds } from './systems/CollisionSystem';
 import { GameStateManager } from './systems/GameStateManager';
 import { renderHUD, renderGameOver } from './ui/HUD';
+import { AudioManager } from './audio/AudioManager';
+import { playDeathSound } from './audio/SoundEffects';
 
 const renderer = new Renderer('game');
 const input = new Input();
@@ -25,6 +27,16 @@ let hazards: StaticHazard[] = [];
 
 // Game state manager
 const gameState = new GameStateManager();
+
+// Audio initialization flag
+let audioInitialized = false;
+
+async function initAudio(): Promise<void> {
+  if (audioInitialized) return;
+  await AudioManager.getInstance().initialize();
+  audioInitialized = true;
+  console.log('Audio system initialized');
+}
 
 // Transition state
 interface TransitionState {
@@ -123,11 +135,15 @@ loadCurrentLevel();
 
 // Death handling
 function triggerDeath(): void {
+  playDeathSound();
   player.die();
 }
 
 // Key handlers
-document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', async (e) => {
+  // Initialize audio on first key press
+  await initAudio();
+
   // Game over - space to restart
   if (gameState.mode === GameMode.GAME_OVER && e.code === 'Space') {
     gameState.reset();
@@ -151,6 +167,9 @@ document.addEventListener('keydown', (e) => {
     player.reset(STARTING_X, STARTING_Y);
   }
 });
+
+// Click handler for audio init (some users click first)
+document.addEventListener('click', initAudio);
 
 function update(dt: number): void {
   // Sync level number to game state
