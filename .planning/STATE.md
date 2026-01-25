@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 6 of 7 (Complex Entities) - In Progress
-Plan: 3 of 7 in current phase
-Status: Plan 06-03 complete
-Last activity: 2026-01-25 - Completed 06-03-PLAN.md
+Plan: 4 of 7 in current phase
+Status: Plan 06-04 complete
+Last activity: 2026-01-25 - Completed 06-04-PLAN.md
 
-Progress: [████████████████████████████████░░░] 86%
+Progress: [████████████████████████████████░░░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 19
+- Total plans completed: 20
 - Average duration: 3.4 min
-- Total execution time: 73 min
+- Total execution time: 74 min
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [███████████████████████
 | 3. Level System | 5/5 | 18 min | 3.6 min |
 | 4. Game State + Core Loop | 3/3 | 11 min | 3.7 min |
 | 5. Audio System | 2/2 | 7 min | 3.5 min |
-| 6. Complex Entities | 3/7 | 7 min | 2.3 min |
+| 6. Complex Entities | 4/7 | 8 min | 2.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-01 (4 min), 05-02 (3 min), 06-01 (3 min), 06-02 (2 min), 06-03 (2 min)
+- Last 5 plans: 05-02 (3 min), 06-01 (3 min), 06-02 (2 min), 06-03 (2 min), 06-04 (1 min)
 - Trend: Consistently fast execution
 
 *Updated after each plan completion*
@@ -102,6 +102,9 @@ Recent decisions affecting current work:
 - [06-03]: Per-frame speed for Elevator (1.5 px/frame) for C64 feel
 - [06-03]: Velocity calculated from position delta for accuracy
 - [06-03]: Green/yellow indicator dots for elevator state visibility
+- [06-04]: WARNING_DURATION=500ms for player reaction time before laser activation
+- [06-04]: Beam active during LAST activeDuration ms of each interval (not first)
+- [06-04]: Semi-transparent warning flash (globalAlpha=0.5) at 100ms toggle
 
 ### Pending Todos
 
@@ -113,9 +116,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25T15:14:45Z
-Stopped at: Completed 06-03-PLAN.md (Elevator Entity)
+Last session: 2026-01-25T15:13:22Z
+Stopped at: Completed 06-04-PLAN.md (LaserBeam with timed activation)
 Resume file: None
 
 ---
-*Next action: Execute 06-04-PLAN.md (LaserBeam entity)*
+*Next action: Execute 06-05-PLAN.md (FallingObject entity)*
