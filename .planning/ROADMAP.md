@@ -85,12 +85,12 @@ Plans:
   3. Zero lives triggers game over and returns to title screen
   4. Level name displays in top bar with typing effect between levels
   5. Score updates and displays correctly in top bar
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md - GameStateManager class + types + HUD rendering
+- [ ] 04-02-PLAN.md - Death/reset/game-over flow + level transitions
+- [ ] 04-03-PLAN.md - Human verification checkpoint
 
 ### Phase 5: Audio System
 **Goal**: Authentic chiptune music and sound effects
@@ -156,7 +156,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | 1. Core Engine + Pixel-Perfect Rendering | 3/3 | Complete | 2026-01-25 |
 | 2. Player Physics + Stiff Controls | 3/3 | Complete | 2026-01-25 |
 | 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
-| 4. Game State + Core Loop | 0/3 | Not started | - |
+| 4. Game State + Core Loop | 0/3 | Planned | - |
 | 5. Audio System | 0/2 | Not started | - |
 | 6. Complex Entities | 0/3 | Not started | - |
 | 7. All 20 Levels + Polish | 0/4 | Not started | - |
@@ -169,4 +169,5 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Phase 2 complete: 2026-01-25*
 *Phase 3 planned: 2026-01-25*
 *Phase 3 complete: 2026-01-25*
+*Phase 4 planned: 2026-01-25*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
