@@ -5,7 +5,8 @@ export const SCREEN = {
   TOP_BAR_HEIGHT: 15,
   SCALE: 3,
   DISPLAY_WIDTH: 960,
-  DISPLAY_HEIGHT: 600
+  DISPLAY_HEIGHT: 600,
+  DEATH_ZONE_Y: 180
 } as const;
 
 export const C64_COLORS = {
@@ -21,4 +22,10 @@ export const TIMING = {
   PHYSICS_HZ: 60,
   PHYSICS_DT: 1000 / 60,
   MAX_FRAME_TIME: 200
+} as const;
+
+export const PHYSICS = {
+  GRAVITY: 0.8,
+  JUMP_FORCE: -10.0,
+  WALK_SPEED: 2.0
 } as const;

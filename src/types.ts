@@ -7,3 +7,11 @@ export interface InputState {
   right: boolean;
   jump: boolean;
 }
+
+export enum PlayerState {
+  IDLE = 'IDLE',
+  WALK = 'WALK',
+  JUMP = 'JUMP',
+  FALL = 'FALL',
+  DEAD = 'DEAD'
+}
