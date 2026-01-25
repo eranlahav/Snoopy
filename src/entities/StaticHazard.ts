@@ -5,7 +5,7 @@
  * collision detection, and can render itself.
  */
 
-import { EntityDef, HazardType } from '../types';
+import { EntityDef, HazardType, DynamicEntityType } from '../types';
 import { SCREEN } from '../constants';
 import { HAZARD_CONFIG } from '../sprites/HazardSprites';
 import { Bounds } from '../systems/CollisionSystem';
@@ -19,12 +19,16 @@ export class StaticHazard {
   readonly height: number;
 
   constructor(def: EntityDef) {
-    // Only static hazards allowed (not MOVING_SPIKE)
-    if (def.type === 'MOVING_SPIKE') {
-      throw new Error('StaticHazard cannot be created from MOVING_SPIKE');
+    // Only static hazards allowed (not dynamic entity types)
+    const dynamicTypes: DynamicEntityType[] = [
+      'MOVING_SPIKE', 'ELEVATOR', 'LASER_BEAM',
+      'MOVING_PLATFORM', 'FALLING_OBJECT', 'MOVING_GATE'
+    ];
+    if (dynamicTypes.includes(def.type as DynamicEntityType)) {
+      throw new Error(`StaticHazard cannot be created from dynamic entity type: ${def.type}`);
     }
 
-    this.type = def.type;
+    this.type = def.type as HazardType;
     this.x = def.x;
 
     // Set dimensions based on type
@@ -100,10 +104,14 @@ export class StaticHazard {
 
 /**
  * Factory function to create hazards from level entity definitions
- * Filters out MOVING_SPIKE (handled in Phase 6)
+ * Filters out dynamic entity types (handled in Phase 6)
  */
 export function createHazardsFromLevel(entities: EntityDef[]): StaticHazard[] {
+  const dynamicTypes: DynamicEntityType[] = [
+    'MOVING_SPIKE', 'ELEVATOR', 'LASER_BEAM',
+    'MOVING_PLATFORM', 'FALLING_OBJECT', 'MOVING_GATE'
+  ];
   return entities
-    .filter(def => def.type !== 'MOVING_SPIKE')
+    .filter(def => !dynamicTypes.includes(def.type as DynamicEntityType))
     .map(def => new StaticHazard(def));
 }

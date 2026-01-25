@@ -24,7 +24,17 @@ export enum PlayerState {
 
 // Entity types for level objects
 export type HazardType = 'SPIKE' | 'SKULL' | 'PILLAR';
-export type EntityType = HazardType | 'MOVING_SPIKE';  // MOVING_SPIKE for Phase 6
+
+// Dynamic entity types (Phase 6)
+export type DynamicEntityType =
+  | 'MOVING_SPIKE'
+  | 'ELEVATOR'
+  | 'LASER_BEAM'
+  | 'MOVING_PLATFORM'
+  | 'FALLING_OBJECT'
+  | 'MOVING_GATE';
+
+export type EntityType = HazardType | DynamicEntityType;
 
 // Entity definition in level data
 export interface EntityDef {
@@ -34,6 +44,17 @@ export interface EntityDef {
   width?: number;       // For pillars (default 16)
   height?: number;      // For pillars (variable height)
   from?: 'TOP' | 'BOTTOM';  // For pillars - where they extend from
+  // Dynamic entity properties (Phase 6)
+  startX?: number;          // Movement range start
+  endX?: number;            // Movement range end
+  startY?: number;          // Vertical range start
+  endY?: number;            // Vertical range end
+  speed?: number;           // Movement speed (pixels per frame)
+  interval?: number;        // Cycle time (ms) for timed entities
+  activeDuration?: number;  // Active time (ms) for lasers
+  direction?: 'horizontal' | 'vertical';
+  spawnInterval?: number;   // For falling objects
+  fallSpeed?: number;       // For falling objects
 }
 
 // Level definition
