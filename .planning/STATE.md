@@ -9,28 +9,29 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 
 ## Current Position
 
-Phase: 1 of 7 (Core Engine + Pixel-Perfect Rendering) - COMPLETE
-Plan: 3 of 3 in current phase
-Status: Phase complete
-Last activity: 2026-01-25 - Completed 01-03-PLAN.md
+Phase: 2 of 7 (Player Physics + Platforming)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-01-25 - Completed 02-01-PLAN.md
 
-Progress: [███░░░░░░░] 15%
+Progress: [████░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 6.7 min
-- Total execution time: 20 min
+- Total plans completed: 4
+- Average duration: 5.5 min
+- Total execution time: 22 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Core Engine | 3/3 | 20 min | 6.7 min |
+| 2. Player Physics | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (8 min), 01-02 (7 min), 01-03 (5 min)
+- Last 5 plans: 01-01 (8 min), 01-02 (7 min), 01-03 (5 min), 02-01 (2 min)
 - Trend: Improving execution speed
 
 *Updated after each plan completion*
@@ -51,6 +52,9 @@ Recent decisions affecting current work:
 - [01-02]: Arrow + WASD support for accessibility
 - [01-03]: Math.floor() on all render coordinates for crisp pixels
 - [01-03]: Human-verified all Phase 1 success criteria
+- [02-01]: lockedVelocityX pattern for committed jump arcs (no air control)
+- [02-01]: PHYSICS constants match Game Report.md (GRAVITY=0.8, JUMP_FORCE=-10, WALK_SPEED=2)
+- [02-01]: Player state derives from physics (velocityY > 0 = FALL state)
 
 ### Pending Todos
 
@@ -62,9 +66,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25T03:50:00Z
-Stopped at: Completed 01-03-PLAN.md (Phase 1 complete)
+Last session: 2026-01-25T04:21:53Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None
 
 ---
-*Next action: Begin Phase 2 - Player Physics + Platforming*
+*Next action: Execute 02-02-PLAN.md (Player Sprite Animation)*
