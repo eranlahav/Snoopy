@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 2 of 7 (Player Physics + Platforming)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-01-25 - Completed 02-01-PLAN.md
+Last activity: 2026-01-25 - Completed 02-02-PLAN.md
 
-Progress: [████░░░░░░] 20%
+Progress: [█████░░░░░] 25%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 5.5 min
-- Total execution time: 22 min
+- Total plans completed: 5
+- Average duration: 5.0 min
+- Total execution time: 25 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Core Engine | 3/3 | 20 min | 6.7 min |
-| 2. Player Physics | 1/3 | 2 min | 2 min |
+| 2. Player Physics | 2/3 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (8 min), 01-02 (7 min), 01-03 (5 min), 02-01 (2 min)
-- Trend: Improving execution speed
+- Last 5 plans: 01-02 (7 min), 01-03 (5 min), 02-01 (2 min), 02-02 (3 min)
+- Trend: Consistently fast execution
 
 *Updated after each plan completion*
 
@@ -55,6 +55,10 @@ Recent decisions affecting current work:
 - [02-01]: lockedVelocityX pattern for committed jump arcs (no air control)
 - [02-01]: PHYSICS constants match Game Report.md (GRAVITY=0.8, JUMP_FORCE=-10, WALK_SPEED=2)
 - [02-01]: Player state derives from physics (velocityY > 0 = FALL state)
+- [02-02]: 16x16 bitmask sprites with binary string format ('1'=white, '0'=transparent)
+- [02-02]: 100ms walk frame duration for "scuttling" feel
+- [02-02]: Temp canvas for transparency (putImageData doesn't composite)
+- [02-02]: Direction updated only when grounded (preserve air direction)
 
 ### Pending Todos
 
@@ -66,9 +70,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-25T04:21:53Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-01-25T04:26:57Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
 
 ---
-*Next action: Execute 02-02-PLAN.md (Player Sprite Animation)*
+*Next action: Execute 02-03-PLAN.md (Platform Collision Prototype)*
