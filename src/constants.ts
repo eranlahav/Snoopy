@@ -6,7 +6,9 @@ export const SCREEN = {
   SCALE: 3,
   DISPLAY_WIDTH: 960,
   DISPLAY_HEIGHT: 600,
-  DEATH_ZONE_Y: 180
+  DEATH_ZONE_Y: 180,
+  TILE_WIDTH: 32,        // 320px / 10 tiles = 32px per tile
+  TILE_COUNT: 10         // Number of tiles per level
 } as const;
 
 export const C64_COLORS = {
