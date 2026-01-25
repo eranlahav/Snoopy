@@ -28,8 +28,8 @@ export const TIMING = {
 
 export const PHYSICS = {
   GRAVITY: 0.8,
-  JUMP_FORCE: -10.0,
-  WALK_SPEED: 2.0
+  JUMP_FORCE: -12.0,  // Increased for 2-tile pit clearance (~75px jump distance)
+  WALK_SPEED: 2.5     // Slightly faster walk for better feel
 } as const;
 
 export const GAME_STATE = {
