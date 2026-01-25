@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Core Engine + Pixel-Perfect Rendering** - Canvas foundation with correct scaling and game loop
 - [x] **Phase 2: Player Physics + Stiff Controls** - Snoopy movement that matches original feel
-- [ ] **Phase 3: Level System + Static Hazards** - JSON-driven levels with basic collision
+- [x] **Phase 3: Level System + Static Hazards** - JSON-driven levels with basic collision
 - [ ] **Phase 4: Game State + Core Loop** - Lives, progression, death mechanics
 - [ ] **Phase 5: Audio System** - Music and sound effects
 - [ ] **Phase 6: Complex Entities** - Moving hazards, elevators, lasers, platforms
@@ -69,11 +69,11 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 03-01-PLAN.md - Level data types and definitions (levels 1-5)
-- [ ] 03-02-PLAN.md - LevelManager + floor collision system
-- [ ] 03-03-PLAN.md - StaticHazard entity + hazard sprite rendering
-- [ ] 03-04-PLAN.md - Game integration + all 5 levels playable
-- [ ] 03-05-PLAN.md - Human verification checkpoint
+- [x] 03-01-PLAN.md - Level data types and definitions (levels 1-5)
+- [x] 03-02-PLAN.md - LevelManager + floor collision system
+- [x] 03-03-PLAN.md - StaticHazard entity + hazard sprite rendering
+- [x] 03-04-PLAN.md - Game integration + all 5 levels playable
+- [x] 03-05-PLAN.md - Human verification checkpoint
 
 ### Phase 4: Game State + Core Loop
 **Goal**: Complete core gameplay loop with lives, death, and game over
@@ -155,7 +155,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 |-------|----------------|--------|-----------|
 | 1. Core Engine + Pixel-Perfect Rendering | 3/3 | Complete | 2026-01-25 |
 | 2. Player Physics + Stiff Controls | 3/3 | Complete | 2026-01-25 |
-| 3. Level System + Static Hazards | 0/5 | Planned | - |
+| 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
 | 4. Game State + Core Loop | 0/3 | Not started | - |
 | 5. Audio System | 0/2 | Not started | - |
 | 6. Complex Entities | 0/3 | Not started | - |
@@ -167,4 +167,6 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Phase 1 complete: 2026-01-25*
 *Phase 2 planned: 2026-01-25*
 *Phase 2 complete: 2026-01-25*
+*Phase 3 planned: 2026-01-25*
+*Phase 3 complete: 2026-01-25*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
