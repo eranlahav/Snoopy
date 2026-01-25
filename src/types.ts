@@ -2,6 +2,12 @@ export interface GameState {
   running: boolean;
 }
 
+export enum GameMode {
+  PLAYING = 'PLAYING',
+  LEVEL_TRANSITION = 'LEVEL_TRANSITION',
+  GAME_OVER = 'GAME_OVER'
+}
+
 export interface InputState {
   left: boolean;
   right: boolean;

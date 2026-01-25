@@ -31,3 +31,22 @@ export const PHYSICS = {
   JUMP_FORCE: -10.0,
   WALK_SPEED: 2.0
 } as const;
+
+export const GAME_STATE = {
+  INITIAL_LIVES: 3,
+  LEVEL_COMPLETE_SCORE: 100
+} as const;
+
+export const HUD = {
+  LIVES_X: 5,
+  SCORE_X: 315,
+  LEVEL_NAME_X: 160,
+  TEXT_Y: 10,
+  FONT: '8px monospace'
+} as const;
+
+export const TRANSITION = {
+  BLACK_DURATION: 500,    // 0.5s black screen before typing
+  CHAR_INTERVAL: 80,      // ms per character in typing effect
+  POST_TYPING_WAIT: 500   // Wait after typing complete
+} as const;
