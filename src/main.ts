@@ -4,6 +4,7 @@ import { GameLoop } from './engine/GameLoop';
 import { Input } from './engine/Input';
 import { SCREEN, PHYSICS, C64_COLORS } from './constants';
 import { Player } from './entities/Player';
+import { PlayerState } from './types';
 import { initSpriteCache, getPlayerSprite, renderSprite } from './sprites/SpriteRenderer';
 
 const renderer = new Renderer('game');
@@ -14,9 +15,36 @@ initSpriteCache(renderer.ctx);
 
 // Create player at starting position
 // Place on ground (GROUND_Y - sprite height for feet on ground)
-const player = new Player(20, SCREEN.GROUND_Y - 16);
+const STARTING_X = 20;
+const STARTING_Y = SCREEN.GROUND_Y - 16;
+const player = new Player(STARTING_X, STARTING_Y);
+
+// Death handling
+function triggerDeath(): void {
+  player.die();
+}
+
+function resetLevel(): void {
+  player.reset(STARTING_X, STARTING_Y);
+}
+
+// Test death trigger (press 'D')
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyD' && player.state !== PlayerState.DEAD) {
+    triggerDeath();
+  }
+});
 
 function update(dt: number): void {
+  // Handle death sequence separately
+  if (player.state === PlayerState.DEAD) {
+    player.updateDeathSequence(dt);
+    if (player.shouldReset()) {
+      resetLevel();
+    }
+    return;
+  }
+
   const currentInput = input.poll();
 
   // Update player physics and state
@@ -25,10 +53,14 @@ function update(dt: number): void {
   // Update animation (facing direction, walk frame cycling)
   player.updateAnimation(dt);
 
-  // Simple ground collision (will be enhanced in 02-03)
-  // For now, just snap to ground if below it
+  // Ground collision - snap to ground if at or below it
   if (player.bottom >= SCREEN.GROUND_Y) {
     player.land(SCREEN.GROUND_Y);
+  }
+
+  // Death zone - trigger death if falling below screen
+  if (player.y > SCREEN.DEATH_ZONE_Y) {
+    triggerDeath();
   }
 
   // Clamp to screen bounds (left/right)

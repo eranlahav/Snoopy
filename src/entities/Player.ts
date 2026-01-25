@@ -2,6 +2,16 @@ import { PlayerState, InputState } from '../types';
 import { PHYSICS } from '../constants';
 import { SPRITE_CONFIG } from '../sprites/SnoopySprites';
 
+// Death animation timing constants (from Game Report.md)
+const DEATH_FREEZE_DURATION = 300;   // Freeze in place (ms)
+const DEATH_FLASH_INTERVAL = 200;    // Flash on/off interval (ms)
+const DEATH_FLASH_COUNT = 3;         // Number of flash cycles
+const DEATH_FLIP_DURATION = 500;     // Show upside-down sprite (ms)
+const DEATH_WAIT_DURATION = 500;     // Wait before reset (ms)
+
+// Death animation phases
+type DeathPhase = 'freeze' | 'flash' | 'flip' | 'wait' | 'done';
+
 export class Player {
   // Position
   x: number;
@@ -26,6 +36,13 @@ export class Player {
   facingRight: boolean = true;
   private walkAnimTimer: number = 0;
   private _walkFrame: number = 0;
+
+  // Death animation state
+  private deathTimer: number = 0;
+  private deathPhase: DeathPhase = 'freeze';
+  private flashCount: number = 0;
+  private flashState: boolean = true;  // true = visible, false = hidden
+  private _isFlipped: boolean = false;
 
   constructor(x: number, y: number) {
     this.x = x;
@@ -158,6 +175,94 @@ export class Player {
     this.velocityX = 0;
     this.velocityY = 0;
     this.lockedVelocityX = 0;
+    // Initialize death animation
+    this.deathTimer = 0;
+    this.deathPhase = 'freeze';
+    this.flashCount = 0;
+    this.flashState = true;
+    this._isFlipped = false;
+  }
+
+  /**
+   * Update death animation sequence
+   * Phases: freeze -> flash -> flip -> wait -> done
+   * @param dt Delta time in milliseconds
+   */
+  updateDeathSequence(dt: number): void {
+    if (this.state !== PlayerState.DEAD) return;
+
+    this.deathTimer += dt;
+
+    switch (this.deathPhase) {
+      case 'freeze':
+        // Phase 1: Freeze in place
+        if (this.deathTimer >= DEATH_FREEZE_DURATION) {
+          this.deathTimer = 0;
+          this.deathPhase = 'flash';
+          this.flashCount = 0;
+          this.flashState = true;
+        }
+        break;
+
+      case 'flash':
+        // Phase 2: Flash on/off
+        if (this.deathTimer >= DEATH_FLASH_INTERVAL) {
+          this.deathTimer = 0;
+          this.flashState = !this.flashState;
+          if (this.flashState) {
+            // Completed one flash cycle (off -> on)
+            this.flashCount++;
+          }
+          if (this.flashCount >= DEATH_FLASH_COUNT) {
+            this.deathPhase = 'flip';
+            this.deathTimer = 0;
+            this._isFlipped = true;
+            this.flashState = true;  // Ensure visible during flip
+          }
+        }
+        break;
+
+      case 'flip':
+        // Phase 3: Show flipped/upside-down sprite
+        if (this.deathTimer >= DEATH_FLIP_DURATION) {
+          this.deathTimer = 0;
+          this.deathPhase = 'wait';
+        }
+        break;
+
+      case 'wait':
+        // Phase 4: Wait before reset
+        if (this.deathTimer >= DEATH_WAIT_DURATION) {
+          this.deathPhase = 'done';
+        }
+        break;
+
+      case 'done':
+        // Ready for reset - handled by shouldReset()
+        break;
+    }
+  }
+
+  /**
+   * Check if death sequence is complete and ready for reset
+   */
+  shouldReset(): boolean {
+    return this.state === PlayerState.DEAD && this.deathPhase === 'done';
+  }
+
+  /**
+   * Check if sprite should be visible (for flash effect)
+   */
+  isVisible(): boolean {
+    if (this.state !== PlayerState.DEAD) return true;
+    return this.flashState;
+  }
+
+  /**
+   * Check if sprite should be shown flipped/upside-down
+   */
+  isFlipped(): boolean {
+    return this._isFlipped;
   }
 
   // Reset player to starting position
@@ -173,6 +278,12 @@ export class Player {
     this.facingRight = true;
     this.walkAnimTimer = 0;
     this._walkFrame = 0;
+    // Reset death animation state
+    this.deathTimer = 0;
+    this.deathPhase = 'freeze';
+    this.flashCount = 0;
+    this.flashState = true;
+    this._isFlipped = false;
   }
 
   // For collision detection
