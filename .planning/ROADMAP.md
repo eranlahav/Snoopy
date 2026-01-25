@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Core Engine + Pixel-Perfect Rendering** - Canvas foundation with correct scaling and game loop
 - [x] **Phase 2: Player Physics + Stiff Controls** - Snoopy movement that matches original feel
 - [x] **Phase 3: Level System + Static Hazards** - JSON-driven levels with basic collision
-- [ ] **Phase 4: Game State + Core Loop** - Lives, progression, death mechanics
+- [x] **Phase 4: Game State + Core Loop** - Lives, progression, death mechanics
 - [ ] **Phase 5: Audio System** - Music and sound effects
 - [ ] **Phase 6: Complex Entities** - Moving hazards, elevators, lasers, platforms
 - [ ] **Phase 7: All 20 Levels + Polish** - Complete content, special effects, QoL features
@@ -88,9 +88,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-01-PLAN.md - GameStateManager class + types + HUD rendering
-- [ ] 04-02-PLAN.md - Death/reset/game-over flow + level transitions
-- [ ] 04-03-PLAN.md - Human verification checkpoint
+- [x] 04-01-PLAN.md - GameStateManager class + types + HUD rendering
+- [x] 04-02-PLAN.md - Death/reset/game-over flow + level transitions
+- [x] 04-03-PLAN.md - Human verification checkpoint
 
 ### Phase 5: Audio System
 **Goal**: Authentic chiptune music and sound effects
@@ -156,7 +156,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | 1. Core Engine + Pixel-Perfect Rendering | 3/3 | Complete | 2026-01-25 |
 | 2. Player Physics + Stiff Controls | 3/3 | Complete | 2026-01-25 |
 | 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
-| 4. Game State + Core Loop | 0/3 | Planned | - |
+| 4. Game State + Core Loop | 3/3 | Complete | 2026-01-25 |
 | 5. Audio System | 0/2 | Not started | - |
 | 6. Complex Entities | 0/3 | Not started | - |
 | 7. All 20 Levels + Polish | 0/4 | Not started | - |
