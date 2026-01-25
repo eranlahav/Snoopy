@@ -66,12 +66,14 @@ Plans:
   3. Snoopy dies when falling into pits
   4. Reaching right edge of level loads next level
   5. First 5 levels are playable from start to finish
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md - Level data types and definitions (levels 1-5)
+- [ ] 03-02-PLAN.md - LevelManager + floor collision system
+- [ ] 03-03-PLAN.md - StaticHazard entity + hazard sprite rendering
+- [ ] 03-04-PLAN.md - Game integration + all 5 levels playable
+- [ ] 03-05-PLAN.md - Human verification checkpoint
 
 ### Phase 4: Game State + Core Loop
 **Goal**: Complete core gameplay loop with lives, death, and game over
@@ -153,7 +155,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 |-------|----------------|--------|-----------|
 | 1. Core Engine + Pixel-Perfect Rendering | 3/3 | Complete | 2026-01-25 |
 | 2. Player Physics + Stiff Controls | 3/3 | Complete | 2026-01-25 |
-| 3. Level System + Static Hazards | 0/3 | Not started | - |
+| 3. Level System + Static Hazards | 0/5 | Planned | - |
 | 4. Game State + Core Loop | 0/3 | Not started | - |
 | 5. Audio System | 0/2 | Not started | - |
 | 6. Complex Entities | 0/3 | Not started | - |
