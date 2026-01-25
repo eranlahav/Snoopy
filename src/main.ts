@@ -12,6 +12,7 @@ import { checkAABB, Bounds } from './systems/CollisionSystem';
 import { GameStateManager } from './systems/GameStateManager';
 import { renderHUD, renderGameOver } from './ui/HUD';
 import { AudioManager } from './audio/AudioManager';
+import { MusicPlayer } from './audio/MusicPlayer';
 import { playDeathSound } from './audio/SoundEffects';
 
 const renderer = new Renderer('game');
@@ -30,12 +31,18 @@ const gameState = new GameStateManager();
 
 // Audio initialization flag
 let audioInitialized = false;
+let musicPlayer: MusicPlayer | null = null;
 
 async function initAudio(): Promise<void> {
   if (audioInitialized) return;
   await AudioManager.getInstance().initialize();
+
+  // Start background music immediately
+  musicPlayer = new MusicPlayer();
+  musicPlayer.start();
+
   audioInitialized = true;
-  console.log('Audio system initialized');
+  console.log('Audio system initialized - music playing');
 }
 
 // Transition state
@@ -338,7 +345,7 @@ function render(): void {
 const gameLoop = new GameLoop(update, render);
 gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 4');
+console.log('Snoopy C64 Recreation - Phase 5');
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
 console.log('D: Test death | N: Skip level');
-console.log('3 lives - Game over returns to start!');
+console.log('Press any key or click to enable audio!');
