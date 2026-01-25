@@ -2,13 +2,15 @@ import './style.css';
 import { Renderer } from './engine/Renderer';
 import { GameLoop } from './engine/GameLoop';
 import { Input } from './engine/Input';
-import { SCREEN, C64_COLORS } from './constants';
+import { SCREEN, C64_COLORS, TRANSITION, GAME_STATE, HUD } from './constants';
 import { Player } from './entities/Player';
-import { PlayerState } from './types';
+import { PlayerState, GameMode } from './types';
 import { initSpriteCache, initHazardCache, getPlayerSprite, renderSprite } from './sprites/SpriteRenderer';
 import { LevelManager } from './systems/LevelManager';
 import { StaticHazard, createHazardsFromLevel } from './entities/StaticHazard';
 import { checkAABB, Bounds } from './systems/CollisionSystem';
+import { GameStateManager } from './systems/GameStateManager';
+import { renderHUD, renderGameOver } from './ui/HUD';
 
 const renderer = new Renderer('game');
 const input = new Input();
@@ -21,12 +23,92 @@ initHazardCache(renderer.ctx);
 const levelManager = new LevelManager();
 let hazards: StaticHazard[] = [];
 
+// Game state manager
+const gameState = new GameStateManager();
+
+// Transition state
+interface TransitionState {
+  phase: 'BLACK' | 'TYPING' | 'WAIT';
+  timer: number;
+  levelName: string;
+  displayedChars: number;
+}
+
+let transitionState: TransitionState = {
+  phase: 'BLACK',
+  timer: 0,
+  levelName: '',
+  displayedChars: 0
+};
+
 // Load current level's hazards
 function loadCurrentLevel(): void {
   hazards = createHazardsFromLevel(levelManager.entities);
   console.log(`Level ${levelManager.levelNumber}: ${levelManager.currentLevel.name}`);
   console.log(`  Hint: ${levelManager.currentLevel.hint}`);
   console.log(`  Hazards: ${hazards.length}`);
+}
+
+// Transition system - BLACK -> TYPING -> WAIT -> PLAYING
+function updateTransition(dt: number): boolean {
+  transitionState.timer += dt;
+
+  switch (transitionState.phase) {
+    case 'BLACK':
+      if (transitionState.timer >= TRANSITION.BLACK_DURATION) {
+        transitionState.phase = 'TYPING';
+        transitionState.timer = 0;
+        transitionState.displayedChars = 0;
+      }
+      break;
+
+    case 'TYPING':
+      const charsToShow = Math.floor(transitionState.timer / TRANSITION.CHAR_INTERVAL);
+      transitionState.displayedChars = Math.min(charsToShow, transitionState.levelName.length);
+
+      if (transitionState.displayedChars >= transitionState.levelName.length) {
+        transitionState.phase = 'WAIT';
+        transitionState.timer = 0;
+      }
+      break;
+
+    case 'WAIT':
+      if (transitionState.timer >= TRANSITION.POST_TYPING_WAIT) {
+        return true; // Transition complete
+      }
+      break;
+  }
+
+  return false;
+}
+
+function startTransition(levelName: string): void {
+  transitionState = {
+    phase: 'BLACK',
+    timer: 0,
+    levelName: levelName,
+    displayedChars: 0
+  };
+  gameState.startTransition();
+}
+
+function renderTransition(ctx: CanvasRenderingContext2D): void {
+  // Black screen
+  ctx.fillStyle = C64_COLORS.BLACK;
+  ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.GAME_HEIGHT);
+
+  // Show typing text only during TYPING and WAIT phases
+  if (transitionState.phase === 'TYPING' || transitionState.phase === 'WAIT') {
+    ctx.fillStyle = C64_COLORS.WHITE;
+    ctx.font = HUD.FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      transitionState.levelName.substring(0, transitionState.displayedChars),
+      SCREEN.GAME_WIDTH / 2,
+      SCREEN.GAME_HEIGHT / 2
+    );
+    ctx.textAlign = 'left';
+  }
 }
 
 // Create player at starting position
@@ -44,34 +126,70 @@ function triggerDeath(): void {
   player.die();
 }
 
-function resetLevel(): void {
-  player.reset(STARTING_X, STARTING_Y);
-}
-
-// Advance to next level
-function advanceLevel(): void {
-  levelManager.nextLevel();
-  loadCurrentLevel();
-  player.reset(STARTING_X, STARTING_Y);
-}
-
-// Test death trigger (press 'D') and level skip (press 'N')
+// Key handlers
 document.addEventListener('keydown', (e) => {
-  if (e.code === 'KeyD' && player.state !== PlayerState.DEAD) {
+  // Game over - space to restart
+  if (gameState.mode === GameMode.GAME_OVER && e.code === 'Space') {
+    gameState.reset();
+    levelManager.reset();
+    loadCurrentLevel();
+    player.reset(STARTING_X, STARTING_Y);
+    return;
+  }
+
+  // Debug: D for death (only when playing and not already dead)
+  if (e.code === 'KeyD' && gameState.mode === GameMode.PLAYING && player.state !== PlayerState.DEAD) {
     triggerDeath();
   }
-  // Level skip for testing
-  if (e.code === 'KeyN') {
-    advanceLevel();
+
+  // Debug: N for next level (only when playing)
+  if (e.code === 'KeyN' && gameState.mode === GameMode.PLAYING) {
+    gameState.addScore(GAME_STATE.LEVEL_COMPLETE_SCORE);
+    levelManager.nextLevel();
+    loadCurrentLevel();
+    startTransition(levelManager.currentLevel.name);
+    player.reset(STARTING_X, STARTING_Y);
   }
 });
 
 function update(dt: number): void {
-  // Handle death sequence separately
+  // Sync level number to game state
+  gameState.setLevelNumber(levelManager.levelNumber);
+
+  // Handle game over - wait for space to restart
+  if (gameState.mode === GameMode.GAME_OVER) {
+    // Handled in key listener
+    return;
+  }
+
+  // Handle level transition
+  if (gameState.mode === GameMode.LEVEL_TRANSITION) {
+    const complete = updateTransition(dt);
+    if (complete) {
+      gameState.endTransition();
+      // Level already loaded when transition started
+    }
+    return;
+  }
+
+  // ===== PLAYING MODE =====
+
+  // Handle death sequence
   if (player.state === PlayerState.DEAD) {
     player.updateDeathSequence(dt);
     if (player.shouldReset()) {
-      resetLevel();
+      // Death animation complete - now handle consequences
+      gameState.handleDeath();
+
+      // Re-check mode after handleDeath (may have changed to GAME_OVER)
+      // Use type assertion since handleDeath() mutates the mode
+      if ((gameState.mode as GameMode) === GameMode.GAME_OVER) {
+        // Don't reset - show game over screen
+        return;
+      }
+
+      // Lives remaining - instant hard cut reset
+      player.reset(STARTING_X, STARTING_Y);
     }
     return;
   }
@@ -84,7 +202,7 @@ function update(dt: number): void {
   // Update animation (facing direction, walk frame cycling)
   player.updateAnimation(dt);
 
-  // Floor collision - use level manager for tile-based collision
+  // Floor collision
   if (player.bottom >= SCREEN.GROUND_Y) {
     const floorCheck = levelManager.checkFloorCollision(
       player.x,
@@ -93,10 +211,8 @@ function update(dt: number): void {
     );
 
     if (floorCheck.canLand) {
-      // Solid ground - land
       player.land(SCREEN.GROUND_Y);
     }
-    // If over pit, player continues falling (gravity handles it)
   }
 
   // Death zone - trigger death if falling below screen
@@ -105,7 +221,7 @@ function update(dt: number): void {
     return;
   }
 
-  // Hazard collision - check player against all hazards
+  // Hazard collision
   const playerBounds: Bounds = {
     x: player.x,
     y: player.y,
@@ -113,7 +229,6 @@ function update(dt: number): void {
     height: player.height
   };
 
-  // Check hazard collisions
   for (const hazard of hazards) {
     if (checkAABB(playerBounds, hazard.getBounds())) {
       triggerDeath();
@@ -123,26 +238,52 @@ function update(dt: number): void {
 
   // Level completion - reached right edge
   if (levelManager.isLevelComplete(player.x, player.width)) {
-    advanceLevel();
+    // Add score for completing level
+    gameState.addScore(GAME_STATE.LEVEL_COMPLETE_SCORE);
+
+    // Advance level
+    levelManager.nextLevel();
+    loadCurrentLevel();
+
+    // Start transition with new level name
+    startTransition(levelManager.currentLevel.name);
+
+    // Reset player position
+    player.reset(STARTING_X, STARTING_Y);
     return;
   }
 
-  // Clamp to screen bounds (left only - right edge triggers completion)
+  // Clamp to screen bounds
   if (player.x < 0) {
     player.x = 0;
   }
 }
 
 function render(): void {
+  // Transition renders its own screen
+  if (gameState.mode === GameMode.LEVEL_TRANSITION) {
+    renderTransition(renderer.ctx);
+    renderer.present();
+    return;
+  }
+
+  // Game over screen
+  if (gameState.mode === GameMode.GAME_OVER) {
+    renderGameOver(renderer.ctx);
+    renderer.present();
+    return;
+  }
+
+  // ===== PLAYING MODE - Normal game rendering =====
   renderer.clear();
 
   const ctx = renderer.ctx;
 
-  // Draw floor (green rectangle for solid tiles, gaps for pits)
+  // Draw floor
   ctx.fillStyle = C64_COLORS.FLOOR;
   const layout = levelManager.layout;
   for (let i = 0; i < layout.length; i++) {
-    if (layout[i] !== 0) {  // Not a pit
+    if (layout[i] !== 0) {
       const tileX = i * SCREEN.TILE_WIDTH;
       ctx.fillRect(
         tileX,
@@ -158,21 +299,19 @@ function render(): void {
     hazard.render(ctx);
   }
 
-  // Draw player sprite (if visible - handles flash effect)
+  // Draw player sprite (if visible)
   if (player.isVisible()) {
     const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
     renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
   }
 
-  // Draw top bar info
-  ctx.fillStyle = C64_COLORS.WHITE;
-  ctx.font = '8px monospace';
-
-  // Level name and number
-  ctx.fillText(`L${levelManager.levelNumber}: ${levelManager.currentLevel.name}`, 5, 10);
-
-  // FPS counter
-  ctx.fillText(`FPS: ${gameLoop.currentFps}`, 270, 10);
+  // Draw HUD (lives, level name, score)
+  renderHUD(
+    ctx,
+    gameState.lives,
+    gameState.score,
+    levelManager.currentLevel.name
+  );
 
   renderer.present();
 }
@@ -180,7 +319,7 @@ function render(): void {
 const gameLoop = new GameLoop(update, render);
 gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 3');
+console.log('Snoopy C64 Recreation - Phase 4');
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
 console.log('D: Test death | N: Skip level');
-console.log('Reach the right edge to complete each level!');
+console.log('3 lives - Game over returns to start!');
