@@ -150,16 +150,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RND-02 | Phase 1 | Complete |
 | RND-03 | Phase 1 | Complete |
 | RND-04 | Phase 1 | Complete |
-| RND-05 | Phase 2 | Pending |
+| RND-05 | Phase 2 | Complete |
 | RND-06 | Phase 1 | Complete |
-| PLR-01 | Phase 2 | Pending |
-| PLR-02 | Phase 2 | Pending |
-| PLR-03 | Phase 2 | Pending |
-| PLR-04 | Phase 2 | Pending |
-| PLR-05 | Phase 2 | Pending |
-| PLR-06 | Phase 2 | Pending |
+| PLR-01 | Phase 2 | Complete |
+| PLR-02 | Phase 2 | Complete |
+| PLR-03 | Phase 2 | Complete |
+| PLR-04 | Phase 2 | Complete |
+| PLR-05 | Phase 2 | Complete |
+| PLR-06 | Phase 2 | Complete |
 | COL-01 | Phase 3 | Pending |
-| COL-02 | Phase 2 | Pending |
+| COL-02 | Phase 2 | Complete |
 | COL-03 | Phase 3 | Pending |
 | COL-04 | Phase 3 | Pending |
 | COL-05 | Phase 6 | Pending |
@@ -220,4 +220,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-01-24*
-*Last updated: 2026-01-25 after Phase 1 complete*
+*Last updated: 2026-01-25 after Phase 2 complete*
