@@ -50,3 +50,13 @@ export const TRANSITION = {
   CHAR_INTERVAL: 80,      // ms per character in typing effect
   POST_TYPING_WAIT: 500   // Wait after typing complete
 } as const;
+
+export const AUDIO = {
+  MASTER_VOLUME: 0.5,
+  JUMP_START_FREQ: 400,
+  JUMP_END_FREQ: 800,
+  JUMP_DURATION: 0.25,
+  WALK_DURATION: 0.05,
+  DEATH_FREQ: 80,
+  DEATH_DURATION: 0.3
+} as const;
