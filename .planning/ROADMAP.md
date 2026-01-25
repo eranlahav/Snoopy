@@ -118,12 +118,16 @@ Plans:
   3. Lasers toggle on/off with visible beam matching collision box
   4. Snoopy inherits velocity when standing on moving platforms
   5. Levels 6-12 are playable with all entity types working
-**Plans**: TBD
+**Plans**: 7 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
-- [ ] 06-03: TBD
+- [ ] 06-01-PLAN.md - DynamicEntity base class + MovingSpike entity
+- [ ] 06-02-PLAN.md - MovingPlatform with velocity inheritance
+- [ ] 06-03-PLAN.md - Elevator state machine
+- [ ] 06-04-PLAN.md - LaserBeam timed hazard
+- [ ] 06-05-PLAN.md - MovingGate + FallingObject entities
+- [ ] 06-06-PLAN.md - Integration + levels 6-12 data
+- [ ] 06-07-PLAN.md - Human verification checkpoint
 
 ### Phase 7: All 20 Levels + Polish
 **Goal**: Complete game content with special effects and quality-of-life features
@@ -158,7 +162,7 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
 | 4. Game State + Core Loop | 3/3 | Complete | 2026-01-25 |
 | 5. Audio System | 2/2 | Complete | 2026-01-25 |
-| 6. Complex Entities | 0/3 | Not started | - |
+| 6. Complex Entities | 0/7 | Planned | - |
 | 7. All 20 Levels + Polish | 0/4 | Not started | - |
 
 ---
@@ -173,4 +177,5 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Phase 4 complete: 2026-01-25*
 *Phase 5 planned: 2026-01-25*
 *Phase 5 complete: 2026-01-25*
+*Phase 6 planned: 2026-01-25*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
