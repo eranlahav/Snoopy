@@ -61,6 +61,18 @@ export const GAME_STATE = {
   LEVEL_COMPLETE_SCORE: 100
 } as const;
 
+/**
+ * HUD positioning constants
+ *
+ * Layout matches original C64 game:
+ * - LIVES on far left
+ * - Level name centered
+ * - Score on far right
+ * - All within 15px black top bar
+ *
+ * Font: 8px monospace approximates C64 character set
+ * Verified against snoopy_1.png through snoopy_7.png
+ */
 export const HUD = {
   LIVES_X: 5,
   SCORE_X: 315,
