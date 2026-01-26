@@ -3,6 +3,7 @@ export interface GameState {
 }
 
 export enum GameMode {
+  TITLE_SCREEN = 'TITLE_SCREEN',    // Initial state, shown before gameplay
   PLAYING = 'PLAYING',
   LEVEL_TRANSITION = 'LEVEL_TRANSITION',
   GAME_OVER = 'GAME_OVER',
