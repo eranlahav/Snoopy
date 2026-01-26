@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Level System + Static Hazards** - JSON-driven levels with basic collision
 - [x] **Phase 4: Game State + Core Loop** - Lives, progression, death mechanics
 - [x] **Phase 5: Audio System** - Music and sound effects
-- [ ] **Phase 6: Complex Entities** - Moving hazards, elevators, lasers, platforms
+- [x] **Phase 6: Complex Entities** - Moving hazards, elevators, lasers, platforms
 - [ ] **Phase 7: All 20 Levels + Polish** - Complete content, special effects, QoL features
 
 ## Phase Details
@@ -121,13 +121,13 @@ Plans:
 **Plans**: 7 plans
 
 Plans:
-- [ ] 06-01-PLAN.md - DynamicEntity base class + MovingSpike entity
-- [ ] 06-02-PLAN.md - MovingPlatform with velocity inheritance
-- [ ] 06-03-PLAN.md - Elevator state machine
-- [ ] 06-04-PLAN.md - LaserBeam timed hazard
-- [ ] 06-05-PLAN.md - MovingGate + FallingObject entities
-- [ ] 06-06-PLAN.md - Integration + levels 6-12 data
-- [ ] 06-07-PLAN.md - Human verification checkpoint
+- [x] 06-01-PLAN.md - DynamicEntity base class + MovingSpike entity
+- [x] 06-02-PLAN.md - MovingPlatform with velocity inheritance
+- [x] 06-03-PLAN.md - Elevator state machine
+- [x] 06-04-PLAN.md - LaserBeam timed hazard
+- [x] 06-05-PLAN.md - MovingGate + FallingObject entities
+- [x] 06-06-PLAN.md - Integration + levels 6-12 data
+- [x] 06-07-PLAN.md - Human verification checkpoint
 
 ### Phase 7: All 20 Levels + Polish
 **Goal**: Complete game content with special effects and quality-of-life features
@@ -140,13 +140,15 @@ Plans:
   4. Level 20 uses dark background palette
   5. After completing level 20, "WELL DONE" displays and game restarts at level 1 with 10% speed increase
   6. Pause (P), mute (M), fullscreen (F) work correctly
-**Plans**: TBD
+**Plans**: 6 plans
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
-- [ ] 07-03: TBD
-- [ ] 07-04: TBD
+- [ ] 07-01-PLAN.md - Core infrastructure (speed multiplier, pause state, audio mute)
+- [ ] 07-02-PLAN.md - Level flags and InvisibleHazard entity
+- [ ] 07-03-PLAN.md - Levels 13-20 data definitions
+- [ ] 07-04-PLAN.md - QoL features (P/M/F keys) and special level rendering
+- [ ] 07-05-PLAN.md - Game loop-back system (WELL DONE, speed increase)
+- [ ] 07-06-PLAN.md - Human verification checkpoint
 
 ## Progress
 
@@ -162,8 +164,8 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 | 3. Level System + Static Hazards | 5/5 | Complete | 2026-01-25 |
 | 4. Game State + Core Loop | 3/3 | Complete | 2026-01-25 |
 | 5. Audio System | 2/2 | Complete | 2026-01-25 |
-| 6. Complex Entities | 0/7 | Planned | - |
-| 7. All 20 Levels + Polish | 0/4 | Not started | - |
+| 6. Complex Entities | 7/7 | Complete | 2026-01-25 |
+| 7. All 20 Levels + Polish | 0/6 | Not started | - |
 
 ---
 *Roadmap created: 2026-01-24*
@@ -178,4 +180,6 @@ Note: Phase 5 (Audio) can develop in parallel with Phases 3-4 if desired.
 *Phase 5 planned: 2026-01-25*
 *Phase 5 complete: 2026-01-25*
 *Phase 6 planned: 2026-01-25*
+*Phase 6 complete: 2026-01-25*
+*Phase 7 planned: 2026-01-26*
 *Total requirements: 64 | Phases: 7 | Target depth: standard*
