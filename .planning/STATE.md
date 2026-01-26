@@ -11,9 +11,9 @@ See: .planning/PROJECT.md (updated 2026-01-26)
 
 Milestone: v2.0 Visual Parity
 Phase: 9 of 11 (Colors + Decorations + Hazards) - In Progress
-Plan: 4 of 4 complete
+Plan: 3 of 5 complete
 Status: In progress
-Last activity: 2026-01-26 - Completed 09-04-PLAN.md
+Last activity: 2026-01-26 - Completed 09-03-PLAN.md
 
 Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░░░] 40%
 
@@ -64,6 +64,7 @@ Progress: [████████████████░░░░░░░
 | 09-01 | Authentic C64 palette from c64-wiki.com | Visual accuracy with original game |
 | 09-01 | Background light gray (#BBBBBB) | Corrected from cyan to match original |
 | 09-02 | Fence: 3 posts + 2 rails at edges | Matches screenshot analysis of original |
+| 09-03 | Skull eye holes at rows 5-6, symmetric 2x2 | Ternary encoding like Snoopy sprites |
 
 ### Key Decisions (v1.0)
 
@@ -85,8 +86,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 09-04-PLAN.md
+Stopped at: Completed 09-03-PLAN.md
 Resume file: None
 
 ---
-*Next action: Execute 09-05-PLAN.md or begin Phase 10*
+*Next action: Execute 09-04-PLAN.md*
