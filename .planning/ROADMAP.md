@@ -54,7 +54,13 @@ Plans:
   4. Skulls render as black with white eye holes
   5. Spikes render as solid black triangles
   6. Laser beams/pillars render as blue vertical bars
-**Plans**: TBD
+**Plans:** 5 plans
+Plans:
+- [ ] 09-01-PLAN.md — Update C64_COLORS with authentic palette
+- [ ] 09-02-PLAN.md — Create FenceSprites module
+- [ ] 09-03-PLAN.md — Update hazard sprites (black skulls, spikes)
+- [ ] 09-04-PLAN.md — Update LaserBeam to blue color
+- [ ] 09-05-PLAN.md — Integration + human verification
 
 ### Phase 10: Water + Level Layout Alignment
 **Goal**: Water visuals in pits and verified level positions
@@ -98,7 +104,7 @@ Phases execute in numeric order: 8 -> 9 -> 10 -> 11
 | 6. Complex Entities | 7/7 | Complete | 2026-01-25 |
 | 7. All 20 Levels + Polish | 6/6 | Complete | 2026-01-26 |
 | 8. Snoopy Sprite + Title Screen | 4/4 | Complete | 2026-01-26 |
-| 9. Colors + Decorations + Hazards | 0/? | Not Started | — |
+| 9. Colors + Decorations + Hazards | 0/5 | Not Started | — |
 | 10. Water + Level Layout Alignment | 0/? | Not Started | — |
 | 11. Visual Verification Pass | 0/? | Not Started | — |
 
