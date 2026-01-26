@@ -71,8 +71,8 @@ export const LEVELS: Level[] = [
     hint: 'Watch the skulls',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'SKULL', x: 80 },
-      { type: 'SKULL', x: 140 },
+      { type: 'SKULL', x: 60 },   // Adjusted left to match snoopy_1.png
+      { type: 'SKULL', x: 130 },  // Slightly adjusted
       { type: 'SKULL', x: 200 },
       { type: 'SKULL', x: 260 }
     ]
