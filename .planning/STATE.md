@@ -10,12 +10,12 @@ See: .planning/PROJECT.md (updated 2026-01-26)
 ## Current Position
 
 Milestone: v2.0 Visual Parity
-Phase: 9 of 11 (Colors + Decorations + Hazards) - Complete
-Plan: 5 of 5 complete
+Phase: 10 of 11 (Water + Level Layout Alignment)
+Plan: 3 of 3 complete
 Status: Phase complete
-Last activity: 2026-01-26 - Completed 09-05-PLAN.md
+Last activity: 2026-01-26 - Completed 10-03-PLAN.md
 
-Progress: [████████████████████████████████░░░░░░░░] 80%
+Progress: [████████████████████████████████████░░░░] 90%
 
 ## v2.0 Scope
 
@@ -66,6 +66,8 @@ Progress: [███████████████████████
 | 09-02 | Fence: 3 posts + 2 rails at edges | Matches screenshot analysis of original |
 | 09-03 | Skull eye holes at rows 5-6, symmetric 2x2 | Ternary encoding like Snoopy sprites |
 | 09-05 | Fence z-order: after floor, before hazards | Decorative background behind gameplay |
+| 10-01 | WATER uses same hex as BLUE (#0000AA) | Semantic naming with authentic C64 color |
+| 10-01 | Water renders BEFORE floor | Correct z-order prevents edge bleeding |
 
 ### Key Decisions (v1.0)
 
@@ -87,8 +89,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 09-05-PLAN.md (Phase 9 complete)
+Stopped at: Completed 10-01-PLAN.md
 Resume file: None
 
 ---
-*Next action: Execute Phase 10 (Water + Level Layout Alignment)*
+*Next action: Execute 10-02-PLAN.md (Level Layout Alignment)*
