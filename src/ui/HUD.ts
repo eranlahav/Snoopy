@@ -1,3 +1,16 @@
+/**
+ * HUD rendering for Snoopy C64 Recreation
+ *
+ * Visual audit (2026-01-26):
+ * - Original uses monospace-style font (C64 character set)
+ * - Current 8px monospace is appropriate match
+ * - LIVES displayed on left
+ * - Level name centered
+ * - Score on right
+ *
+ * Layout verified against snoopy_1.png through snoopy_7.png
+ * Status: MATCHES original style
+ */
 import { C64_COLORS, HUD as HUD_CONST, SCREEN } from '../constants';
 
 /**
