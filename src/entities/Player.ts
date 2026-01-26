@@ -32,9 +32,9 @@ export class Player {
   // Speed multiplier for game loops (1.0 = normal, 1.1 = loop 2, etc.)
   private speedMultiplier: number = 1.0;
 
-  // Sprite dimensions (16x16 from bitmask data)
-  readonly width: number = 16;
-  readonly height: number = 16;
+  // Sprite dimensions (24x21 from bitmask data)
+  readonly width: number = 24;
+  readonly height: number = 21;
 
   // Animation state
   facingRight: boolean = true;

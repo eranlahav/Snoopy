@@ -222,7 +222,7 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
 // Create player at starting position
 // Place on ground (GROUND_Y - sprite height for feet on ground)
 const STARTING_X = 20;
-const STARTING_Y = SCREEN.GROUND_Y - 16;
+const STARTING_Y = SCREEN.GROUND_Y - 21;  // 21 = SPRITE_CONFIG.height
 const player = new Player(STARTING_X, STARTING_Y);
 
 // Load initial level
