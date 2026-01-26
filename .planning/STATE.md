@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-24)
 ## Current Position
 
 Phase: 7 of 7 (All 20 Levels + Polish) - In Progress
-Plan: 3 of 7 in current phase
-Status: Plan 07-03 complete
-Last activity: 2026-01-26 - Completed 07-03-PLAN.md
+Plan: 5 of 7 in current phase
+Status: Plan 07-05 complete
+Last activity: 2026-01-26 - Completed 07-05-PLAN.md
 
-Progress: [███████████████████████████████████░] 97%
+Progress: [████████████████████████████████████░] 98%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 25
+- Total plans completed: 27
 - Average duration: 3.3 min
-- Total execution time: 92 min
+- Total execution time: 98 min
 
 **By Phase:**
 
@@ -33,10 +33,10 @@ Progress: [███████████████████████
 | 4. Game State + Core Loop | 3/3 | 11 min | 3.7 min |
 | 5. Audio System | 2/2 | 7 min | 3.5 min |
 | 6. Complex Entities | 6/6 | 17 min | 2.8 min |
-| 7. All 20 Levels + Polish | 3/7 | 9 min | 3.0 min |
+| 7. All 20 Levels + Polish | 5/7 | 15 min | 3.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 06-06 (4 min), 07-01 (4 min), 07-02 (3 min), 07-03 (2 min)
+- Last 5 plans: 07-01 (4 min), 07-02 (3 min), 07-03 (2 min), 07-04 (3 min), 07-05 (3 min)
 - Trend: Consistently fast execution
 
 *Updated after each plan completion*
@@ -120,6 +120,9 @@ Recent decisions affecting current work:
 - [07-03]: Level 14 uses speed: 4 moving spike (fastest in game)
 - [07-03]: Level 19 has hidePlayer: true for blind navigation
 - [07-03]: Level 20 has darkMode: true as final gauntlet with all hazard types
+- [07-05]: Horizontal-only speed scaling for consistent jump feel
+- [07-05]: Entity scaling via dt multiplication for simpler implementation
+- [07-05]: Loop display "LOOP N" where N = loopCount + 1
 
 ### Pending Todos
 
@@ -131,9 +134,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-26T05:52:05Z
-Stopped at: Completed 07-03-PLAN.md (Levels 13-20 data definitions)
+Last session: 2026-01-26T05:57:26Z
+Stopped at: Completed 07-05-PLAN.md (Game loop-back system)
 Resume file: None
 
 ---
-*Next action: Execute 07-04-PLAN.md (Renderer support for level flags)*
+*Next action: Execute 07-06-PLAN.md (Final polish and testing)*
