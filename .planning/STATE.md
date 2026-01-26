@@ -10,20 +10,20 @@ See: .planning/PROJECT.md (updated 2026-01-26)
 ## Current Position
 
 Milestone: v2.0 Visual Parity
-Phase: 9 of 11 (Colors + Decorations + Hazards) - In Progress
-Plan: 3 of 5 complete
-Status: In progress
-Last activity: 2026-01-26 - Completed 09-03-PLAN.md
+Phase: 9 of 11 (Colors + Decorations + Hazards) - Complete
+Plan: 5 of 5 complete
+Status: Phase complete
+Last activity: 2026-01-26 - Completed 09-05-PLAN.md
 
-Progress: [████████████████░░░░░░░░░░░░░░░░░░░░░░░░] 40%
+Progress: [████████████████████████████████░░░░░░░░] 80%
 
 ## v2.0 Scope
 
 **Goal:** Pixel-perfect visual alignment with original C64 game
 
 **Phases:**
-- Phase 8: Snoopy Sprite + Title Screen (11 requirements) - In Progress
-- Phase 9: Colors + Decorations + Hazards (10 requirements)
+- Phase 8: Snoopy Sprite + Title Screen (11 requirements) - Complete
+- Phase 9: Colors + Decorations + Hazards (10 requirements) - Complete
 - Phase 10: Water + Level Layout Alignment (11 requirements)
 - Phase 11: Visual Verification Pass (verification)
 
@@ -65,6 +65,7 @@ Progress: [████████████████░░░░░░░
 | 09-01 | Background light gray (#BBBBBB) | Corrected from cyan to match original |
 | 09-02 | Fence: 3 posts + 2 rails at edges | Matches screenshot analysis of original |
 | 09-03 | Skull eye holes at rows 5-6, symmetric 2x2 | Ternary encoding like Snoopy sprites |
+| 09-05 | Fence z-order: after floor, before hazards | Decorative background behind gameplay |
 
 ### Key Decisions (v1.0)
 
@@ -86,8 +87,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 09-03-PLAN.md
+Stopped at: Completed 09-05-PLAN.md (Phase 9 complete)
 Resume file: None
 
 ---
-*Next action: Execute 09-04-PLAN.md*
+*Next action: Execute Phase 10 (Water + Level Layout Alignment)*
