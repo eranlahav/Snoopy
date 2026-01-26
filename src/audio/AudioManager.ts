@@ -36,6 +36,11 @@ export class AudioManager {
       // Create AudioContext
       this.audioContext = new AudioContext();
 
+      // Handle AudioContext errors silently (hardware issues, etc.)
+      this.audioContext.addEventListener('error', (e) => {
+        console.warn('AudioContext error (handled):', e);
+      });
+
       // Resume if suspended (browser autoplay policy)
       if (this.audioContext.state === 'suspended') {
         await this.audioContext.resume();

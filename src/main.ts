@@ -47,9 +47,11 @@ async function initAudio(): Promise<void> {
     const contextOk = await audio.ensureContext();
 
     if (contextOk) {
-      // Start background music
+      // Start background music after a short delay to let context stabilize
       musicPlayer = new MusicPlayer();
-      await musicPlayer.start();
+      setTimeout(() => {
+        musicPlayer?.start();
+      }, 100);
       console.log('Audio initialized successfully');
     } else {
       console.warn('AudioContext not available - continuing without sound');

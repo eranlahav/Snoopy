@@ -27,11 +27,12 @@ export class Elevator extends DynamicEntity {
   private initialState: ElevatorState = 'IDLE';
 
   constructor(def: EntityDef) {
-    const y = def.y ?? (SCREEN.GROUND_Y - ELEVATOR_HEIGHT);
-    super(def.x, y, ELEVATOR_WIDTH, ELEVATOR_HEIGHT);
+    // Use startY as the initial position (elevator starts at bottom)
+    const yStart = def.startY ?? def.y ?? (SCREEN.GROUND_Y - ELEVATOR_HEIGHT);
+    super(def.x, yStart, ELEVATOR_WIDTH, ELEVATOR_HEIGHT);
 
-    this.yStart = def.startY ?? y;
-    this.yEnd = def.endY ?? (y - 80);  // Default 80px rise
+    this.yStart = yStart;
+    this.yEnd = def.endY ?? (yStart - 80);  // Default 80px rise
     this.speed = def.speed ?? ELEVATOR_SPEED;
   }
 
