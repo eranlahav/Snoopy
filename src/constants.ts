@@ -61,3 +61,31 @@ export const AUDIO = {
   DEATH_FREQ: 80,
   DEATH_DURATION: 0.3
 } as const;
+
+export const TITLE_SCREEN = {
+  // Colors (from C64 palette analysis)
+  HEADER_COLOR: '#C0C0C0',      // Light gray for header text
+  LOGO_OLIVE: '#6B8E23',        // Olive green for S, n, P, y
+  LOGO_YELLOW: '#DAA520',       // Gold/yellow for O, O
+  PROMPT_COLOR: '#C0C0C0',      // Light gray for prompt
+  CREDIT_COLOR: '#C0C0C0',      // Light gray for credit
+
+  // Text positions (native 320x200 resolution)
+  HEADER_Y: 30,                 // "RADARSOFT PROUDLY PRESENTS:"
+  LOGO_Y: 60,                   // "SnOOPy" logo
+  PROMPT_Y: 110,                // "HIT ANY KEY TO START"
+  CREDIT_Y: 140,                // Copyright line
+
+  // Sprite position (Snoopy below text)
+  SPRITE_X: 148,                // Centered horizontally (~320/2 - 24/2)
+  SPRITE_Y: 155,                // Below credit text
+
+  // Text content
+  HEADER_TEXT: 'RADARSOFT PROUDLY PRESENTS:',
+  PROMPT_TEXT: 'HIT ANY KEY TO START',
+  CREDIT_TEXT: "COPYRIGHT '84 PROGRAM BY C.KRAMER",
+
+  // Font sizes
+  HEADER_FONT: '8px monospace',
+  LOGO_FONT: '16px monospace',  // Larger for logo emphasis
+} as const;
