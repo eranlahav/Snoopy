@@ -175,5 +175,27 @@ export const LEVELS: Level[] = [
       { type: 'MOVING_SPIKE', x: 150, startX: 100, endX: 200, speed: 2.5 },
       { type: 'LASER_BEAM', x: 250, interval: 2500, activeDuration: 1000 }
     ]
+  },
+  {
+    id: 17,
+    name: 'FIGURE IT',
+    hint: 'Timing is everything',
+    layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
+    entities: [
+      { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.2 },
+      { type: 'MOVING_PLATFORM', x: 150, y: 100, width: 48, height: 10, startX: 130, endX: 220, speed: 1.5, direction: 'horizontal' }
+    ]
+  },
+  {
+    id: 18,
+    name: 'NEARLY THERE',
+    hint: 'One more push',
+    layout: [1, 1, 1, 0, 0, 0, 0, 1, 1, 1],
+    entities: [
+      { type: 'FALLING_OBJECT', x: 60, spawnInterval: 2000, fallSpeed: 4 },
+      { type: 'MOVING_PLATFORM', x: 100, y: 120, width: 48, height: 10, startX: 96, endX: 192, speed: 2, direction: 'horizontal' },
+      { type: 'FALLING_OBJECT', x: 200, spawnInterval: 2500, fallSpeed: 3.5 },
+      { type: 'SPIKE', x: 250 }
+    ]
   }
 ];
