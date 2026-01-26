@@ -11,6 +11,8 @@ export class AudioManager {
   private masterGain: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private initialized: boolean = false;
+  private _muted: boolean = false;
+  private _volume: number = AUDIO.MASTER_VOLUME;
 
   private constructor() {
     // Private constructor for singleton pattern
@@ -106,5 +108,51 @@ export class AudioManager {
    */
   get isReady(): boolean {
     return this.initialized;
+  }
+
+  /**
+   * Check if audio is muted
+   */
+  get isMuted(): boolean {
+    return this._muted;
+  }
+
+  /**
+   * Set muted state with smooth fade to prevent clicks
+   * @param muted Whether to mute audio
+   */
+  setMuted(muted: boolean): void {
+    if (!this.masterGain || !this.audioContext) return;
+
+    this._muted = muted;
+    const targetValue = muted ? 0.0001 : this._volume;  // Can't ramp to 0
+    this.masterGain.gain.exponentialRampToValueAtTime(
+      targetValue,
+      this.audioContext.currentTime + 0.05
+    );
+  }
+
+  /**
+   * Toggle mute state
+   */
+  toggleMute(): void {
+    this.setMuted(!this._muted);
+  }
+
+  /**
+   * Set master volume (0.0001 to 1.0)
+   * @param value Volume level
+   */
+  setVolume(value: number): void {
+    // Clamp to valid range (exponentialRamp can't use 0)
+    this._volume = Math.max(0.0001, Math.min(1.0, value));
+
+    // Apply immediately if not muted
+    if (!this._muted && this.masterGain && this.audioContext) {
+      this.masterGain.gain.exponentialRampToValueAtTime(
+        this._volume,
+        this.audioContext.currentTime + 0.05
+      );
+    }
   }
 }
