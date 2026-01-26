@@ -38,10 +38,10 @@ This roadmap continues from v1.0 (phases 1-7) to deliver v2.0 visual parity with
   5. Title screen Snoopy sprite matches original position and appearance
 **Plans:** 4 plans
 Plans:
-- [ ] 08-01-PLAN.md — Multi-color sprite infrastructure + GameMode.TITLE_SCREEN
-- [ ] 08-02-PLAN.md — New 24x21 Snoopy sprites + Player dimensions
-- [ ] 08-03-PLAN.md — Title screen rendering module
-- [ ] 08-04-PLAN.md — Integration + human verification
+- [x] 08-01-PLAN.md — Multi-color sprite infrastructure + GameMode.TITLE_SCREEN
+- [x] 08-02-PLAN.md — New 24x21 Snoopy sprites + Player dimensions
+- [x] 08-03-PLAN.md — Title screen rendering module
+- [x] 08-04-PLAN.md — Integration + human verification
 
 ### Phase 9: Colors + Decorations + Hazard Sprites
 **Goal**: Correct color palette and visual elements matching original
@@ -97,7 +97,7 @@ Phases execute in numeric order: 8 -> 9 -> 10 -> 11
 | 5. Audio System | 2/2 | Complete | 2026-01-25 |
 | 6. Complex Entities | 7/7 | Complete | 2026-01-25 |
 | 7. All 20 Levels + Polish | 6/6 | Complete | 2026-01-26 |
-| 8. Snoopy Sprite + Title Screen | 0/4 | Planned | — |
+| 8. Snoopy Sprite + Title Screen | 4/4 | Complete | 2026-01-26 |
 | 9. Colors + Decorations + Hazards | 0/? | Not Started | — |
 | 10. Water + Level Layout Alignment | 0/? | Not Started | — |
 | 11. Visual Verification Pass | 0/? | Not Started | — |
