@@ -33,9 +33,9 @@ export function renderHUD(
   ctx.textAlign = 'left';
   ctx.fillText(`LIVES: ${lives}`, HUD_CONST.LIVES_X, HUD_CONST.TEXT_Y);
 
-  // Show stage/level number after lives
+  // Show stage/level number after lives (x:50 for good spacing from LIVES text)
   if (levelNumber !== undefined) {
-    ctx.fillText(`STAGE ${levelNumber}`, 70, HUD_CONST.TEXT_Y);
+    ctx.fillText(`STAGE ${levelNumber}`, 50, HUD_CONST.TEXT_Y);
   }
 
   // Level name centered
