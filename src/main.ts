@@ -178,9 +178,23 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = C64_COLORS.BLACK;
   ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.TOP_BAR_HEIGHT);
 
-  // Draw floor
-  ctx.fillStyle = C64_COLORS.FLOOR;
+  // Draw water in pit areas (BEFORE floor - water underneath)
+  ctx.fillStyle = C64_COLORS.WATER;
   const layout = levelManager.layout;
+  for (let i = 0; i < layout.length; i++) {
+    if (layout[i] === 0) {  // Pit tile
+      const tileX = i * SCREEN.TILE_WIDTH;
+      ctx.fillRect(
+        tileX,
+        SCREEN.GROUND_Y,
+        SCREEN.TILE_WIDTH,
+        SCREEN.GAME_HEIGHT - SCREEN.GROUND_Y
+      );
+    }
+  }
+
+  // Draw floor tiles (solid ground - rendered OVER water)
+  ctx.fillStyle = C64_COLORS.FLOOR;
   for (let i = 0; i < layout.length; i++) {
     if (layout[i] !== 0) {
       const tileX = i * SCREEN.TILE_WIDTH;
