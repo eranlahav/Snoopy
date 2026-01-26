@@ -73,7 +73,12 @@ Plans:
   4. Level 5 skull positions match snoopy_1.png exactly
   5. Level 6-8 water/platform layouts match snoopy_4.png, snoopy_5.png
   6. HUD matches original style and positioning
-**Plans**: TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 10-01-PLAN.md — Add water rendering to pit areas
+- [ ] 10-02-PLAN.md — Audit and adjust level layouts
+- [ ] 10-03-PLAN.md — HUD verification and adjustments
+- [ ] 10-04-PLAN.md — Integration + human verification
 
 ### Phase 11: Visual Verification Pass
 **Goal**: Side-by-side comparison and final adjustments
@@ -105,7 +110,7 @@ Phases execute in numeric order: 8 -> 9 -> 10 -> 11
 | 7. All 20 Levels + Polish | 6/6 | Complete | 2026-01-26 |
 | 8. Snoopy Sprite + Title Screen | 4/4 | Complete | 2026-01-26 |
 | 9. Colors + Decorations + Hazards | 5/5 | Complete | 2026-01-26 |
-| 10. Water + Level Layout Alignment | 0/? | Not Started | — |
+| 10. Water + Level Layout Alignment | 0/4 | Not Started | — |
 | 11. Visual Verification Pass | 0/? | Not Started | — |
 
 ---
