@@ -43,21 +43,30 @@ function parseColor(hex: string): { r: number; g: number; b: number } {
 
 /**
  * Convert a bitmask array to ImageData
- * @param bitmask Array of strings, each string is a row of '0' or '1'
- * @param color Hex color string (e.g., '#FFFFFF')
+ * Supports both binary (0/1) and ternary (0/1/2) bitmasks:
+ * - 0 = transparent
+ * - 1 = outline color (outlineColor if provided, else primary color)
+ * - 2 = fill color (primary color)
+ *
+ * @param bitmask Array of strings, each string is a row of '0', '1', or '2'
+ * @param color Hex color string for fill/primary color (e.g., '#FFFFFF')
  * @param ctx Canvas context for creating ImageData
  * @param width Sprite width (default: 16)
  * @param height Sprite height (default: 16)
+ * @param outlineColor Optional hex color for outline ('1' pixels)
  */
 export function createSpriteFromBitmask(
   bitmask: string[],
   color: string,
   ctx: CanvasRenderingContext2D,
   width: number = SPRITE_CONFIG.width,
-  height: number = SPRITE_CONFIG.height
+  height: number = SPRITE_CONFIG.height,
+  outlineColor?: string
 ): ImageData {
   const imageData = ctx.createImageData(width, height);
-  const { r, g, b } = parseColor(color);
+  const fillRgb = parseColor(color);
+  // Use outlineColor if provided, otherwise fall back to primary color
+  const outlineRgb = outlineColor ? parseColor(outlineColor) : fillRgb;
 
   for (let y = 0; y < height; y++) {
     const row = bitmask[y] || '';
@@ -65,14 +74,20 @@ export function createSpriteFromBitmask(
       const pixel = row[x] || '0';
       const index = (y * width + x) * 4;
 
-      if (pixel === '1') {
-        // White pixel - visible
-        imageData.data[index] = r;       // R
-        imageData.data[index + 1] = g;   // G
-        imageData.data[index + 2] = b;   // B
-        imageData.data[index + 3] = 255; // A (opaque)
+      if (pixel === '2') {
+        // Fill pixel - use primary color
+        imageData.data[index] = fillRgb.r;       // R
+        imageData.data[index + 1] = fillRgb.g;   // G
+        imageData.data[index + 2] = fillRgb.b;   // B
+        imageData.data[index + 3] = 255;         // A (opaque)
+      } else if (pixel === '1') {
+        // Outline pixel - use outlineColor if provided, else primary color
+        imageData.data[index] = outlineRgb.r;    // R
+        imageData.data[index + 1] = outlineRgb.g;// G
+        imageData.data[index + 2] = outlineRgb.b;// B
+        imageData.data[index + 3] = 255;         // A (opaque)
       } else {
-        // Transparent pixel
+        // Transparent pixel (pixel === '0' or anything else)
         imageData.data[index] = 0;       // R
         imageData.data[index + 1] = 0;   // G
         imageData.data[index + 2] = 0;   // B
