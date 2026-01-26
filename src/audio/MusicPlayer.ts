@@ -56,8 +56,10 @@ export class MusicPlayer {
     }
 
     // Continue scheduling while playing
+    // Use setTimeout with 50ms interval instead of requestAnimationFrame
+    // to avoid overwhelming the audio system with too many oscillator nodes
     if (this.isPlaying) {
-      requestAnimationFrame(() => this.scheduleNotes());
+      setTimeout(() => this.scheduleNotes(), 50);
     }
   }
 

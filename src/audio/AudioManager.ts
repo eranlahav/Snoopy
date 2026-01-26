@@ -32,23 +32,29 @@ export class AudioManager {
   async initialize(): Promise<void> {
     if (this.initialized) return;
 
-    // Create AudioContext
-    this.audioContext = new AudioContext();
+    try {
+      // Create AudioContext
+      this.audioContext = new AudioContext();
 
-    // Resume if suspended (browser autoplay policy)
-    if (this.audioContext.state === 'suspended') {
-      await this.audioContext.resume();
+      // Resume if suspended (browser autoplay policy)
+      if (this.audioContext.state === 'suspended') {
+        await this.audioContext.resume();
+      }
+
+      // Create master gain node
+      this.masterGain = this.audioContext.createGain();
+      this.masterGain.gain.value = AUDIO.MASTER_VOLUME;
+      this.masterGain.connect(this.audioContext.destination);
+
+      // Pre-generate noise buffer for walk sounds
+      this.noiseBuffer = this.createNoiseBuffer(AUDIO.WALK_DURATION);
+
+      this.initialized = true;
+    } catch (error) {
+      console.error('Failed to initialize audio:', error);
+      // Mark as initialized to prevent repeated failed attempts
+      this.initialized = true;
     }
-
-    // Create master gain node
-    this.masterGain = this.audioContext.createGain();
-    this.masterGain.gain.value = AUDIO.MASTER_VOLUME;
-    this.masterGain.connect(this.audioContext.destination);
-
-    // Pre-generate noise buffer for walk sounds
-    this.noiseBuffer = this.createNoiseBuffer(AUDIO.WALK_DURATION);
-
-    this.initialized = true;
   }
 
   /**
