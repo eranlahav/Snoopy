@@ -3,12 +3,14 @@ import { C64_COLORS, HUD as HUD_CONST, SCREEN } from '../constants';
 /**
  * Render the in-game HUD (top bar)
  * Shows lives on left, level name centered, score on right
+ * Optional loop count shows between level name and score when looping
  */
 export function renderHUD(
   ctx: CanvasRenderingContext2D,
   lives: number,
   score: number,
-  levelName: string
+  levelName: string,
+  loopCount?: number
 ): void {
   ctx.fillStyle = C64_COLORS.WHITE;
   ctx.font = HUD_CONST.FONT;
@@ -20,6 +22,13 @@ export function renderHUD(
   // Level name centered
   ctx.textAlign = 'center';
   ctx.fillText(levelName, HUD_CONST.LEVEL_NAME_X, HUD_CONST.TEXT_Y);
+
+  // Show loop indicator if looping (loop > 0)
+  // loopCount 0 = first playthrough (no display), loopCount 1 = "LOOP 2", etc.
+  if (loopCount && loopCount > 0) {
+    ctx.textAlign = 'right';
+    ctx.fillText(`LOOP ${loopCount + 1}`, SCREEN.GAME_WIDTH - 60, HUD_CONST.TEXT_Y);
+  }
 
   // Score on right (pad with zeros for consistent width)
   ctx.textAlign = 'right';

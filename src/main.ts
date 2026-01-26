@@ -192,12 +192,13 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
     renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
   }
 
-  // Draw HUD (lives, level name, score)
+  // Draw HUD (lives, level name, score, loop count)
   renderHUD(
     ctx,
     gameState.lives,
     gameState.score,
-    levelManager.currentLevel.name
+    levelManager.currentLevel.name,
+    gameState.loopCount
   );
 }
 
@@ -326,8 +327,9 @@ function update(dt: number): void {
   // Update animation (facing direction, walk frame cycling)
   player.updateAnimation(dt);
 
-  // Update dynamic entities
-  levelManager.updateEntities(dt);
+  // Update dynamic entities with speed multiplier
+  const scaledDt = dt * gameState.speedMultiplier;
+  levelManager.updateEntities(scaledDt);
 
   // Platform/Elevator collision - SIMPLIFIED AND ROBUST
   const dynamicEntities = levelManager.getDynamicEntities();
@@ -448,6 +450,9 @@ function update(dt: number): void {
       // Increment loop counter and speed
       gameState.incrementLoop();
 
+      // Update player speed
+      player.setSpeedMultiplier(gameState.speedMultiplier);
+
       // Update music tempo to match new speed
       if (musicPlayer) {
         musicPlayer.setSpeedMultiplier(gameState.speedMultiplier);
@@ -507,7 +512,7 @@ function render(): void {
 const gameLoop = new GameLoop(update, render);
 gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 6');
+console.log('Snoopy C64 Recreation - Phase 7');
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
+console.log('P: Pause | M: Mute | F: Fullscreen');
 console.log('D: Test death | N: Skip level');
-console.log('Press any key or click to enable audio!');
