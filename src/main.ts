@@ -226,6 +226,9 @@ function update(dt: number): void {
 
   const currentInput = input.poll();
 
+  // Save player Y before physics for platform detection
+  const prevPlayerY = player.y;
+
   // Update player physics and state
   player.update(currentInput);
 
@@ -235,53 +238,57 @@ function update(dt: number): void {
   // Update dynamic entities
   levelManager.updateEntities(dt);
 
-  // Platform/Elevator collision - check if player is standing on one
+  // Platform/Elevator collision - SIMPLIFIED AND ROBUST
   const dynamicEntities = levelManager.getDynamicEntities();
   let onPlatform = false;
 
   for (const entity of dynamicEntities) {
     if (entity instanceof MovingPlatform || entity instanceof Elevator) {
-      // Check if player feet are at platform top
       const platformTop = entity.y;
+      const platformLeft = entity.x;
+      const platformRight = entity.x + entity.width;
+
+      // Check horizontal overlap (any part of player over platform)
+      const playerLeft = player.x;
+      const playerRight = player.x + player.width;
+      const horizontalOverlap = playerRight > platformLeft && playerLeft < platformRight;
+
+      if (!horizontalOverlap) continue;
+
+      // Player positions
       const playerBottom = player.y + player.height;
-      const playerCenterX = player.x + player.width / 2;
+      const prevPlayerBottom = prevPlayerY + player.height;
 
-      // Player must be:
-      // 1. Moving downward or stationary (velocityY >= 0)
-      // 2. Feet within a few pixels of platform top
-      // 3. Horizontally overlapping the platform
-      if (
-        player.getVelocityY() >= 0 &&
-        playerBottom >= platformTop &&
-        playerBottom <= platformTop + 8 &&  // Landing tolerance
-        playerCenterX >= entity.x &&
-        playerCenterX <= entity.x + entity.width
-      ) {
-        // Snap player to platform
-        player.y = platformTop - player.height;
-        player.land(platformTop + player.height);  // This resets velocityY
+      // Landing condition: player is falling (or stationary) AND
+      // player feet are at or just below platform top (within 20px tolerance)
+      const isFallingOrStationary = player.getVelocityY() >= 0;
+      const feetNearPlatform = playerBottom >= platformTop && playerBottom <= platformTop + 20;
 
-        // Inherit horizontal velocity from platform
+      // Also check: did player cross platform this frame? (was above, now at/below)
+      const crossedPlatform = prevPlayerBottom <= platformTop && playerBottom >= platformTop;
+
+      if (isFallingOrStationary && (feetNearPlatform || crossedPlatform)) {
+        // Tell player they landed - land() handles positioning:
+        // land(groundY) sets player.y = groundY - height (feet at groundY)
+        player.land(platformTop);
+
+        // Apply platform movement to player
         if (entity instanceof MovingPlatform) {
           player.x += entity.getVelocityX();
+          player.y += entity.getVelocityY();
         }
-
-        // Inherit vertical velocity (for falling platforms/elevators)
         if (entity instanceof Elevator) {
           player.y += entity.getVelocityY();
-          // Trigger elevator when player stands on it
-          entity.trigger();
-        } else if (entity instanceof MovingPlatform) {
-          player.y += entity.getVelocityY();
+          entity.trigger();  // Start elevator rising
         }
 
         onPlatform = true;
-        break;  // Only stand on one platform at a time
+        break;  // Only land on one platform
       }
     }
   }
 
-  // Floor collision (only if not on a platform)
+  // Floor collision (ONLY if not on a platform)
   if (!onPlatform && player.bottom >= SCREEN.GROUND_Y) {
     const floorCheck = levelManager.checkFloorCollision(
       player.x,
@@ -345,12 +352,27 @@ function update(dt: number): void {
     // Add score for completing level
     gameState.addScore(GAME_STATE.LEVEL_COMPLETE_SCORE);
 
-    // Advance level
-    levelManager.nextLevel();
-    loadCurrentLevel();
+    // Check for game loop (completed level 20)
+    if (levelManager.levelNumber === 20) {
+      // Increment loop counter and speed
+      gameState.incrementLoop();
 
-    // Start transition with new level name
-    startTransition(levelManager.currentLevel.name);
+      // Update music tempo to match new speed
+      if (musicPlayer) {
+        musicPlayer.setSpeedMultiplier(gameState.speedMultiplier);
+      }
+
+      // Show WELL DONE message, then restart at level 1
+      startTransition('WELL DONE!');
+      levelManager.reset();  // Back to level 1
+    } else {
+      // Normal level transition
+      levelManager.nextLevel();
+      startTransition(levelManager.currentLevel.name);
+    }
+
+    // Load the new level's hazards
+    loadCurrentLevel();
 
     // Reset player position
     player.reset(STARTING_X, STARTING_Y);
