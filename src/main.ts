@@ -1,5 +1,5 @@
 import './style.css';
-import { Renderer } from './engine/Renderer';
+import { Renderer, toggleFullscreen } from './engine/Renderer';
 import { GameLoop } from './engine/GameLoop';
 import { Input } from './engine/Input';
 import { SCREEN, C64_COLORS, TRANSITION, GAME_STATE, HUD } from './constants';
@@ -133,6 +133,74 @@ function renderTransition(ctx: CanvasRenderingContext2D): void {
   }
 }
 
+function renderPauseOverlay(ctx: CanvasRenderingContext2D): void {
+  // Semi-transparent overlay
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+  ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.GAME_HEIGHT);
+
+  // PAUSED text
+  ctx.fillStyle = C64_COLORS.WHITE;
+  ctx.font = HUD.FONT;
+  ctx.textAlign = 'center';
+  ctx.fillText('PAUSED', SCREEN.GAME_WIDTH / 2, SCREEN.GAME_HEIGHT / 2);
+  ctx.fillText('P-Resume  M-Mute  F-Fullscreen', SCREEN.GAME_WIDTH / 2, SCREEN.GAME_HEIGHT / 2 + 12);
+  ctx.textAlign = 'left';
+}
+
+// Helper to render the game state (used by both PLAYING and PAUSED modes)
+function renderGameState(ctx: CanvasRenderingContext2D): void {
+  // Clear with appropriate background color (darkMode for level 20)
+  const bgColor = levelManager.currentLevel.darkMode
+    ? C64_COLORS.DARK_BACKGROUND
+    : C64_COLORS.BACKGROUND;
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.GAME_HEIGHT);
+
+  // Draw black top bar (always black)
+  ctx.fillStyle = C64_COLORS.BLACK;
+  ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.TOP_BAR_HEIGHT);
+
+  // Draw floor
+  ctx.fillStyle = C64_COLORS.FLOOR;
+  const layout = levelManager.layout;
+  for (let i = 0; i < layout.length; i++) {
+    if (layout[i] !== 0) {
+      const tileX = i * SCREEN.TILE_WIDTH;
+      ctx.fillRect(
+        tileX,
+        SCREEN.GROUND_Y,
+        SCREEN.TILE_WIDTH,
+        SCREEN.GAME_HEIGHT - SCREEN.GROUND_Y
+      );
+    }
+  }
+
+  // Draw hazards
+  for (const hazard of hazards) {
+    hazard.render(ctx);
+  }
+
+  // Draw dynamic entities
+  const dynamicEntitiesToRender = levelManager.getDynamicEntities();
+  for (const entity of dynamicEntitiesToRender) {
+    entity.render(ctx);
+  }
+
+  // Draw player sprite (if visible and not hidden by level flag)
+  if (player.isVisible() && !levelManager.currentLevel.hidePlayer) {
+    const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
+    renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
+  }
+
+  // Draw HUD (lives, level name, score)
+  renderHUD(
+    ctx,
+    gameState.lives,
+    gameState.score,
+    levelManager.currentLevel.name
+  );
+}
+
 // Create player at starting position
 // Place on ground (GROUND_Y - sprite height for feet on ground)
 const STARTING_X = 20;
@@ -176,6 +244,24 @@ document.addEventListener('keydown', async (e) => {
     startTransition(levelManager.currentLevel.name);
     player.reset(STARTING_X, STARTING_Y);
   }
+
+  // QoL: Pause (P)
+  if (e.code === 'KeyP') {
+    gameState.togglePause();
+    return;
+  }
+
+  // QoL: Mute (M)
+  if (e.code === 'KeyM') {
+    AudioManager.getInstance().toggleMute();
+    return;
+  }
+
+  // QoL: Fullscreen (F)
+  if (e.code === 'KeyF') {
+    toggleFullscreen();
+    return;
+  }
 });
 
 // Click handler for audio init (some users click first)
@@ -198,6 +284,11 @@ function update(dt: number): void {
       gameState.endTransition();
       // Level already loaded when transition started
     }
+    return;
+  }
+
+  // Handle paused state - freeze everything
+  if (gameState.mode === GameMode.PAUSED) {
     return;
   }
 
@@ -400,51 +491,16 @@ function render(): void {
     return;
   }
 
+  // Pause overlay - render frozen game state with overlay on top
+  if (gameState.mode === GameMode.PAUSED) {
+    renderGameState(renderer.ctx);
+    renderPauseOverlay(renderer.ctx);
+    renderer.present();
+    return;
+  }
+
   // ===== PLAYING MODE - Normal game rendering =====
-  renderer.clear();
-
-  const ctx = renderer.ctx;
-
-  // Draw floor
-  ctx.fillStyle = C64_COLORS.FLOOR;
-  const layout = levelManager.layout;
-  for (let i = 0; i < layout.length; i++) {
-    if (layout[i] !== 0) {
-      const tileX = i * SCREEN.TILE_WIDTH;
-      ctx.fillRect(
-        tileX,
-        SCREEN.GROUND_Y,
-        SCREEN.TILE_WIDTH,
-        SCREEN.GAME_HEIGHT - SCREEN.GROUND_Y
-      );
-    }
-  }
-
-  // Draw hazards
-  for (const hazard of hazards) {
-    hazard.render(ctx);
-  }
-
-  // Draw dynamic entities
-  const dynamicEntitiesToRender = levelManager.getDynamicEntities();
-  for (const entity of dynamicEntitiesToRender) {
-    entity.render(ctx);
-  }
-
-  // Draw player sprite (if visible)
-  if (player.isVisible()) {
-    const sprite = getPlayerSprite(player.state, player.facingRight, player.walkFrame);
-    renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
-  }
-
-  // Draw HUD (lives, level name, score)
-  renderHUD(
-    ctx,
-    gameState.lives,
-    gameState.score,
-    levelManager.currentLevel.name
-  );
-
+  renderGameState(renderer.ctx);
   renderer.present();
 }
 
