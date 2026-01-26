@@ -10,27 +10,24 @@ Authentic recreation of the original C64 game experience - same visuals, same ph
 
 ## Requirements
 
-### Validated
+### Validated (v1.0 Shipped)
 
-(None yet — ship to validate)
+All v1.0 requirements have been implemented and validated. See archived requirements at `.planning/milestones/v1.0-REQUIREMENTS.md`.
+
+**Summary of v1.0 delivered:**
+- ✅ Core engine with fixed 60fps timestep and dual-canvas rendering
+- ✅ Player character with authentic physics (GRAVITY=0.8, JUMP_FORCE=-10, WALK_SPEED=2)
+- ✅ All 20 original levels with data-driven JSON definitions
+- ✅ Complete entity system (moving spikes, elevators, lasers, platforms, gates)
+- ✅ Game state management (lives, score, level transitions, game over)
+- ✅ Audio system (The Entertainer chiptune, jump/walk/death SFX)
+- ✅ Special effects (invisible hazards, hidden player, dark mode)
+- ✅ Loop-back system (10% speed increase per completion)
+- ✅ QoL features (pause, mute, fullscreen)
 
 ### Active
 
-- [ ] Player can control Snoopy (left, right, jump) with keyboard
-- [ ] Original C64 visual aesthetic (320x200 palette upscaled to 1024x768)
-- [ ] All 20 original levels accurately recreated with correct layouts
-- [ ] Original stiff platformer physics (no air control, fixed jump arcs)
-- [ ] Pixel-perfect collision detection like the original
-- [ ] Original sprite animations (idle, walk, jump, death)
-- [ ] Lives system (3 lives, lose one per death, game over returns to title)
-- [ ] Level progression (reach right edge to complete level)
-- [ ] Death mechanics (instant reset to level start on hazard collision)
-- [ ] Loop-back feature (after level 20, restart at level 1 with increased speed)
-- [ ] Modern chiptune version of "The Entertainer" background music
-- [ ] Authentic sound effects (jump, walk, death sounds)
-- [ ] Level title display between levels
-- [ ] Score/lives display in top bar
-- [ ] Smooth 60fps performance in modern browsers
+(None — v1.0 complete, v2 not yet planned)
 
 ### Out of Scope
 
@@ -85,13 +82,14 @@ Authentic recreation of the original C64 game experience - same visuals, same ph
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Web platform over desktop app | Easy to share, works everywhere, no installation needed | — Pending |
-| 1024x768 resolution | Modern resolution while maintaining 4:3 aspect ratio of original | — Pending |
-| Crisp pixel art style | Upscaled original look, not redrawn or smoothed | — Pending |
-| Keep original physics | The challenge and "feel" comes from stiff controls | — Pending |
-| Modern chiptune music | Avoid SID conversion complexity, create new 8-bit version | — Pending |
-| All 20 levels first | Complete experience more important than prototype | — Pending |
-| No new features | Authenticity over quality-of-life improvements | — Pending |
+| Web platform over desktop app | Easy to share, works everywhere, no installation needed | ✅ Validated |
+| 3x integer scaling (960x600) | Pixel-perfect rendering without blur | ✅ Validated |
+| Dual-canvas architecture | Native 320x200 game logic, upscaled display | ✅ Validated |
+| Keep original physics | The challenge and "feel" comes from stiff controls | ✅ Validated |
+| lockedVelocityX for jumps | Committed trajectory, no air control | ✅ Validated |
+| Per-note oscillators | Reliable WebAudio playback without drift | ✅ Validated |
+| Lazy AudioContext init | Browser autoplay policy compliance | ✅ Validated |
+| Speed multiplier system | 10% increase per loop maintains C64 behavior | ✅ Validated |
 
 ---
-*Last updated: 2026-01-24 after initialization*
+*Last updated: 2026-01-26 after v1.0 milestone completion*
