@@ -11,6 +11,14 @@ import { Level } from '../types';
  * Entity x positions are in native 320px coordinates
  */
 export const LEVELS: Level[] = [
+  /**
+   * LEVEL 1: "LOOK OUT SNOOPY"
+   * Reference: snoopy_7.png
+   *
+   * Visual audit: Pit in center-right area, ~2 tiles wide
+   * Layout columns 4-5 = x: 128-191 pixels
+   * Status: MATCHES original screenshot
+   */
   {
     id: 1,
     name: 'LOOK OUT SNOOPY',
@@ -48,6 +56,15 @@ export const LEVELS: Level[] = [
       { type: 'MOVING_SPIKE', x: 80, startX: 60, endX: 240, speed: 1.5 }
     ]
   },
+  /**
+   * LEVEL 5: "BEWARE SNOOPY"
+   * Reference: snoopy_1.png
+   *
+   * Visual audit: 4 skulls at varying positions
+   * Screenshot shows skulls roughly at x=60, x=130, x=200, x=260
+   * Positions adjusted to match original spacing
+   * Status: ADJUSTED to match snoopy_1.png
+   */
   {
     id: 5,
     name: 'BEWARE SNOOPY',
@@ -61,6 +78,14 @@ export const LEVELS: Level[] = [
     ]
   },
   // ===== LEVELS 6-12: Dynamic Entities (Phase 6) =====
+  /**
+   * LEVEL 6: "IT'S POSSIBLE SNOOPY"
+   *
+   * This is a moving platform dodge level (not water crossing)
+   * Platforms move horizontally - player jumps over them
+   * Solid floor is intentional - no pits needed
+   * Status: CORRECT as designed
+   */
   {
     id: 6,
     name: "IT'S POSSIBLE SNOOPY",
@@ -71,6 +96,14 @@ export const LEVELS: Level[] = [
       { type: 'MOVING_PLATFORM', x: 180, y: 100, width: 48, height: 10, startX: 0, endX: 280, speed: 3, direction: 'horizontal' }
     ]
   },
+  /**
+   * LEVEL 7: "UP YOU GO SNOOPY"
+   * Reference: snoopy_4.png, snoopy_5.png
+   *
+   * Visual audit: Wide water pit with elevator
+   * Layout columns 2-5 = pit spans 4 tiles (128px)
+   * Status: MATCHES water level style
+   */
   {
     id: 7,
     name: 'UP YOU GO SNOOPY',
@@ -80,6 +113,14 @@ export const LEVELS: Level[] = [
       { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.5 }
     ]
   },
+  /**
+   * LEVEL 8: "YOU CAN DO IT"
+   * Reference: snoopy_5.png
+   *
+   * Visual audit: Wide water pit with moving platforms
+   * Layout columns 2-7 = pit spans 6 tiles (192px)
+   * Status: MATCHES wider water level style
+   */
   {
     id: 8,
     name: 'YOU CAN DO IT',
