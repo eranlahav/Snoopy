@@ -20,6 +20,7 @@ import {
   HAZARD_CONFIG
 } from './HazardSprites';
 import { PlayerState } from '../types';
+import { C64_COLORS } from '../constants';
 
 // Sprite cache for pre-converted ImageData
 const spriteCache: Map<string, ImageData> = new Map();
@@ -252,25 +253,25 @@ export function renderSprite(
  * Call this once after initSpriteCache with the game canvas context
  */
 export function initHazardCache(ctx: CanvasRenderingContext2D): void {
-  const color = '#FFFFFF';  // White sprites (can be colored differently if needed)
-
-  // Create spike sprite (16x8)
+  // Spike: solid black triangle (uses '1' pixels only)
   const spikeSprite = createSpriteFromBitmask(
     SPIKE_SPRITE,
-    color,
+    C64_COLORS.HAZARD,    // Black fill for spikes
     ctx,
     HAZARD_CONFIG.spike.width,
     HAZARD_CONFIG.spike.height
   );
   spriteCache.set('SPIKE', spikeSprite);
 
-  // Create skull sprite (16x16)
+  // Skull: black body (1) with white eye holes (2)
+  // Uses ternary bitmask: 1=black outline/body, 2=white fill/eyes
   const skullSprite = createSpriteFromBitmask(
     SKULL_SPRITE,
-    color,
+    C64_COLORS.WHITE,     // Fill color = white (for '2' eye pixels)
     ctx,
     HAZARD_CONFIG.skull.width,
-    HAZARD_CONFIG.skull.height
+    HAZARD_CONFIG.skull.height,
+    C64_COLORS.HAZARD     // Outline color = black (for '1' body pixels)
   );
   spriteCache.set('SKULL', skullSprite);
 
