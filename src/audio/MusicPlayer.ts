@@ -14,6 +14,7 @@ export class MusicPlayer {
   private nextNoteTime = 0;
   private isPlaying = false;
   private scheduleAheadTime = 0.1; // Schedule 100ms ahead
+  private speedMultiplier = 1.0;  // Tempo scaling (higher = faster)
 
   constructor() {
     const audio = AudioManager.getInstance();
@@ -45,8 +46,10 @@ export class MusicPlayer {
     // Schedule notes ahead to prevent gaps
     while (this.nextNoteTime < this.ctx.currentTime + this.scheduleAheadTime) {
       const note = this.sequence[this.currentNoteIndex];
-      this.playNote(note.frequency, this.nextNoteTime, note.duration);
-      this.nextNoteTime += note.duration;
+      // Scale duration by speed multiplier (higher = faster = shorter notes)
+      const scaledDuration = note.duration / this.speedMultiplier;
+      this.playNote(note.frequency, this.nextNoteTime, scaledDuration);
+      this.nextNoteTime += scaledDuration;
 
       // Loop back to start when melody ends
       this.currentNoteIndex = (this.currentNoteIndex + 1) % this.sequence.length;
@@ -74,6 +77,14 @@ export class MusicPlayer {
 
     osc.start(time);
     osc.stop(time + duration);
+  }
+
+  /**
+   * Set tempo speed multiplier
+   * @param multiplier Speed factor (1.0 = normal, 1.1 = 10% faster, etc.)
+   */
+  setSpeedMultiplier(multiplier: number): void {
+    this.speedMultiplier = multiplier;
   }
 
   // CRITICAL: No stop method for death - music NEVER stops during gameplay
