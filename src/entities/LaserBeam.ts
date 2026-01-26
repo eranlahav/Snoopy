@@ -56,8 +56,8 @@ export class LaserBeam extends DynamicEntity {
 
   render(ctx: CanvasRenderingContext2D): void {
     if (this.isActive()) {
-      // Active state: solid red beam
-      ctx.fillStyle = C64_COLORS.HAZARD_RED;
+      // Active state: solid blue beam (matches C64 original)
+      ctx.fillStyle = C64_COLORS.LASER;  // #0000AA
       ctx.fillRect(
         Math.floor(this.x),
         Math.floor(this.y),
@@ -65,10 +65,10 @@ export class LaserBeam extends DynamicEntity {
         this.height
       );
     } else if (this.isWarning()) {
-      // Warning state: flashing red (toggle every 100ms)
+      // Warning state: flashing blue (toggle every 100ms)
       const flash = Math.floor(this.timer / 100) % 2 === 0;
       if (flash) {
-        ctx.fillStyle = C64_COLORS.HAZARD_RED;
+        ctx.fillStyle = C64_COLORS.LASER;  // #0000AA
         ctx.globalAlpha = 0.5;  // Semi-transparent warning
         ctx.fillRect(
           Math.floor(this.x),
