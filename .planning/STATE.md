@@ -10,18 +10,19 @@ See: .planning/PROJECT.md (updated 2026-01-26)
 ## Current Position
 
 Milestone: v2.0 Visual Parity
-Phase: 8 of 11 (Snoopy Sprite + Title Screen) - Not Started
-Status: Milestone initialized, ready to plan Phase 8
-Last activity: 2026-01-26 - Started v2.0 milestone
+Phase: 8 of 11 (Snoopy Sprite + Title Screen)
+Plan: 1 of 4 complete
+Status: In progress
+Last activity: 2026-01-26 - Completed 08-01-PLAN.md
 
-Progress: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 6%
 
 ## v2.0 Scope
 
 **Goal:** Pixel-perfect visual alignment with original C64 game
 
 **Phases:**
-- Phase 8: Snoopy Sprite + Title Screen (11 requirements)
+- Phase 8: Snoopy Sprite + Title Screen (11 requirements) - In Progress
 - Phase 9: Colors + Decorations + Hazards (10 requirements)
 - Phase 10: Water + Level Layout Alignment (11 requirements)
 - Phase 11: Visual Verification Pass (verification)
@@ -40,13 +41,21 @@ Progress: [░░░░░░░░░░░░░░░░░░░░░░░
 - 28 TypeScript files
 - 3,703 lines of code
 - 109 git commits
-- 3 days (2026-01-24 → 2026-01-26)
+- 3 days (2026-01-24 -> 2026-01-26)
 
 **Archives:**
 - `.planning/milestones/v1.0-ROADMAP.md`
 - `.planning/milestones/v1.0-REQUIREMENTS.md`
 
 ## Accumulated Context
+
+### Key Decisions (v2.0)
+
+| Plan | Decision | Rationale |
+|------|----------|-----------|
+| 08-01 | outlineColor param is optional | Backward compatibility with existing binary bitmasks |
+| 08-01 | TITLE_SCREEN first enum value | Initial game state before gameplay |
+| 08-01 | reset() goes to PLAYING | Restart skips title screen |
 
 ### Key Decisions (v1.0)
 
@@ -67,9 +76,9 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-26
-Stopped at: v2.0 milestone initialized
+Last session: 2026-01-26T11:11:28Z
+Stopped at: Completed 08-01-PLAN.md
 Resume file: None
 
 ---
-*Next action: /gsd:plan-phase 8*
+*Next action: /gsd:execute-plan 08-02*
