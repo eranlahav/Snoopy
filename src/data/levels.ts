@@ -197,5 +197,31 @@ export const LEVELS: Level[] = [
       { type: 'FALLING_OBJECT', x: 200, spawnInterval: 2500, fallSpeed: 3.5 },
       { type: 'SPIKE', x: 250 }
     ]
+  },
+  {
+    id: 19,
+    name: 'WHERE IS SNOOPY?',
+    hint: 'Navigate blind',
+    layout: [1, 1, 1, 0, 0, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'SPIKE', x: 80 },
+      { type: 'SPIKE', x: 180 },
+      { type: 'SKULL', x: 250 }
+    ],
+    hidePlayer: true  // Player sprite invisible but controls still work
+  },
+  {
+    id: 20,
+    name: 'AT NIGHT',
+    hint: 'The final challenge',
+    layout: [1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
+    entities: [
+      { type: 'MOVING_SPIKE', x: 50, startX: 30, endX: 100, speed: 2.5 },
+      { type: 'SKULL', x: 110 },
+      { type: 'LASER_BEAM', x: 175, interval: 2000, activeDuration: 900 },
+      { type: 'FALLING_OBJECT', x: 230, spawnInterval: 2200, fallSpeed: 3.5 },
+      { type: 'SPIKE', x: 280 }
+    ],
+    darkMode: true  // Dark background for final level
   }
 ];
