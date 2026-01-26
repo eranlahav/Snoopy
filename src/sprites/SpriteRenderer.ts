@@ -129,7 +129,8 @@ function flipImageData(
  * Call this once at game startup with the game canvas context
  */
 export function initSpriteCache(ctx: CanvasRenderingContext2D): void {
-  const color = '#FFFFFF'; // White sprites (C64 style)
+  const fillColor = '#FFFFFF';    // White fill (C64 style)
+  const outlineColor = '#000000'; // Black outline
 
   // Create all base sprites
   const sprites: Record<string, string[]> = {
@@ -141,8 +142,15 @@ export function initSpriteCache(ctx: CanvasRenderingContext2D): void {
   };
 
   for (const [name, bitmask] of Object.entries(sprites)) {
-    // Create right-facing sprite
-    const rightSprite = createSpriteFromBitmask(bitmask, color, ctx);
+    // Create right-facing sprite with black outline and white fill
+    const rightSprite = createSpriteFromBitmask(
+      bitmask,
+      fillColor,
+      ctx,
+      SPRITE_CONFIG.width,
+      SPRITE_CONFIG.height,
+      outlineColor
+    );
     spriteCache.set(`${name}_RIGHT`, rightSprite);
 
     // Create left-facing sprite (flipped)
@@ -151,6 +159,7 @@ export function initSpriteCache(ctx: CanvasRenderingContext2D): void {
   }
 
   // Initialize temporary canvas for rendering with transparency
+  // Uses new 24x21 dimensions from SPRITE_CONFIG
   tempCanvas = document.createElement('canvas');
   tempCanvas.width = SPRITE_CONFIG.width;
   tempCanvas.height = SPRITE_CONFIG.height;
