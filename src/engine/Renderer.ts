@@ -47,3 +47,14 @@ export class Renderer {
     );
   }
 }
+
+/**
+ * Toggle fullscreen mode using standard Fullscreen API
+ */
+export function toggleFullscreen(): void {
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(console.error);
+  } else {
+    document.documentElement.requestFullscreen().catch(console.error);
+  }
+}

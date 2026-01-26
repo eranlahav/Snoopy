@@ -13,6 +13,7 @@ export const SCREEN = {
 
 export const C64_COLORS = {
   BACKGROUND: '#70A4B2',
+  DARK_BACKGROUND: '#1A1A2E',  // Dark blue-black for level 20
   FLOOR: '#A8E72E',
   BLACK: '#000000',
   WHITE: '#FFFFFF',
