@@ -130,5 +130,50 @@ export const LEVELS: Level[] = [
       { type: 'FALLING_OBJECT', x: 160, spawnInterval: 1800, fallSpeed: 4 },
       { type: 'FALLING_OBJECT', x: 240, spawnInterval: 3000, fallSpeed: 3 }
     ]
+  },
+  // ===== LEVELS 13-20: Special Effects + Final Challenges (Phase 7) =====
+  {
+    id: 13,
+    name: "IT'S INVISIBLE",
+    hint: 'Trust your instincts',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'INVISIBLE_HAZARD', x: 80 },
+      { type: 'INVISIBLE_HAZARD', x: 140 },
+      { type: 'INVISIBLE_HAZARD', x: 200 },
+      { type: 'INVISIBLE_HAZARD', x: 260 }
+    ]
+  },
+  {
+    id: 14,
+    name: 'CATCH IT',
+    hint: 'Fast reflexes required',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'MOVING_SPIKE', x: 50, startX: 30, endX: 280, speed: 4 },
+      { type: 'SPIKE', x: 160 }
+    ]
+  },
+  {
+    id: 15,
+    name: 'TOUGH LUCK',
+    hint: 'Combine your skills',
+    layout: [1, 1, 0, 1, 1, 1, 0, 1, 1, 1],
+    entities: [
+      { type: 'SPIKE', x: 110 },
+      { type: 'SKULL', x: 200 },
+      { type: 'MOVING_SPIKE', x: 240, startX: 220, endX: 300, speed: 2 }
+    ]
+  },
+  {
+    id: 16,
+    name: 'TRICKY SNOOPY',
+    hint: 'Watch the patterns',
+    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    entities: [
+      { type: 'LASER_BEAM', x: 70, interval: 2000, activeDuration: 800 },
+      { type: 'MOVING_SPIKE', x: 150, startX: 100, endX: 200, speed: 2.5 },
+      { type: 'LASER_BEAM', x: 250, interval: 2500, activeDuration: 1000 }
+    ]
   }
 ];
