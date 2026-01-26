@@ -13,7 +13,7 @@ Milestone: v2.0 Visual Parity
 Phase: 8 of 11 (Snoopy Sprite + Title Screen)
 Plan: 3 of 4 complete
 Status: In progress
-Last activity: 2026-01-26 - Completed 08-03-PLAN.md
+Last activity: 2026-01-26 - Completed 08-02-PLAN.md
 
 Progress: [███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 19%
 
@@ -56,6 +56,9 @@ Progress: [███████░░░░░░░░░░░░░░░░
 | 08-01 | outlineColor param is optional | Backward compatibility with existing binary bitmasks |
 | 08-01 | TITLE_SCREEN first enum value | Initial game state before gameplay |
 | 08-01 | reset() goes to PLAYING | Restart skips title screen |
+| 08-02 | 24x21 sprite dimensions | Based on C64 reference screenshot analysis |
+| 08-02 | Ternary encoding (0/1/2) | transparent, black outline, white fill |
+| 08-02 | Subtle walk animation | 2-3 pixel leg shift, not dramatic scissor |
 | 08-03 | measureText for per-letter positioning | Handles variable-width fonts accurately |
 | 08-03 | Sprite position 148,155 | Centered horizontally below credit text |
 
@@ -78,8 +81,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-26T13:18:00Z
-Stopped at: Completed 08-03-PLAN.md
+Last session: 2026-01-26T11:18:35Z
+Stopped at: Completed 08-02-PLAN.md
 Resume file: None
 
 ---
