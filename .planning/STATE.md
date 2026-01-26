@@ -5,18 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-01-26)
 
 **Core value:** Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs - but running smoothly at modern resolutions
-**Current focus:** v1.0 Complete — Planning v2
+**Current focus:** Milestone v2.0 Visual Parity
 
 ## Current Position
 
-Milestone: v1.0 ✅ SHIPPED
-Phase: All 7 phases complete
-Status: Milestone archived, ready for next version
-Last activity: 2026-01-26 - Completed v1.0 milestone
+Milestone: v2.0 Visual Parity
+Phase: 8 of 11 (Snoopy Sprite + Title Screen) - Not Started
+Status: Milestone initialized, ready to plan Phase 8
+Last activity: 2026-01-26 - Started v2.0 milestone
 
-Progress: [████████████████████████████████████████] 100%
+Progress: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%
 
-## v1.0 Summary
+## v2.0 Scope
+
+**Goal:** Pixel-perfect visual alignment with original C64 game
+
+**Phases:**
+- Phase 8: Snoopy Sprite + Title Screen (11 requirements)
+- Phase 9: Colors + Decorations + Hazards (10 requirements)
+- Phase 10: Water + Level Layout Alignment (11 requirements)
+- Phase 11: Visual Verification Pass (verification)
+
+**Reference Materials:**
+- Screenshots/snoopy_1-8.png (gameplay screenshots)
+- Screenshots/snoopy-sprite_1-5.png (sprite closeups)
+- YouTube video: https://www.youtube.com/watch?v=fAtX_UmBx1U
+
+## v1.0 Summary (Complete)
 
 **Delivered:** Faithful recreation of 1984 C64 Snoopy platformer
 
@@ -30,25 +45,6 @@ Progress: [███████████████████████
 **Archives:**
 - `.planning/milestones/v1.0-ROADMAP.md`
 - `.planning/milestones/v1.0-REQUIREMENTS.md`
-
-## Performance Metrics
-
-**Velocity:**
-- Total plans completed: 29
-- Average duration: 3.2 min
-- Total execution time: 100 min
-
-**By Phase:**
-
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| 1. Core Engine | 3/3 | 20 min | 6.7 min |
-| 2. Player Physics | 3/3 | 10 min | 3.3 min |
-| 3. Level System | 5/5 | 18 min | 3.6 min |
-| 4. Game State + Core Loop | 3/3 | 11 min | 3.7 min |
-| 5. Audio System | 2/2 | 7 min | 3.5 min |
-| 6. Complex Entities | 7/7 | 17 min | 2.8 min |
-| 7. All 20 Levels + Polish | 6/6 | 17 min | 2.8 min |
 
 ## Accumulated Context
 
@@ -72,8 +68,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: v1.0 milestone complete and archived
+Stopped at: v2.0 milestone initialized
 Resume file: None
 
 ---
-*Next action: /gsd:new-milestone to plan v2 features*
+*Next action: /gsd:plan-phase 8*

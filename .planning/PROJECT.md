@@ -8,6 +8,19 @@ A faithful web-based recreation of the 1984 Commodore 64 platformer "Snoopy" - a
 
 Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs - but running smoothly at modern resolutions so it can be enjoyed today.
 
+## Current Milestone: v2.0 Visual Parity
+
+**Goal:** Achieve pixel-perfect visual alignment with the original C64 game
+
+**Target features:**
+- Accurate Snoopy sprite (larger, detailed, authentic animation frames)
+- Correct background/floor colors (gray background, green floor)
+- Wooden fence decorations at screen edges
+- Blue water in pit areas
+- Black hazards with correct coloring (skulls with eyes, triangular spikes)
+- Title screen with original branding and logo
+- Level layout alignment with original positions
+
 ## Requirements
 
 ### Validated (v1.0 Shipped)
@@ -27,7 +40,7 @@ All v1.0 requirements have been implemented and validated. See archived requirem
 
 ### Active
 
-(None — v1.0 complete, v2 not yet planned)
+See `.planning/REQUIREMENTS.md` for v2.0 requirements.
 
 ### Out of Scope
 
@@ -44,7 +57,7 @@ All v1.0 requirements have been implemented and validated. See archived requirem
 
 **Original Game Background:**
 - Released in 1984 for Commodore 64
-- Created by one programmer (likely unlicensed use of Snoopy character)
+- Created by C. Kramer, published by Radarsoft
 - Known for brutally difficult gameplay with no mid-air jump control
 - Features progression through 20 distinct levels with unique hazards
 - Loops infinitely with increasing speed after completion
@@ -58,7 +71,7 @@ All v1.0 requirements have been implemented and validated. See archived requirem
 - Audio frequency maps for procedural sound generation
 - Original C64 disk image (Snoopy-PD.d64) for reference
 - SID music file (Snoopy.sid) for "The Entertainer"
-- Screenshots from original game
+- **Screenshots from original game** (Screenshots/ folder with 8 gameplay + 5 sprite references)
 
 **User Context:**
 - Played this game as a child on C64
@@ -92,4 +105,4 @@ All v1.0 requirements have been implemented and validated. See archived requirem
 | Speed multiplier system | 10% increase per loop maintains C64 behavior | ✅ Validated |
 
 ---
-*Last updated: 2026-01-26 after v1.0 milestone completion*
+*Last updated: 2026-01-26 after v2.0 milestone start*
