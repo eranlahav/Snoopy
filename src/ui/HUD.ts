@@ -10,7 +10,8 @@ export function renderHUD(
   lives: number,
   score: number,
   levelName: string,
-  loopCount?: number
+  loopCount?: number,
+  levelNumber?: number
 ): void {
   ctx.fillStyle = C64_COLORS.WHITE;
   ctx.font = HUD_CONST.FONT;
@@ -18,6 +19,11 @@ export function renderHUD(
   // Lives on left: "LIVES: 3"
   ctx.textAlign = 'left';
   ctx.fillText(`LIVES: ${lives}`, HUD_CONST.LIVES_X, HUD_CONST.TEXT_Y);
+
+  // Show stage/level number after lives
+  if (levelNumber !== undefined) {
+    ctx.fillText(`STAGE ${levelNumber}`, 70, HUD_CONST.TEXT_Y);
+  }
 
   // Level name centered
   ctx.textAlign = 'center';

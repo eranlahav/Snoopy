@@ -192,13 +192,14 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
     renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
   }
 
-  // Draw HUD (lives, level name, score, loop count)
+  // Draw HUD (lives, level name, score, loop count, level number)
   renderHUD(
     ctx,
     gameState.lives,
     gameState.score,
     levelManager.currentLevel.name,
-    gameState.loopCount
+    gameState.loopCount,
+    levelManager.levelNumber
   );
 }
 

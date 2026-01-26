@@ -17,9 +17,11 @@ export class InvisibleHazard extends DynamicEntity {
     // Static - no movement
   }
 
-  render(_ctx: CanvasRenderingContext2D): void {
-    // Intentionally empty - invisible hazard has collision but no visual
-    // This is the key feature: collision detection works, but nothing is drawn
+  render(ctx: CanvasRenderingContext2D): void {
+    // Draw a faint semi-transparent outline so players can see the hazard
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';  // Faint white outline
+    ctx.lineWidth = 1;
+    ctx.strokeRect(this.x, this.y, this.width, this.height);
   }
 
   isLethal(): boolean {
