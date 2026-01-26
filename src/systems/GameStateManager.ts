@@ -13,11 +13,18 @@ export class GameStateManager {
   constructor() {
     this._lives = GAME_STATE.INITIAL_LIVES;
     this._score = 0;
-    this._mode = GameMode.PLAYING;
+    this._mode = GameMode.TITLE_SCREEN;
     this._levelNumber = 1;
     this._speedMultiplier = 1.0;
     this._loopCount = 0;
     this._previousMode = GameMode.PLAYING;
+  }
+
+  // Start game from title screen (any key press)
+  startGame(): void {
+    if (this._mode === GameMode.TITLE_SCREEN) {
+      this._mode = GameMode.PLAYING;
+    }
   }
 
   // Getters for read-only access
