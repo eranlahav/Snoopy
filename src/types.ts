@@ -5,7 +5,8 @@ export interface GameState {
 export enum GameMode {
   PLAYING = 'PLAYING',
   LEVEL_TRANSITION = 'LEVEL_TRANSITION',
-  GAME_OVER = 'GAME_OVER'
+  GAME_OVER = 'GAME_OVER',
+  PAUSED = 'PAUSED'
 }
 
 export interface InputState {
@@ -25,14 +26,15 @@ export enum PlayerState {
 // Entity types for level objects
 export type HazardType = 'SPIKE' | 'SKULL' | 'PILLAR';
 
-// Dynamic entity types (Phase 6)
+// Dynamic entity types (Phase 6 + Phase 7)
 export type DynamicEntityType =
   | 'MOVING_SPIKE'
   | 'ELEVATOR'
   | 'LASER_BEAM'
   | 'MOVING_PLATFORM'
   | 'FALLING_OBJECT'
-  | 'MOVING_GATE';
+  | 'MOVING_GATE'
+  | 'INVISIBLE_HAZARD';
 
 export type EntityType = HazardType | DynamicEntityType;
 
@@ -64,4 +66,8 @@ export interface Level {
   hint: string;         // Hint text for player
   layout: number[];     // 10-element array: 0=pit, 1=solid, 2=spike
   entities: EntityDef[];// Static and moving hazards
+  // Special level flags (Phase 7)
+  hidePlayer?: boolean;    // Level 19: player sprite hidden but controls work
+  hideHazards?: boolean;   // Level 13: static hazards hidden but collision active
+  darkMode?: boolean;      // Level 20: dark background palette
 }

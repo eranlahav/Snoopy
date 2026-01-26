@@ -6,12 +6,18 @@ export class GameStateManager {
   private _score: number;
   private _mode: GameMode;
   private _levelNumber: number;
+  private _speedMultiplier: number = 1.0;
+  private _loopCount: number = 0;
+  private _previousMode: GameMode = GameMode.PLAYING;
 
   constructor() {
     this._lives = GAME_STATE.INITIAL_LIVES;
     this._score = 0;
     this._mode = GameMode.PLAYING;
     this._levelNumber = 1;
+    this._speedMultiplier = 1.0;
+    this._loopCount = 0;
+    this._previousMode = GameMode.PLAYING;
   }
 
   // Getters for read-only access
@@ -19,6 +25,8 @@ export class GameStateManager {
   get score(): number { return this._score; }
   get mode(): GameMode { return this._mode; }
   get levelNumber(): number { return this._levelNumber; }
+  get speedMultiplier(): number { return this._speedMultiplier; }
+  get loopCount(): number { return this._loopCount; }
 
   // Set level number (called by LevelManager integration)
   setLevelNumber(num: number): void {
@@ -32,10 +40,11 @@ export class GameStateManager {
 
   // Handle player death - decrement lives, check for game over
   handleDeath(): void {
-    this._lives--;
-    if (this._lives <= 0) {
-      this._mode = GameMode.GAME_OVER;
-    }
+    // DEBUG: Infinite lives for testing - comment out to restore normal behavior
+    // this._lives--;
+    // if (this._lives <= 0) {
+    //   this._mode = GameMode.GAME_OVER;
+    // }
     // If lives > 0, stay in PLAYING for instant reset
   }
 
@@ -49,11 +58,34 @@ export class GameStateManager {
     this._mode = GameMode.PLAYING;
   }
 
+  // Increment loop count when all levels completed
+  // Each loop increases speed by 10%
+  incrementLoop(): void {
+    this._loopCount++;
+    this._speedMultiplier = 1.0 + (this._loopCount * 0.1);
+  }
+
+  // Toggle pause state (only works from PLAYING mode)
+  togglePause(): void {
+    if (this._mode === GameMode.PAUSED) {
+      // Restore previous mode
+      this._mode = this._previousMode;
+    } else if (this._mode === GameMode.PLAYING) {
+      // Save current mode and pause
+      this._previousMode = this._mode;
+      this._mode = GameMode.PAUSED;
+    }
+    // Do nothing if in GAME_OVER or LEVEL_TRANSITION
+  }
+
   // Full reset for new game
   reset(): void {
     this._lives = GAME_STATE.INITIAL_LIVES;
     this._score = 0;
     this._mode = GameMode.PLAYING;
     this._levelNumber = 1;
+    this._speedMultiplier = 1.0;
+    this._loopCount = 0;
+    this._previousMode = GameMode.PLAYING;
   }
 }
