@@ -17,6 +17,7 @@ import { renderHUD, renderGameOver } from './ui/HUD';
 import { AudioManager } from './audio/AudioManager';
 import { MusicPlayer } from './audio/MusicPlayer';
 import { playDeathSound } from './audio/SoundEffects';
+import { renderTitleScreen } from './ui/TitleScreen';
 
 const renderer = new Renderer('game');
 const input = new Input();
@@ -240,6 +241,13 @@ document.addEventListener('keydown', async (e) => {
   // Initialize audio on first key press
   await initAudio();
 
+  // Title screen - any key starts the game
+  if (gameState.mode === GameMode.TITLE_SCREEN) {
+    gameState.startGame();
+    startTransition(levelManager.currentLevel.name);
+    return;
+  }
+
   // Game over - space to restart
   if (gameState.mode === GameMode.GAME_OVER && e.code === 'Space') {
     gameState.reset();
@@ -286,6 +294,11 @@ document.addEventListener('keydown', async (e) => {
 document.addEventListener('click', initAudio);
 
 function update(dt: number): void {
+  // Title screen has no update logic - just waits for key press
+  if (gameState.mode === GameMode.TITLE_SCREEN) {
+    return;
+  }
+
   // Sync level number to game state
   gameState.setLevelNumber(levelManager.levelNumber);
 
@@ -499,6 +512,13 @@ function update(dt: number): void {
 }
 
 function render(): void {
+  // Title screen renders its own content
+  if (gameState.mode === GameMode.TITLE_SCREEN) {
+    renderTitleScreen(renderer.ctx);
+    renderer.present();
+    return;
+  }
+
   // Transition renders its own screen
   if (gameState.mode === GameMode.LEVEL_TRANSITION) {
     renderTransition(renderer.ctx);
@@ -529,7 +549,7 @@ function render(): void {
 const gameLoop = new GameLoop(update, render);
 gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 7');
+console.log('Snoopy C64 Recreation - Phase 8');
+console.log('Press any key to start!');
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
 console.log('P: Pause | M: Mute | F: Fullscreen');
-console.log('D: Test death | N: Skip level');
