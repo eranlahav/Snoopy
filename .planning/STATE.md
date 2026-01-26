@@ -11,11 +11,11 @@ See: .planning/PROJECT.md (updated 2026-01-26)
 
 Milestone: v2.0 Visual Parity
 Phase: 10 of 11 (Water + Level Layout Alignment)
-Plan: 3 of 3 complete
-Status: Phase complete
-Last activity: 2026-01-26 - Completed 10-03-PLAN.md
+Plan: 3 of 4 complete
+Status: In progress
+Last activity: 2026-01-26 - Completed 10-02-PLAN.md
 
-Progress: [████████████████████████████████████░░░░] 90%
+Progress: [████████████████████████████████████░░░░] 87%
 
 ## v2.0 Scope
 
@@ -69,6 +69,8 @@ Progress: [███████████████████████
 | 10-01 | WATER uses same hex as BLUE (#0000AA) | Semantic naming with authentic C64 color |
 | 10-01 | Water renders BEFORE floor | Correct z-order prevents edge bleeding |
 | 10-03 | STAGE display at x:50 | Better spacing from LIVES text |
+| 10-02 | Level 5 skulls at x:60,130,200,260 | Adjusted to match snoopy_1.png |
+| 10-02 | Level 6 solid floor correct | Platform dodge level, not water crossing |
 
 ### Key Decisions (v1.0)
 
@@ -90,8 +92,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 10-03-PLAN.md (Phase 10 complete)
+Stopped at: Completed 10-02-PLAN.md
 Resume file: None
 
 ---
-*Next action: Execute Phase 11 (Visual Verification Pass)*
+*Next action: Execute 10-04-PLAN.md (remaining Phase 10 plan)*
