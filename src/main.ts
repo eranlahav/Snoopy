@@ -18,6 +18,7 @@ import { AudioManager } from './audio/AudioManager';
 import { MusicPlayer } from './audio/MusicPlayer';
 import { playDeathSound } from './audio/SoundEffects';
 import { renderTitleScreen } from './ui/TitleScreen';
+import { renderFences } from './sprites/FenceSprites';
 
 const renderer = new Renderer('game');
 const input = new Input();
@@ -191,6 +192,9 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
       );
     }
   }
+
+  // Draw fences (decorative, behind gameplay elements)
+  renderFences(ctx);
 
   // Draw hazards
   for (const hazard of hazards) {
