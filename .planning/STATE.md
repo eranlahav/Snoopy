@@ -11,11 +11,11 @@ See: .planning/PROJECT.md (updated 2026-01-26)
 
 Milestone: v2.0 Visual Parity
 Phase: 8 of 11 (Snoopy Sprite + Title Screen)
-Plan: 1 of 4 complete
+Plan: 3 of 4 complete
 Status: In progress
-Last activity: 2026-01-26 - Completed 08-01-PLAN.md
+Last activity: 2026-01-26 - Completed 08-03-PLAN.md
 
-Progress: [██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 6%
+Progress: [███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 19%
 
 ## v2.0 Scope
 
@@ -56,6 +56,8 @@ Progress: [██░░░░░░░░░░░░░░░░░░░░░
 | 08-01 | outlineColor param is optional | Backward compatibility with existing binary bitmasks |
 | 08-01 | TITLE_SCREEN first enum value | Initial game state before gameplay |
 | 08-01 | reset() goes to PLAYING | Restart skips title screen |
+| 08-03 | measureText for per-letter positioning | Handles variable-width fonts accurately |
+| 08-03 | Sprite position 148,155 | Centered horizontally below credit text |
 
 ### Key Decisions (v1.0)
 
@@ -76,9 +78,9 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-26T11:11:28Z
-Stopped at: Completed 08-01-PLAN.md
+Last session: 2026-01-26T13:18:00Z
+Stopped at: Completed 08-03-PLAN.md
 Resume file: None
 
 ---
-*Next action: /gsd:execute-plan 08-02*
+*Next action: /gsd:execute-plan 08-04*
