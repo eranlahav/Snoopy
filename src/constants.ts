@@ -12,13 +12,35 @@ export const SCREEN = {
 } as const;
 
 export const C64_COLORS = {
-  BACKGROUND: '#70A4B2',
-  DARK_BACKGROUND: '#1A1A2E',  // Dark blue-black for level 20
-  FLOOR: '#A8E72E',
+  // Authentic C64 palette (from c64-wiki.com)
   BLACK: '#000000',
   WHITE: '#FFFFFF',
+  RED: '#880000',
+  CYAN: '#AAFFEE',
+  PURPLE: '#CC44CC',
+  GREEN: '#00CC55',
+  BLUE: '#0000AA',
+  YELLOW: '#EEEE77',
+  ORANGE: '#DD8855',
+  BROWN: '#664400',
+  LIGHT_RED: '#FF7777',
+  DARK_GREY: '#333333',
+  GREY: '#777777',
+  LIGHT_GREEN: '#AAFF66',
+  LIGHT_BLUE: '#0088FF',
+  LIGHT_GREY: '#BBBBBB',
+
+  // Game-specific semantic aliases
+  BACKGROUND: '#BBBBBB',      // Light gray (was cyan #70A4B2)
+  DARK_BACKGROUND: '#333333', // Dark grey for level 20
+  FLOOR: '#00CC55',           // C64 green (grass)
+  FENCE: '#664400',           // Brown wooden fence
+  HAZARD: '#000000',          // Black for skulls/spikes
+  LASER: '#0000AA',           // Blue laser beams
+
+  // Legacy (keep for any remaining references)
   HAZARD_RED: '#880000',
-  HAZARD_PURPLE: '#8B3F96'
+  HAZARD_PURPLE: '#CC44CC',
 } as const;
 
 export const TIMING = {
