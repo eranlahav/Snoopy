@@ -38,14 +38,28 @@ let musicPlayer: MusicPlayer | null = null;
 
 async function initAudio(): Promise<void> {
   if (audioInitialized) return;
-  await AudioManager.getInstance().initialize();
 
-  // Start background music immediately
-  musicPlayer = new MusicPlayer();
-  musicPlayer.start();
+  try {
+    const audio = AudioManager.getInstance();
+    await audio.initialize();
 
+    // Verify context is actually running
+    const contextOk = await audio.ensureContext();
+
+    if (contextOk) {
+      // Start background music
+      musicPlayer = new MusicPlayer();
+      await musicPlayer.start();
+      console.log('Audio initialized successfully');
+    } else {
+      console.warn('AudioContext not available - continuing without sound');
+    }
+  } catch (error) {
+    console.warn('Audio initialization failed:', error);
+  }
+
+  // Mark as initialized regardless of success to avoid repeated attempts
   audioInitialized = true;
-  console.log('Audio system initialized - music playing');
 }
 
 // Transition state

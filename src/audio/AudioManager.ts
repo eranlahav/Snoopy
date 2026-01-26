@@ -161,4 +161,31 @@ export class AudioManager {
       );
     }
   }
+
+  /**
+   * Ensure AudioContext is running, recover if needed
+   * Call this before any audio operation to handle browser quirks
+   */
+  async ensureContext(): Promise<boolean> {
+    try {
+      // If context doesn't exist or is closed, reinitialize
+      if (!this.audioContext || this.audioContext.state === 'closed') {
+        this.initialized = false;
+        this.audioContext = null;
+        this.masterGain = null;
+        this.noiseBuffer = null;
+        await this.initialize();
+      }
+
+      // Resume if suspended (common after tab switch or autoplay block)
+      if (this.audioContext?.state === 'suspended') {
+        await this.audioContext.resume();
+      }
+
+      return this.audioContext?.state === 'running';
+    } catch (error) {
+      console.warn('AudioContext recovery failed:', error);
+      return false;
+    }
+  }
 }
