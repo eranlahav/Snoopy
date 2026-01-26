@@ -37,6 +37,7 @@ export const C64_COLORS = {
   FENCE: '#664400',           // Brown wooden fence
   HAZARD: '#000000',          // Black for skulls/spikes
   LASER: '#0000AA',           // Blue laser beams
+  WATER: '#0000AA',           // Blue water in pits
 
   // Legacy (keep for any remaining references)
   HAZARD_RED: '#880000',
