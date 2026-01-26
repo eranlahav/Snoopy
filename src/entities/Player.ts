@@ -29,6 +29,9 @@ export class Player {
   // CRITICAL: Locked velocity for jump arc (no air control)
   private lockedVelocityX: number = 0;
 
+  // Speed multiplier for game loops (1.0 = normal, 1.1 = loop 2, etc.)
+  private speedMultiplier: number = 1.0;
+
   // Sprite dimensions (16x16 from bitmask data)
   readonly width: number = 16;
   readonly height: number = 16;
@@ -53,6 +56,14 @@ export class Player {
   // Getter for walk animation frame (0 or 1)
   get walkFrame(): number {
     return this._walkFrame;
+  }
+
+  /**
+   * Set speed multiplier for game loop progression
+   * @param multiplier Speed scale (1.0 = normal, 1.1 = 10% faster)
+   */
+  setSpeedMultiplier(multiplier: number): void {
+    this.speedMultiplier = multiplier;
   }
 
   update(input: InputState): void {
@@ -97,19 +108,19 @@ export class Player {
   }
 
   private applyPhysics(): void {
-    // Apply gravity every frame
+    // Apply gravity every frame (NOT scaled - jump height stays same)
     this.velocityY += PHYSICS.GRAVITY;
 
-    // Update position
+    // Update position with speed multiplier applied to horizontal movement
     if (this.isGrounded) {
-      // On ground: use current input velocity
-      this.x += this.velocityX;
+      // On ground: use current input velocity, scaled
+      this.x += this.velocityX * this.speedMultiplier;
     } else {
-      // In air: use LOCKED velocity (no air control)
-      this.x += this.lockedVelocityX;
+      // In air: use LOCKED velocity (no air control), scaled
+      this.x += this.lockedVelocityX * this.speedMultiplier;
     }
 
-    // Vertical movement always applies
+    // Vertical movement always applies (unscaled for consistent jump feel)
     this.y += this.velocityY;
   }
 
