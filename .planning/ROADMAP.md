@@ -75,10 +75,10 @@ Plans:
   6. HUD matches original style and positioning
 **Plans:** 4 plans
 Plans:
-- [ ] 10-01-PLAN.md — Add water rendering to pit areas
-- [ ] 10-02-PLAN.md — Audit and adjust level layouts
-- [ ] 10-03-PLAN.md — HUD verification and adjustments
-- [ ] 10-04-PLAN.md — Integration + human verification
+- [x] 10-01-PLAN.md — Add water rendering to pit areas
+- [x] 10-02-PLAN.md — Audit and adjust level layouts
+- [x] 10-03-PLAN.md — HUD verification and adjustments
+- [x] 10-04-PLAN.md — Integration + human verification
 
 ### Phase 11: Visual Verification Pass
 **Goal**: Side-by-side comparison and final adjustments
@@ -90,7 +90,13 @@ Plans:
   3. Color palette matches C64 exactly
   4. All decorative elements present and positioned correctly
   5. Human verification sign-off on visual parity
-**Plans**: TBD
+**Plans:** 5 plans
+Plans:
+- [ ] 11-01-PLAN.md — Title Screen verification
+- [ ] 11-02-PLAN.md — Snoopy Sprite + Color Palette verification
+- [ ] 11-03-PLAN.md — Decorations + Hazards + Water verification
+- [ ] 11-04-PLAN.md — Level Layout + HUD verification
+- [ ] 11-05-PLAN.md — Gap closure + Final sign-off
 
 ---
 
@@ -110,8 +116,8 @@ Phases execute in numeric order: 8 -> 9 -> 10 -> 11
 | 7. All 20 Levels + Polish | 6/6 | Complete | 2026-01-26 |
 | 8. Snoopy Sprite + Title Screen | 4/4 | Complete | 2026-01-26 |
 | 9. Colors + Decorations + Hazards | 5/5 | Complete | 2026-01-26 |
-| 10. Water + Level Layout Alignment | 0/4 | Not Started | — |
-| 11. Visual Verification Pass | 0/? | Not Started | — |
+| 10. Water + Level Layout Alignment | 4/4 | Complete | 2026-01-27 |
+| 11. Visual Verification Pass | 0/5 | Not Started | — |
 
 ---
 *Roadmap updated: 2026-01-26*
