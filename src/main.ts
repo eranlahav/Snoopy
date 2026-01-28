@@ -5,7 +5,7 @@ import { Input } from './engine/Input';
 import { SCREEN, C64_COLORS, TRANSITION, GAME_STATE, HUD } from './constants';
 import { Player } from './entities/Player';
 import { PlayerState, GameMode } from './types';
-import { initSpriteCache, initHazardCache, getPlayerSprite, renderSprite } from './sprites/SpriteRenderer';
+import { initSpriteCache, initHazardCache, initPngSpriteCache, getPlayerSprite, renderSprite } from './sprites/SpriteRenderer';
 import { LevelManager } from './systems/LevelManager';
 import { StaticHazard, createHazardsFromLevel } from './entities/StaticHazard';
 import { checkAABB, Bounds } from './systems/CollisionSystem';
@@ -17,8 +17,12 @@ import { renderHUD, renderGameOver } from './ui/HUD';
 import { AudioManager } from './audio/AudioManager';
 import { MusicPlayer } from './audio/MusicPlayer';
 import { playDeathSound } from './audio/SoundEffects';
-import { renderTitleScreen } from './ui/TitleScreen';
-import { renderFences } from './sprites/FenceSprites';
+import {
+  renderTitleScreen,
+  updateTitleScreen,
+  resetTitleScreen
+} from './ui/TitleScreen';
+import { renderFences, loadFenceSprite } from './sprites/FenceSprites';
 
 const renderer = new Renderer('game');
 const input = new Input();
@@ -178,18 +182,21 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = C64_COLORS.BLACK;
   ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.TOP_BAR_HEIGHT);
 
-  // Draw water in pit areas (BEFORE floor - water underneath)
-  ctx.fillStyle = C64_COLORS.WATER;
+  // Draw water in pit areas ONLY for water levels (BEFORE floor - water underneath)
+  // Levels without hasWater flag show empty pit (background color shows through)
   const layout = levelManager.layout;
-  for (let i = 0; i < layout.length; i++) {
-    if (layout[i] === 0) {  // Pit tile
-      const tileX = i * SCREEN.TILE_WIDTH;
-      ctx.fillRect(
-        tileX,
-        SCREEN.GROUND_Y,
-        SCREEN.TILE_WIDTH,
-        SCREEN.GAME_HEIGHT - SCREEN.GROUND_Y
-      );
+  if (levelManager.currentLevel.hasWater) {
+    ctx.fillStyle = C64_COLORS.WATER;
+    for (let i = 0; i < layout.length; i++) {
+      if (layout[i] === 0) {  // Pit tile
+        const tileX = i * SCREEN.TILE_WIDTH;
+        ctx.fillRect(
+          tileX,
+          SCREEN.GROUND_Y,
+          SCREEN.TILE_WIDTH,
+          SCREEN.GAME_HEIGHT - SCREEN.GROUND_Y
+        );
+      }
     }
   }
 
@@ -241,7 +248,7 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
 // Create player at starting position
 // Place on ground (GROUND_Y - sprite height for feet on ground)
 const STARTING_X = 20;
-const STARTING_Y = SCREEN.GROUND_Y - 21;  // 21 = SPRITE_CONFIG.height
+const STARTING_Y = SCREEN.GROUND_Y - 64;  // 64 = SPRITE_CONFIG.height (PNG scaled to 25%)
 const player = new Player(STARTING_X, STARTING_Y);
 
 // Load initial level
@@ -261,6 +268,7 @@ document.addEventListener('keydown', async (e) => {
 
   // Title screen - any key starts the game
   if (gameState.mode === GameMode.TITLE_SCREEN) {
+    resetTitleScreen();  // Reset animation state for next time
     gameState.startGame();
     startTransition(levelManager.currentLevel.name);
     return;
@@ -312,8 +320,9 @@ document.addEventListener('keydown', async (e) => {
 document.addEventListener('click', initAudio);
 
 function update(dt: number): void {
-  // Title screen has no update logic - just waits for key press
+  // Title screen animation updates
   if (gameState.mode === GameMode.TITLE_SCREEN) {
+    updateTitleScreen(dt);
     return;
   }
 
@@ -565,9 +574,26 @@ function render(): void {
 }
 
 const gameLoop = new GameLoop(update, render);
-gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 8');
-console.log('Press any key to start!');
+// Initialize game with async sprite loading
+async function initGame(): Promise<void> {
+  console.log('Loading PNG sprites...');
+  await Promise.all([
+    initPngSpriteCache(),
+    loadFenceSprite()
+  ]);
+  console.log('PNG sprites loaded!');
+
+  // Start game loop after sprites are ready
+  gameLoop.start();
+
+  console.log('Snoopy C64 Recreation - Phase 8');
+  console.log('Press any key to start!');
+}
+
+// Start initialization
+initGame().catch(err => {
+  console.error('Failed to initialize game:', err);
+});
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
 console.log('P: Pause | M: Mute | F: Fullscreen');
