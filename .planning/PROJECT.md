@@ -8,6 +8,16 @@ A faithful web-based recreation of the 1984 Commodore 64 platformer "Snoopy" - a
 
 Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs - but running smoothly at modern resolutions so it can be enjoyed today.
 
+## Current Milestone: v3.0 Extended Visual Accuracy
+
+**Goal:** Achieve frame-accurate visual fidelity based on video analysis of original C64 gameplay - adding blue border, color-cycling title, and correcting stage mechanics discovered from gameplay footage.
+
+**Target features:**
+- Blue border frame (authentic C64 display)
+- Enhanced title screen with color cycling and demo walk
+- Stage mechanic corrections (stages 4-6) from video analysis
+- UI header with copyright and game status
+
 ## Current State
 
 **Version:** v2.0 Visual Parity (shipped 2026-01-27)
@@ -51,7 +61,15 @@ See archived requirements:
 
 ### Active
 
-None — ready for next milestone planning.
+**v3.0 Extended Visual Accuracy (in progress):**
+- [ ] Blue border frame (24px C64-style border around game area)
+- [ ] Title screen color cycling ("SNOOPY" letters rainbow animation)
+- [ ] Title screen demo walk (Snoopy auto-walks during title)
+- [ ] UI header text (copyright line and lives/level display)
+- [ ] Stage 4 correction: Static hanging blue bars (not falling lasers)
+- [ ] Stage 5 correction: Falling skulls spawning continuously (not static)
+- [ ] Stage 6 correction: Red water (lava) with dual moving platforms
+- [ ] Coordinate system update for border offset
 
 ### Out of Scope
 
@@ -119,4 +137,4 @@ None — ready for next milestone planning.
 | Water renders before floor | Correct z-order prevents edge bleeding | ✓ Validated |
 
 ---
-*Last updated: 2026-01-28 after v2.0 milestone*
+*Last updated: 2026-01-28 after v3.0 milestone start*

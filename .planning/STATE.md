@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-28)
 
 **Core value:** Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs - but running smoothly at modern resolutions
-**Current focus:** Between milestones — ready for v3.0 planning
+**Current focus:** v3.0 Extended Visual Accuracy — frame-accurate fidelity from video analysis
 
 ## Current Position
 
-Milestone: v2.0 Visual Parity - SHIPPED
-Phase: 11 of 11 (Visual Verification Pass) - COMPLETE
-Status: Ready for next milestone
-Last activity: 2026-01-28 — v2.0 milestone archived
+Milestone: v3.0 Extended Visual Accuracy
+Phase: Not started (defining requirements)
+Status: Defining requirements
+Last activity: 2026-01-28 — Milestone v3.0 started
 
-Progress: [████████████████████████████████████████] 100%
+Progress: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%
 
 ## Milestones Complete
 
@@ -49,4 +49,4 @@ Stopped at: v2.0 milestone archived, ready for next milestone
 Resume file: None
 
 ---
-*v2.0 Visual Parity milestone shipped. Run `/gsd:new-milestone` to start v3.0 planning.*
+*v3.0 Extended Visual Accuracy started. Defining requirements.*
