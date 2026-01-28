@@ -40,10 +40,10 @@ Requirements for Extended Visual Accuracy milestone. Based on video analysis of 
 
 ### Stage 5 Corrections
 
-- [ ] **STG5-01**: Skulls spawn from top of screen (not static positions)
-- [ ] **STG5-02**: Skulls fall continuously at speed=2
-- [ ] **STG5-03**: New skulls spawn at configurable rate (~60 frames)
-- [ ] **STG5-04**: Skull collision kills player
+- [x] **STG5-01**: Skulls spawn from top of screen (not static positions) ✓
+- [x] **STG5-02**: Skulls fall continuously at speed=2 ✓
+- [x] **STG5-03**: New skulls spawn at configurable rate (~60 frames) ✓
+- [x] **STG5-04**: Skull collision kills player ✓
 
 ### Stage 6 Corrections
 
@@ -100,10 +100,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STG4-02 | Phase 14 | Complete |
 | STG4-03 | Phase 14 | Complete |
 | STG4-04 | Phase 14 | Complete |
-| STG5-01 | Phase 15 | Pending |
-| STG5-02 | Phase 15 | Pending |
-| STG5-03 | Phase 15 | Pending |
-| STG5-04 | Phase 15 | Pending |
+| STG5-01 | Phase 15 | Complete |
+| STG5-02 | Phase 15 | Complete |
+| STG5-03 | Phase 15 | Complete |
+| STG5-04 | Phase 15 | Complete |
 | STG6-01 | Phase 16 | Pending |
 | STG6-02 | Phase 16 | Pending |
 | STG6-03 | Phase 16 | Pending |
