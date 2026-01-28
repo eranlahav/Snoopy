@@ -143,7 +143,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 12-01-PLAN.md — Color cycling logo and demo walk animation
+- [x] 12-01-PLAN.md — Color cycling logo and demo walk animation
 
 #### Phase 13: Stage 1-3 Corrections
 **Goal**: Fix layout and hazard positioning in early stages
@@ -217,7 +217,7 @@ Phases execute in numeric order: 12 → 13 → 14 → 15 → 16
 | 9. Color Palette Accuracy | v2.0 | 3/3 | Complete | 2026-01-27 |
 | 10. Level Layout Alignment | v2.0 | 5/5 | Complete | 2026-01-27 |
 | 11. Visual Verification | v2.0 | 5/5 | Complete | 2026-01-27 |
-| 12. Title Screen Enhancements | v3.0 | 0/1 | Planned | - |
+| 12. Title Screen Enhancements | v3.0 | 1/1 | Complete | 2026-01-28 |
 | 13. Stage 1-3 Corrections | v3.0 | 0/? | Not started | - |
 | 14. Stage 4 Static Hazards | v3.0 | 0/? | Not started | - |
 | 15. Stage 5 Falling Skulls | v3.0 | 0/? | Not started | - |

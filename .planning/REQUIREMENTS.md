@@ -9,11 +9,11 @@ Requirements for Extended Visual Accuracy milestone. Based on video analysis of 
 
 ### Title Screen
 
-- [ ] **TITL-01**: "SNOOPY" letters display in different colors from C64 palette
-- [ ] **TITL-02**: Letter colors cycle through palette every 10 frames (rainbow effect)
-- [ ] **TITL-03**: Snoopy sprite auto-walks across title screen (demo mode)
-- [ ] **TITL-04**: Demo walk loops continuously until key press
-- [ ] **TITL-05**: Title text layout matches original (RADARSOFT header, copyright footer)
+- [x] **TITL-01**: "SNOOPY" letters display in different colors from C64 palette ✓
+- [x] **TITL-02**: Letter colors cycle through palette every 10 frames (rainbow effect) ✓
+- [x] **TITL-03**: Snoopy sprite auto-walks across title screen (demo mode) ✓
+- [x] **TITL-04**: Demo walk loops continuously until key press ✓
+- [x] **TITL-05**: Title text layout matches original (RADARSOFT header, copyright footer) ✓
 
 ### Stage 1 Corrections
 
@@ -84,11 +84,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TITL-01 | Phase 12 | Pending |
-| TITL-02 | Phase 12 | Pending |
-| TITL-03 | Phase 12 | Pending |
-| TITL-04 | Phase 12 | Pending |
-| TITL-05 | Phase 12 | Pending |
+| TITL-01 | Phase 12 | Complete |
+| TITL-02 | Phase 12 | Complete |
+| TITL-03 | Phase 12 | Complete |
+| TITL-04 | Phase 12 | Complete |
+| TITL-05 | Phase 12 | Complete |
 | STG1-01 | Phase 13 | Pending |
 | STG1-02 | Phase 13 | Pending |
 | STG2-01 | Phase 13 | Pending |
