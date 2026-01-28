@@ -69,5 +69,9 @@ export const HAZARD_CONFIG = {
   pillar: {
     width: PILLAR_WIDTH,
     // height is variable per-entity
+  },
+  hangingBar: {
+    width: 8,
+    height: 40
   }
 } as const;

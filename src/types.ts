@@ -25,7 +25,7 @@ export enum PlayerState {
 }
 
 // Entity types for level objects
-export type HazardType = 'SPIKE' | 'SKULL' | 'PILLAR';
+export type HazardType = 'SPIKE' | 'SKULL' | 'PILLAR' | 'HANGING_BAR';
 
 // Dynamic entity types (Phase 6 + Phase 7)
 export type DynamicEntityType =
@@ -71,4 +71,5 @@ export interface Level {
   hidePlayer?: boolean;    // Level 19: player sprite hidden but controls work
   hideHazards?: boolean;   // Level 13: static hazards hidden but collision active
   darkMode?: boolean;      // Level 20: dark background palette
+  hasWater?: boolean;      // True for water levels (pits show blue water)
 }

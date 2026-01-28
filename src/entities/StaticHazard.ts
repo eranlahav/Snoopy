@@ -9,7 +9,7 @@ import { EntityDef, HazardType } from '../types';
 import { SCREEN } from '../constants';
 import { HAZARD_CONFIG } from '../sprites/HazardSprites';
 import { Bounds } from '../systems/CollisionSystem';
-import { getHazardSprite, renderSprite, renderPillar } from '../sprites/SpriteRenderer';
+import { getHazardSprite, renderHazardSprite, renderPillar, renderHangingBar } from '../sprites/SpriteRenderer';
 
 export class StaticHazard {
   readonly type: HazardType;
@@ -20,7 +20,7 @@ export class StaticHazard {
 
   constructor(def: EntityDef) {
     // Only static hazards allowed (not dynamic entity types)
-    const staticTypes: HazardType[] = ['SPIKE', 'SKULL', 'PILLAR'];
+    const staticTypes: HazardType[] = ['SPIKE', 'SKULL', 'PILLAR', 'HANGING_BAR'];
     if (!staticTypes.includes(def.type as HazardType)) {
       throw new Error(`StaticHazard cannot be created from dynamic entity type: ${def.type}`);
     }
@@ -58,6 +58,13 @@ export class StaticHazard {
         }
         break;
 
+      case 'HANGING_BAR':
+        this.width = HAZARD_CONFIG.hangingBar.width;
+        this.height = HAZARD_CONFIG.hangingBar.height;
+        // Hangs from ceiling (top bar)
+        this.y = SCREEN.TOP_BAR_HEIGHT;
+        break;
+
       default:
         // Fallback (shouldn't happen with TypeScript)
         this.width = 16;
@@ -88,12 +95,16 @@ export class StaticHazard {
       case 'SKULL':
         const sprite = getHazardSprite(this.type);
         if (sprite) {
-          renderSprite(ctx, sprite, this.x, this.y, false);
+          renderHazardSprite(ctx, sprite, this.x, this.y, this.width, this.height);
         }
         break;
 
       case 'PILLAR':
         renderPillar(ctx, this.x, this.y, this.width, this.height);
+        break;
+
+      case 'HANGING_BAR':
+        renderHangingBar(ctx, this.x, this.y, this.width, this.height);
         break;
     }
   }
@@ -104,7 +115,7 @@ export class StaticHazard {
  * Filters out dynamic entity types (handled in Phase 6)
  */
 export function createHazardsFromLevel(entities: EntityDef[]): StaticHazard[] {
-  const staticTypes: HazardType[] = ['SPIKE', 'SKULL', 'PILLAR'];
+  const staticTypes: HazardType[] = ['SPIKE', 'SKULL', 'PILLAR', 'HANGING_BAR'];
   return entities
     .filter(def => staticTypes.includes(def.type as HazardType))
     .map(def => new StaticHazard(def));
