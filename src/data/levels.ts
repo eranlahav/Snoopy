@@ -32,20 +32,21 @@ export const LEVELS: Level[] = [
     hint: 'Time your jumps',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'SPIKE', x: 80 },   // Column ~2.5
-      { type: 'SPIKE', x: 144 },  // Column ~4.5
-      { type: 'SPIKE', x: 208 }   // Column ~6.5
+      { type: 'SPIKE', x: 80 },   // Left third (quarter from left)
+      { type: 'SPIKE', x: 160 },  // Center (screen midpoint)
+      { type: 'SPIKE', x: 240 }   // Right third (quarter from right)
     ]
   },
   {
     id: 3,
     name: 'TAKE CARE SNOOPY',
-    hint: 'Watch the bars',
-    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
+    hint: 'Ride the raft',
+    layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],  // Water pit in columns 2-5
     entities: [
-      { type: 'PILLAR', x: 100, height: 80, from: 'TOP' },
-      { type: 'PILLAR', x: 200, height: 60, from: 'BOTTOM' }
-    ]
+      { type: 'MOVING_PLATFORM', x: 80, y: 140, width: 48, height: 10,
+        startX: 64, endX: 192, speed: 1.5, direction: 'horizontal' }
+    ],
+    hasWater: true  // Blue water fills the pit area
   },
   {
     id: 4,
@@ -111,7 +112,8 @@ export const LEVELS: Level[] = [
     layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
     entities: [
       { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.5 }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   /**
    * LEVEL 8: "YOU CAN DO IT"
@@ -129,7 +131,8 @@ export const LEVELS: Level[] = [
     entities: [
       { type: 'MOVING_PLATFORM', x: 64, y: 130, width: 48, height: 10, startX: 64, endX: 200, speed: 1.5, direction: 'horizontal' },
       { type: 'MOVING_PLATFORM', x: 150, y: 100, width: 48, height: 10, startX: 100, endX: 230, speed: 2, direction: 'horizontal' }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   {
     id: 9,
@@ -225,7 +228,8 @@ export const LEVELS: Level[] = [
     entities: [
       { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.2 },
       { type: 'MOVING_PLATFORM', x: 150, y: 100, width: 48, height: 10, startX: 130, endX: 220, speed: 1.5, direction: 'horizontal' }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   {
     id: 18,
@@ -237,7 +241,8 @@ export const LEVELS: Level[] = [
       { type: 'MOVING_PLATFORM', x: 100, y: 120, width: 48, height: 10, startX: 96, endX: 192, speed: 2, direction: 'horizontal' },
       { type: 'FALLING_OBJECT', x: 200, spawnInterval: 2500, fallSpeed: 3.5 },
       { type: 'SPIKE', x: 250 }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   {
     id: 19,

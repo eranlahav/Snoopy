@@ -198,6 +198,38 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
         );
       }
     }
+
+    // Draw black support posts at water pit edges (STG3-03)
+    let firstPit = -1;
+    let lastPit = -1;
+    for (let i = 0; i < layout.length; i++) {
+      if (layout[i] === 0) {
+        if (firstPit === -1) firstPit = i;
+        lastPit = i;
+      }
+    }
+
+    if (firstPit !== -1) {
+      ctx.fillStyle = C64_COLORS.BLACK;
+      const postWidth = 4;
+      const postHeight = 40;  // Extends above and below water line
+
+      // Left support post (at start of pit)
+      ctx.fillRect(
+        firstPit * SCREEN.TILE_WIDTH,
+        SCREEN.GROUND_Y - 20,
+        postWidth,
+        postHeight
+      );
+
+      // Right support post (at end of pit)
+      ctx.fillRect(
+        (lastPit + 1) * SCREEN.TILE_WIDTH - postWidth,
+        SCREEN.GROUND_Y - 20,
+        postWidth,
+        postHeight
+      );
+    }
   }
 
   // Draw floor tiles (solid ground - rendered OVER water)
