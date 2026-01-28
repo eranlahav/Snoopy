@@ -10,12 +10,12 @@ See: .planning/PROJECT.md (updated 2026-01-28)
 ## Current Position
 
 Milestone: v3.0 Extended Visual Accuracy
-Phase: 13 of 16 (Stage 1-3 Corrections)
-Plan: 1 of 2 complete
-Status: In progress
-Last activity: 2026-01-28 — Completed 13-01-PLAN.md (sprite config corrections)
+Phase: 13 of 16 (Stage 1-3 Corrections) — COMPLETE
+Plan: 2 of 2 complete
+Status: Phase complete
+Last activity: 2026-01-28 — Completed 13-02-PLAN.md (level corrections)
 
-Progress: [█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 25%
+Progress: [██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 30%
 
 ## Milestones Complete
 
@@ -26,7 +26,7 @@ Progress: [█████░░░░░░░░░░░░░░░░░░
 
 **v3.0 Structure:**
 - Phase 12: Title Screen Enhancements (5 requirements) - 1 plan complete
-- Phase 13: Stage 1-3 Corrections (7 requirements) - 1 of 2 plans complete
+- Phase 13: Stage 1-3 Corrections (7 requirements) - 2 of 2 plans complete
 - Phase 14: Stage 4 Static Hazards (4 requirements)
 - Phase 15: Stage 5 Falling Skulls (4 requirements)
 - Phase 16: Stage 6 Lava Platforms (3 requirements)
@@ -53,6 +53,10 @@ Recent v3.0 decisions (13-01):
 - Fence inset 32px from each screen edge (LEFT_X=32, RIGHT_X=288)
 - Spike dimensions doubled to 32x16 matching C64 original
 
+Recent v3.0 decisions (13-02):
+- Support posts at pit boundaries (firstPit and lastPit+1 edges)
+- Raft moves x=64 to x=192 at speed 1.5 for balanced gameplay
+
 ### Pending Todos
 
 None.
@@ -64,9 +68,9 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 13-01-PLAN.md
+Stopped at: Completed Phase 13 (Stage 1-3 Corrections)
 Resume file: None
-Next: 13-02-PLAN.md (level layout corrections)
+Next phase: Phase 14 (Stage 4 Static Hazards)
 
 ---
-*Plan 13-01 complete. Fence positions and spike dimensions now match C64 original. Ready for Plan 13-02.*
+*Phase 13 complete. Level 2 spikes evenly distributed, Level 3 converted to water level with raft and support posts. Ready for Phase 14.*
