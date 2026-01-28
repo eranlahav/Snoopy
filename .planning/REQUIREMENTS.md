@@ -7,11 +7,6 @@
 
 Requirements for Extended Visual Accuracy milestone. Based on video analysis of original C64 gameplay.
 
-### Display
-
-- [ ] **DISP-01**: Blue border frame renders around game area (C64-style #5050F0)
-- [ ] **DISP-02**: Border visually frames the existing 320×200 game area
-
 ### Title Screen
 
 - [ ] **TITL-01**: "SNOOPY" letters display in different colors from C64 palette
@@ -60,8 +55,10 @@ Requirements for Extended Visual Accuracy milestone. Based on video analysis of 
 
 Deferred to later milestones.
 
-### Display Expansion
+### Display
 
+- **DISP-01**: Blue border frame renders around game area (C64-style #5050F0)
+- **DISP-02**: Border visually frames the existing 320×200 game area
 - **DISP-03**: Canvas expands to 368×248 to include border in canvas
 - **DISP-04**: Coordinate system update for border offset throughout codebase
 
@@ -87,37 +84,35 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISP-01 | TBD | Pending |
-| DISP-02 | TBD | Pending |
-| TITL-01 | TBD | Pending |
-| TITL-02 | TBD | Pending |
-| TITL-03 | TBD | Pending |
-| TITL-04 | TBD | Pending |
-| TITL-05 | TBD | Pending |
-| STG1-01 | TBD | Pending |
-| STG1-02 | TBD | Pending |
-| STG2-01 | TBD | Pending |
-| STG2-02 | TBD | Pending |
-| STG3-01 | TBD | Pending |
-| STG3-02 | TBD | Pending |
-| STG3-03 | TBD | Pending |
-| STG4-01 | TBD | Pending |
-| STG4-02 | TBD | Pending |
-| STG4-03 | TBD | Pending |
-| STG4-04 | TBD | Pending |
-| STG5-01 | TBD | Pending |
-| STG5-02 | TBD | Pending |
-| STG5-03 | TBD | Pending |
-| STG5-04 | TBD | Pending |
-| STG6-01 | TBD | Pending |
-| STG6-02 | TBD | Pending |
-| STG6-03 | TBD | Pending |
+| TITL-01 | Phase 12 | Pending |
+| TITL-02 | Phase 12 | Pending |
+| TITL-03 | Phase 12 | Pending |
+| TITL-04 | Phase 12 | Pending |
+| TITL-05 | Phase 12 | Pending |
+| STG1-01 | Phase 13 | Pending |
+| STG1-02 | Phase 13 | Pending |
+| STG2-01 | Phase 13 | Pending |
+| STG2-02 | Phase 13 | Pending |
+| STG3-01 | Phase 13 | Pending |
+| STG3-02 | Phase 13 | Pending |
+| STG3-03 | Phase 13 | Pending |
+| STG4-01 | Phase 14 | Pending |
+| STG4-02 | Phase 14 | Pending |
+| STG4-03 | Phase 14 | Pending |
+| STG4-04 | Phase 14 | Pending |
+| STG5-01 | Phase 15 | Pending |
+| STG5-02 | Phase 15 | Pending |
+| STG5-03 | Phase 15 | Pending |
+| STG5-04 | Phase 15 | Pending |
+| STG6-01 | Phase 16 | Pending |
+| STG6-02 | Phase 16 | Pending |
+| STG6-03 | Phase 16 | Pending |
 
 **Coverage:**
-- v3.0 requirements: 25 total
-- Mapped to phases: 0
-- Unmapped: 25 ⚠️
+- v3.0 requirements: 23 total
+- Mapped to phases: 23
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-01-28*
-*Last updated: 2026-01-28 after initial definition*
+*Last updated: 2026-01-28 after roadmap creation - 100% coverage validated*
