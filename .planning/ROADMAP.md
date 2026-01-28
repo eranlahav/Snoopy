@@ -151,12 +151,13 @@ Plans:
 **Requirements**: STG1-01, STG1-02, STG2-01, STG2-02, STG3-01, STG3-02, STG3-03
 **Success Criteria** (what must be TRUE):
   1. Stage 1: Floor gap positioned at screen center (~40px wide), fences at x=32 and x=288
-  2. Stage 2: Three static spikes at x=80, x=160, x=240 with correct dimensions (32×16)
+  2. Stage 2: Three static spikes at x=80, x=160, x=240 with correct dimensions (32x16)
   3. Stage 3: Blue water renders in pit with brown raft platform and black support posts
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 13-01: TBD
+- [ ] 13-01-PLAN.md — Sprite config corrections (fence positions, spike dimensions)
+- [ ] 13-02-PLAN.md — Level data corrections (spike positions, water level, support posts)
 
 #### Phase 14: Stage 4 Static Hazards
 **Goal**: Replace falling lasers with static hanging blue bars from ceiling
@@ -164,7 +165,7 @@ Plans:
 **Requirements**: STG4-01, STG4-02, STG4-03, STG4-04
 **Success Criteria** (what must be TRUE):
   1. Blue bars hang statically from ceiling (no falling behavior)
-  2. Bars positioned at x=80, x=120, x=200, x=240 with correct dimensions (8×40)
+  2. Bars positioned at x=80, x=120, x=200, x=240 with correct dimensions (8x40)
   3. Small floor spike appears near right fence at x=280
   4. Player dies on contact with bars (touch detection works correctly)
 **Plans**: TBD
@@ -218,7 +219,7 @@ Phases execute in numeric order: 12 → 13 → 14 → 15 → 16
 | 10. Level Layout Alignment | v2.0 | 5/5 | Complete | 2026-01-27 |
 | 11. Visual Verification | v2.0 | 5/5 | Complete | 2026-01-27 |
 | 12. Title Screen Enhancements | v3.0 | 1/1 | Complete | 2026-01-28 |
-| 13. Stage 1-3 Corrections | v3.0 | 0/? | Not started | - |
+| 13. Stage 1-3 Corrections | v3.0 | 0/2 | Planned | - |
 | 14. Stage 4 Static Hazards | v3.0 | 0/? | Not started | - |
 | 15. Stage 5 Falling Skulls | v3.0 | 0/? | Not started | - |
 | 16. Stage 6 Lava Platforms | v3.0 | 0/? | Not started | - |
