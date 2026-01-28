@@ -63,23 +63,25 @@ export const LEVELS: Level[] = [
   },
   /**
    * LEVEL 5: "BEWARE SNOOPY"
-   * Reference: snoopy_1.png
+   * Reference: Screenshots/stage 5.png
    *
-   * Visual audit: 4 skulls at varying positions
-   * Screenshot shows skulls roughly at x=60, x=130, x=200, x=260
-   * Positions adjusted to match original spacing
-   * Status: ADJUSTED to match snoopy_1.png
+   * Visual audit: Skulls falling from top of screen at different heights
+   * Screenshot proves continuous falling behavior (not static floor skulls)
+   * Status: CORRECTED to match C64 original falling skull behavior
    */
   {
     id: 5,
     name: 'BEWARE SNOOPY',
-    hint: 'Watch the skulls',
+    hint: 'Falling skulls!',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'SKULL', x: 60 },   // Adjusted left to match snoopy_1.png
-      { type: 'SKULL', x: 130 },  // Slightly adjusted
-      { type: 'SKULL', x: 200 },
-      { type: 'SKULL', x: 260 }
+      {
+        type: 'FALLING_SKULL',
+        x: 0,  // X not used - spawner creates at random positions
+        spawnInterval: 1000,  // ~60 frames at 60fps
+        fallSpeed: 2,
+        maxSkulls: 8
+      }
     ]
   },
   // ===== LEVELS 6-12: Dynamic Entities (Phase 6) =====
