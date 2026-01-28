@@ -10,12 +10,12 @@ See: .planning/PROJECT.md (updated 2026-01-28)
 ## Current Position
 
 Milestone: v3.0 Extended Visual Accuracy
-Phase: 13 of 16 (Stage 1-3 Corrections) — COMPLETE
-Plan: 2 of 2 complete
+Phase: 14 of 16 (Stage 4 Static Hazards) — COMPLETE
+Plan: 1 of 1 complete
 Status: Phase complete
-Last activity: 2026-01-28 — Completed 13-02-PLAN.md (level corrections)
+Last activity: 2026-01-28 — Completed 14-01-PLAN.md (hanging bars)
 
-Progress: [██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 30%
+Progress: [███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 35%
 
 ## Milestones Complete
 
@@ -27,7 +27,7 @@ Progress: [██████░░░░░░░░░░░░░░░░░
 **v3.0 Structure:**
 - Phase 12: Title Screen Enhancements (5 requirements) - 1 plan complete
 - Phase 13: Stage 1-3 Corrections (7 requirements) - 2 of 2 plans complete
-- Phase 14: Stage 4 Static Hazards (4 requirements)
+- Phase 14: Stage 4 Static Hazards (4 requirements) - 1 of 1 plan complete
 - Phase 15: Stage 5 Falling Skulls (4 requirements)
 - Phase 16: Stage 6 Lava Platforms (3 requirements)
 
@@ -57,6 +57,11 @@ Recent v3.0 decisions (13-02):
 - Support posts at pit boundaries (firstPit and lastPit+1 edges)
 - Raft moves x=64 to x=192 at speed 1.5 for balanced gameplay
 
+Recent v3.0 decisions (14-01):
+- HANGING_BAR uses C64 blue (#0000AA) matching laser color
+- Bar dimensions 8x40 for narrow vertical bars from C64 original
+- Level 4 has static bars only (removed incorrect MOVING_SPIKE)
+
 ### Pending Todos
 
 None.
@@ -68,9 +73,9 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed Phase 13 (Stage 1-3 Corrections)
+Stopped at: Completed Phase 14 (Stage 4 Static Hazards)
 Resume file: None
-Next phase: Phase 14 (Stage 4 Static Hazards)
+Next phase: Phase 15 (Stage 5 Falling Skulls)
 
 ---
-*Phase 13 complete. Level 2 spikes evenly distributed, Level 3 converted to water level with raft and support posts. Ready for Phase 14.*
+*Phase 14 complete. HANGING_BAR hazard type added. Level 4 corrected to show 4 blue ceiling bars + 1 floor spike matching C64 original. Ready for Phase 15.*
