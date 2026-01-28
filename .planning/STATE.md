@@ -10,12 +10,12 @@ See: .planning/PROJECT.md (updated 2026-01-28)
 ## Current Position
 
 Milestone: v3.0 Extended Visual Accuracy
-Phase: 14 of 16 (Stage 4 Static Hazards) — COMPLETE
+Phase: 15 of 16 (Stage 5 Falling Skulls) — COMPLETE
 Plan: 1 of 1 complete
 Status: Phase complete
-Last activity: 2026-01-28 — Completed 14-01-PLAN.md (hanging bars)
+Last activity: 2026-01-28 — Completed 15-01-PLAN.md (falling skull spawner)
 
-Progress: [███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 35%
+Progress: [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 40%
 
 ## Milestones Complete
 
@@ -28,7 +28,7 @@ Progress: [███████░░░░░░░░░░░░░░░░
 - Phase 12: Title Screen Enhancements (5 requirements) - 1 plan complete
 - Phase 13: Stage 1-3 Corrections (7 requirements) - 2 of 2 plans complete
 - Phase 14: Stage 4 Static Hazards (4 requirements) - 1 of 1 plan complete
-- Phase 15: Stage 5 Falling Skulls (4 requirements)
+- Phase 15: Stage 5 Falling Skulls (4 requirements) - 1 of 1 plan complete
 - Phase 16: Stage 6 Lava Platforms (3 requirements)
 
 **Coverage:** 23/23 requirements mapped
@@ -62,6 +62,12 @@ Recent v3.0 decisions (14-01):
 - Bar dimensions 8x40 for narrow vertical bars from C64 original
 - Level 4 has static bars only (removed incorrect MOVING_SPIKE)
 
+Recent v3.0 decisions (15-01):
+- Skull spawn interval 1000ms (~60 frames at 60fps)
+- Fall speed 2 pixels per frame (not dt-based for C64 feel)
+- Object pool of 8 skulls for multi-skull collision
+- Spawn X range [40, 264] avoiding fence edges
+
 ### Pending Todos
 
 None.
@@ -73,9 +79,9 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed Phase 14 (Stage 4 Static Hazards)
+Stopped at: Completed Phase 15 (Stage 5 Falling Skulls)
 Resume file: None
-Next phase: Phase 15 (Stage 5 Falling Skulls)
+Next phase: Phase 16 (Stage 6 Lava Platforms)
 
 ---
-*Phase 14 complete. HANGING_BAR hazard type added. Level 4 corrected to show 4 blue ceiling bars + 1 floor spike matching C64 original. Ready for Phase 15.*
+*Phase 15 complete. FallingSkullSpawner entity added with object pool pattern. Level 5 now has continuous falling skulls at random X positions matching C64 original. Ready for Phase 16.*
