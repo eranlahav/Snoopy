@@ -12,6 +12,7 @@ import { checkAABB, Bounds } from './systems/CollisionSystem';
 import { MovingPlatform } from './entities/MovingPlatform';
 import { Elevator } from './entities/Elevator';
 import { MovingGate } from './entities/MovingGate';
+import { FallingSkullSpawner } from './entities/FallingSkullSpawner';
 import { GameStateManager } from './systems/GameStateManager';
 import { renderHUD, renderGameOver } from './ui/HUD';
 import { AudioManager } from './audio/AudioManager';
@@ -509,6 +510,19 @@ function update(dt: number): void {
     if (entity.isLethal() && checkAABB(playerBounds, entity.getBounds())) {
       triggerDeath();
       return;
+    }
+  }
+
+  // Falling skull collision (multi-object check)
+  // FallingSkullSpawner manages multiple skulls, so we iterate each active skull's bounds
+  for (const entity of dynamicEntities) {
+    if (entity instanceof FallingSkullSpawner) {
+      for (const skullBounds of entity.getActiveSkullBounds()) {
+        if (checkAABB(playerBounds, skullBounds)) {
+          triggerDeath();
+          return;
+        }
+      }
     }
   }
 
