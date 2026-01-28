@@ -10,12 +10,12 @@ See: .planning/PROJECT.md (updated 2026-01-28)
 ## Current Position
 
 Milestone: v3.0 Extended Visual Accuracy
-Phase: 12 of 16 (Title Screen Enhancements) — COMPLETE
-Plan: 1 of 1 complete
-Status: Phase 12 verified and complete
-Last activity: 2026-01-28 — Phase 12 verified, ready for Phase 13
+Phase: 13 of 16 (Stage 1-3 Corrections)
+Plan: 1 of 2 complete
+Status: In progress
+Last activity: 2026-01-28 — Completed 13-01-PLAN.md (sprite config corrections)
 
-Progress: [████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 20%
+Progress: [█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 25%
 
 ## Milestones Complete
 
@@ -26,7 +26,7 @@ Progress: [████░░░░░░░░░░░░░░░░░░░
 
 **v3.0 Structure:**
 - Phase 12: Title Screen Enhancements (5 requirements) - 1 plan complete
-- Phase 13: Stage 1-3 Corrections (7 requirements)
+- Phase 13: Stage 1-3 Corrections (7 requirements) - 1 of 2 plans complete
 - Phase 14: Stage 4 Static Hazards (4 requirements)
 - Phase 15: Stage 5 Falling Skulls (4 requirements)
 - Phase 16: Stage 6 Lava Platforms (3 requirements)
@@ -49,6 +49,10 @@ Recent v3.0 decisions (12-01):
 - 10-frame cycle rate for smooth color changes
 - Module-level animation state with reset function pattern
 
+Recent v3.0 decisions (13-01):
+- Fence inset 32px from each screen edge (LEFT_X=32, RIGHT_X=288)
+- Spike dimensions doubled to 32x16 matching C64 original
+
 ### Pending Todos
 
 None.
@@ -60,9 +64,9 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Phase 12 complete, verified
+Stopped at: Completed 13-01-PLAN.md
 Resume file: None
-Next phase: Phase 13 (Stage 1-3 Corrections)
+Next: 13-02-PLAN.md (level layout corrections)
 
 ---
-*Phase 12 complete and verified. Title screen now has rainbow color-cycling logo and demo walking Snoopy. Ready for Phase 13.*
+*Plan 13-01 complete. Fence positions and spike dimensions now match C64 original. Ready for Plan 13-02.*
