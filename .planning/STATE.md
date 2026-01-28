@@ -11,11 +11,11 @@ See: .planning/PROJECT.md (updated 2026-01-28)
 
 Milestone: v3.0 Extended Visual Accuracy
 Phase: 12 of 16 (Title Screen Enhancements)
-Plan: Ready to plan
-Status: Roadmap complete, ready for phase planning
-Last activity: 2026-01-28 — v3.0 roadmap created with 5 phases (12-16)
+Plan: 1 of 1 complete
+Status: Plan 12-01 complete
+Last activity: 2026-01-28 — Completed 12-01-PLAN.md (Title screen animation)
 
-Progress: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 5%
 
 ## Milestones Complete
 
@@ -25,13 +25,13 @@ Progress: [░░░░░░░░░░░░░░░░░░░░░░░
 | v2.0 | Visual Parity | 8-11 (18 plans) | 2026-01-27 |
 
 **v3.0 Structure:**
-- Phase 12: Title Screen Enhancements (5 requirements)
+- Phase 12: Title Screen Enhancements (5 requirements) - 1 plan complete
 - Phase 13: Stage 1-3 Corrections (7 requirements)
 - Phase 14: Stage 4 Static Hazards (4 requirements)
 - Phase 15: Stage 5 Falling Skulls (4 requirements)
 - Phase 16: Stage 6 Lava Platforms (3 requirements)
 
-**Coverage:** 23/23 requirements mapped ✓
+**Coverage:** 23/23 requirements mapped
 
 ## Accumulated Context
 
@@ -44,6 +44,11 @@ Recent v2.0 decisions:
 - Ternary sprite encoding (transparent/outline/fill)
 - Water renders before floor for correct z-order
 
+Recent v3.0 decisions (12-01):
+- 8-color rainbow palette from C64 colors for title screen cycling
+- 10-frame cycle rate for smooth color changes
+- Module-level animation state with reset function pattern
+
 ### Pending Todos
 
 None.
@@ -55,8 +60,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: v3.0 roadmap complete, ready to plan Phase 12
+Stopped at: Completed 12-01-PLAN.md
 Resume file: None
 
 ---
-*v3.0 Extended Visual Accuracy roadmap complete (5 phases). Next: /gsd:plan-phase 12*
+*Phase 12-01 complete. Title screen now has rainbow color-cycling logo and demo walking Snoopy.*
