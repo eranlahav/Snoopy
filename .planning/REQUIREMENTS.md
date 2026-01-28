@@ -33,10 +33,10 @@ Requirements for Extended Visual Accuracy milestone. Based on video analysis of 
 
 ### Stage 4 Corrections
 
-- [ ] **STG4-01**: Static hanging blue bars from ceiling (not falling lasers)
-- [ ] **STG4-02**: Blue bars at x=80, x=120, x=200, x=240
-- [ ] **STG4-03**: Bar dimensions: 8px wide × 40px tall
-- [ ] **STG4-04**: Small floor spike near right fence (x=280)
+- [x] **STG4-01**: Static hanging blue bars from ceiling (not falling lasers) ✓
+- [x] **STG4-02**: Blue bars at x=80, x=120, x=200, x=240 ✓
+- [x] **STG4-03**: Bar dimensions: 8px wide × 40px tall ✓
+- [x] **STG4-04**: Small floor spike near right fence (x=280) ✓
 
 ### Stage 5 Corrections
 
@@ -96,10 +96,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STG3-01 | Phase 13 | Complete |
 | STG3-02 | Phase 13 | Complete |
 | STG3-03 | Phase 13 | Complete |
-| STG4-01 | Phase 14 | Pending |
-| STG4-02 | Phase 14 | Pending |
-| STG4-03 | Phase 14 | Pending |
-| STG4-04 | Phase 14 | Pending |
+| STG4-01 | Phase 14 | Complete |
+| STG4-02 | Phase 14 | Complete |
+| STG4-03 | Phase 14 | Complete |
+| STG4-04 | Phase 14 | Complete |
 | STG5-01 | Phase 15 | Pending |
 | STG5-02 | Phase 15 | Pending |
 | STG5-03 | Phase 15 | Pending |
