@@ -51,10 +51,14 @@ export const LEVELS: Level[] = [
   {
     id: 4,
     name: 'GOOD LUCK SNOOPY',
-    hint: 'Moving triangle',
+    hint: 'Watch the bars',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'MOVING_SPIKE', x: 80, startX: 60, endX: 240, speed: 1.5 }
+      { type: 'HANGING_BAR', x: 80 },
+      { type: 'HANGING_BAR', x: 120 },
+      { type: 'HANGING_BAR', x: 200 },
+      { type: 'HANGING_BAR', x: 240 },
+      { type: 'SPIKE', x: 280 }
     ]
   },
   /**
