@@ -182,10 +182,10 @@ Plans:
   2. Skulls fall continuously at speed=2 (constant descent)
   3. New skulls spawn at configurable rate (~60 frames between spawns)
   4. Skull collision with player triggers death
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 15-01: TBD
+- [ ] 15-01-PLAN.md — FallingSkullSpawner entity and Level 5 conversion
 
 #### Phase 16: Stage 6 Lava Platforms
 **Goal**: Red water with dual moving platforms
@@ -221,7 +221,7 @@ Phases execute in numeric order: 12 → 13 → 14 → 15 → 16
 | 12. Title Screen Enhancements | v3.0 | 1/1 | Complete | 2026-01-28 |
 | 13. Stage 1-3 Corrections | v3.0 | 2/2 | Complete | 2026-01-28 |
 | 14. Stage 4 Static Hazards | v3.0 | 1/1 | Complete | 2026-01-28 |
-| 15. Stage 5 Falling Skulls | v3.0 | 0/? | Not started | - |
+| 15. Stage 5 Falling Skulls | v3.0 | 0/1 | Planned | - |
 | 16. Stage 6 Lava Platforms | v3.0 | 0/? | Not started | - |
 
 ---
