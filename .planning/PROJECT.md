@@ -8,39 +8,50 @@ A faithful web-based recreation of the 1984 Commodore 64 platformer "Snoopy" - a
 
 Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs - but running smoothly at modern resolutions so it can be enjoyed today.
 
-## Current Milestone: v2.0 Visual Parity
+## Current State
 
-**Goal:** Achieve pixel-perfect visual alignment with the original C64 game
+**Version:** v2.0 Visual Parity (shipped 2026-01-27)
 
-**Target features:**
-- Accurate Snoopy sprite (larger, detailed, authentic animation frames)
-- Correct background/floor colors (gray background, green floor)
-- Wooden fence decorations at screen edges
-- Blue water in pit areas
-- Black hazards with correct coloring (skulls with eyes, triangular spikes)
-- Title screen with original branding and logo
-- Level layout alignment with original positions
+The game is feature-complete with pixel-perfect visual alignment to the original C64 game.
+
+**Current codebase:**
+- 35 TypeScript files
+- 4,745 lines of code
+- All 20 original levels implemented
+- Visual parity verified against 8 original C64 screenshots
 
 ## Requirements
 
-### Validated (v1.0 Shipped)
+### Validated
 
-All v1.0 requirements have been implemented and validated. See archived requirements at `.planning/milestones/v1.0-REQUIREMENTS.md`.
+**v1.0 MVP (shipped 2026-01-26):**
+- ✓ Core engine with fixed 60fps timestep and dual-canvas rendering
+- ✓ Player character with authentic physics (GRAVITY=0.8, JUMP_FORCE=-10, WALK_SPEED=2)
+- ✓ All 20 original levels with data-driven JSON definitions
+- ✓ Complete entity system (moving spikes, elevators, lasers, platforms, gates)
+- ✓ Game state management (lives, score, level transitions, game over)
+- ✓ Audio system (The Entertainer chiptune, jump/walk/death SFX)
+- ✓ Special effects (invisible hazards, hidden player, dark mode)
+- ✓ Loop-back system (10% speed increase per completion)
+- ✓ QoL features (pause, mute, fullscreen)
 
-**Summary of v1.0 delivered:**
-- ✅ Core engine with fixed 60fps timestep and dual-canvas rendering
-- ✅ Player character with authentic physics (GRAVITY=0.8, JUMP_FORCE=-10, WALK_SPEED=2)
-- ✅ All 20 original levels with data-driven JSON definitions
-- ✅ Complete entity system (moving spikes, elevators, lasers, platforms, gates)
-- ✅ Game state management (lives, score, level transitions, game over)
-- ✅ Audio system (The Entertainer chiptune, jump/walk/death SFX)
-- ✅ Special effects (invisible hazards, hidden player, dark mode)
-- ✅ Loop-back system (10% speed increase per completion)
-- ✅ QoL features (pause, mute, fullscreen)
+**v2.0 Visual Parity (shipped 2026-01-27):**
+- ✓ PNG sprite system with pixel-perfect 25% scaling (135x255 → 34x64)
+- ✓ Authentic title screen with pixel art logo and animated Snoopy sprite
+- ✓ C64-accurate color palette (light gray background, green floor, blue water)
+- ✓ Black hazards with correct details (skulls with white eyes, triangle spikes)
+- ✓ Blue water rendering in pit areas with proper z-ordering
+- ✓ Brown wooden fences at screen edges
+- ✓ Level layout alignment verified against original screenshots
+- ✓ HUD matching original positioning
+
+See archived requirements:
+- `.planning/milestones/v1.0-REQUIREMENTS.md`
+- `.planning/milestones/v2.0-REQUIREMENTS.md`
 
 ### Active
 
-See `.planning/REQUIREMENTS.md` for v2.0 requirements.
+None — ready for next milestone planning.
 
 ### Out of Scope
 
@@ -71,7 +82,7 @@ See `.planning/REQUIREMENTS.md` for v2.0 requirements.
 - Audio frequency maps for procedural sound generation
 - Original C64 disk image (Snoopy-PD.d64) for reference
 - SID music file (Snoopy.sid) for "The Entertainer"
-- **Screenshots from original game** (Screenshots/ folder with 8 gameplay + 5 sprite references)
+- Screenshots from original game (Screenshots/ folder with 8 gameplay + 5 sprite references)
 
 **User Context:**
 - Played this game as a child on C64
@@ -95,14 +106,17 @@ See `.planning/REQUIREMENTS.md` for v2.0 requirements.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Web platform over desktop app | Easy to share, works everywhere, no installation needed | ✅ Validated |
-| 3x integer scaling (960x600) | Pixel-perfect rendering without blur | ✅ Validated |
-| Dual-canvas architecture | Native 320x200 game logic, upscaled display | ✅ Validated |
-| Keep original physics | The challenge and "feel" comes from stiff controls | ✅ Validated |
-| lockedVelocityX for jumps | Committed trajectory, no air control | ✅ Validated |
-| Per-note oscillators | Reliable WebAudio playback without drift | ✅ Validated |
-| Lazy AudioContext init | Browser autoplay policy compliance | ✅ Validated |
-| Speed multiplier system | 10% increase per loop maintains C64 behavior | ✅ Validated |
+| Web platform over desktop app | Easy to share, works everywhere, no installation needed | ✓ Validated |
+| 3x integer scaling (960x600) | Pixel-perfect rendering without blur | ✓ Validated |
+| Dual-canvas architecture | Native 320x200 game logic, upscaled display | ✓ Validated |
+| Keep original physics | The challenge and "feel" comes from stiff controls | ✓ Validated |
+| lockedVelocityX for jumps | Committed trajectory, no air control | ✓ Validated |
+| Per-note oscillators | Reliable WebAudio playback without drift | ✓ Validated |
+| Lazy AudioContext init | Browser autoplay policy compliance | ✓ Validated |
+| Speed multiplier system | 10% increase per loop maintains C64 behavior | ✓ Validated |
+| PNG sprites at 25% scale | Pixel-perfect rendering from high-res source | ✓ Validated |
+| Ternary sprite encoding | Transparent/outline/fill for multi-color sprites | ✓ Validated |
+| Water renders before floor | Correct z-order prevents edge bleeding | ✓ Validated |
 
 ---
-*Last updated: 2026-01-26 after v2.0 milestone start*
+*Last updated: 2026-01-28 after v2.0 milestone*
