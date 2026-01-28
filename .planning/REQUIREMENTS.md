@@ -17,19 +17,19 @@ Requirements for Extended Visual Accuracy milestone. Based on video analysis of 
 
 ### Stage 1 Corrections
 
-- [ ] **STG1-01**: Floor gap positioned at center of screen (~40px wide)
-- [ ] **STG1-02**: Fences positioned at x=32 and x=288 (inset from screen edges)
+- [x] **STG1-01**: Floor gap positioned at center of screen (~40px wide) ✓
+- [x] **STG1-02**: Fences positioned at x=32 and x=288 (inset from screen edges) ✓
 
 ### Stage 2 Corrections
 
-- [ ] **STG2-01**: Three static spikes at x=80, x=160, x=240
-- [ ] **STG2-02**: Spike dimensions: 32px wide × 16px tall
+- [x] **STG2-01**: Three static spikes at x=80, x=160, x=240 ✓
+- [x] **STG2-02**: Spike dimensions: 32px wide × 16px tall ✓
 
 ### Stage 3 Corrections
 
-- [ ] **STG3-01**: Blue water (#5050F0) renders in pit area
-- [ ] **STG3-02**: Brown moving raft platform over water
-- [ ] **STG3-03**: Black vertical support posts at water edges
+- [x] **STG3-01**: Blue water (#5050F0) renders in pit area ✓
+- [x] **STG3-02**: Brown moving raft platform over water ✓
+- [x] **STG3-03**: Black vertical support posts at water edges ✓
 
 ### Stage 4 Corrections
 
@@ -89,13 +89,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TITL-03 | Phase 12 | Complete |
 | TITL-04 | Phase 12 | Complete |
 | TITL-05 | Phase 12 | Complete |
-| STG1-01 | Phase 13 | Pending |
-| STG1-02 | Phase 13 | Pending |
-| STG2-01 | Phase 13 | Pending |
-| STG2-02 | Phase 13 | Pending |
-| STG3-01 | Phase 13 | Pending |
-| STG3-02 | Phase 13 | Pending |
-| STG3-03 | Phase 13 | Pending |
+| STG1-01 | Phase 13 | Complete |
+| STG1-02 | Phase 13 | Complete |
+| STG2-01 | Phase 13 | Complete |
+| STG2-02 | Phase 13 | Complete |
+| STG3-01 | Phase 13 | Complete |
+| STG3-02 | Phase 13 | Complete |
+| STG3-03 | Phase 13 | Complete |
 | STG4-01 | Phase 14 | Pending |
 | STG4-02 | Phase 14 | Pending |
 | STG4-03 | Phase 14 | Pending |

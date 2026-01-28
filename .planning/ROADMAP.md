@@ -156,8 +156,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 13-01-PLAN.md — Sprite config corrections (fence positions, spike dimensions)
-- [ ] 13-02-PLAN.md — Level data corrections (spike positions, water level, support posts)
+- [x] 13-01-PLAN.md — Sprite config corrections (fence positions, spike dimensions)
+- [x] 13-02-PLAN.md — Level data corrections (spike positions, water level, support posts)
 
 #### Phase 14: Stage 4 Static Hazards
 **Goal**: Replace falling lasers with static hanging blue bars from ceiling
@@ -219,7 +219,7 @@ Phases execute in numeric order: 12 → 13 → 14 → 15 → 16
 | 10. Level Layout Alignment | v2.0 | 5/5 | Complete | 2026-01-27 |
 | 11. Visual Verification | v2.0 | 5/5 | Complete | 2026-01-27 |
 | 12. Title Screen Enhancements | v3.0 | 1/1 | Complete | 2026-01-28 |
-| 13. Stage 1-3 Corrections | v3.0 | 0/2 | Planned | - |
+| 13. Stage 1-3 Corrections | v3.0 | 2/2 | Complete | 2026-01-28 |
 | 14. Stage 4 Static Hazards | v3.0 | 0/? | Not started | - |
 | 15. Stage 5 Falling Skulls | v3.0 | 0/? | Not started | - |
 | 16. Stage 6 Lava Platforms | v3.0 | 0/? | Not started | - |
