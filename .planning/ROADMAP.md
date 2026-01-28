@@ -168,10 +168,10 @@ Plans:
   2. Bars positioned at x=80, x=120, x=200, x=240 with correct dimensions (8x40)
   3. Small floor spike appears near right fence at x=280
   4. Player dies on contact with bars (touch detection works correctly)
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 14-01: TBD
+- [ ] 14-01-PLAN.md — Add HANGING_BAR hazard type and update Level 4
 
 #### Phase 15: Stage 5 Falling Skulls
 **Goal**: Continuous skull spawning system from top of screen
@@ -220,7 +220,7 @@ Phases execute in numeric order: 12 → 13 → 14 → 15 → 16
 | 11. Visual Verification | v2.0 | 5/5 | Complete | 2026-01-27 |
 | 12. Title Screen Enhancements | v3.0 | 1/1 | Complete | 2026-01-28 |
 | 13. Stage 1-3 Corrections | v3.0 | 2/2 | Complete | 2026-01-28 |
-| 14. Stage 4 Static Hazards | v3.0 | 0/? | Not started | - |
+| 14. Stage 4 Static Hazards | v3.0 | 0/1 | Not started | - |
 | 15. Stage 5 Falling Skulls | v3.0 | 0/? | Not started | - |
 | 16. Stage 6 Lava Platforms | v3.0 | 0/? | Not started | - |
 
