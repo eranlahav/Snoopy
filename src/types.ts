@@ -36,7 +36,9 @@ export type DynamicEntityType =
   | 'FALLING_OBJECT'
   | 'MOVING_GATE'
   | 'INVISIBLE_HAZARD'
-  | 'FALLING_SKULL';
+  | 'FALLING_SKULL'
+  | 'MOVING_BAR'
+  | 'MOVING_LOG';
 
 export type EntityType = HazardType | DynamicEntityType;
 
@@ -60,6 +62,8 @@ export interface EntityDef {
   spawnInterval?: number;   // For falling objects
   fallSpeed?: number;       // For falling objects
   maxSkulls?: number;       // For FALLING_SKULL spawner pool size
+  color?: string;           // Fill color for blocks (StaticBlock/MovingBlock)
+  stem?: boolean;           // StaticBlock pedestal: draw a thin stem below
 }
 
 // Level definition

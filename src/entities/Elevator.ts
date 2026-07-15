@@ -8,7 +8,7 @@
 
 import { DynamicEntity } from './DynamicEntity';
 import { EntityDef } from '../types';
-import { SCREEN, C64_COLORS } from '../constants';
+import { SCREEN, C64_COLORS, TIMING } from '../constants';
 
 type ElevatorState = 'IDLE' | 'RISING' | 'HOLD' | 'FALLING';
 
@@ -47,6 +47,8 @@ export class Elevator extends DynamicEntity {
 
   update(dt: number): void {
     const previousY = this.y;
+    // dt scaling lets the loop speed multiplier accelerate the lift
+    const step = this.speed * (dt / TIMING.PHYSICS_DT);
 
     switch (this.state) {
       case 'IDLE':
@@ -56,7 +58,7 @@ export class Elevator extends DynamicEntity {
 
       case 'RISING':
         // Move up toward yEnd
-        this.y -= this.speed;
+        this.y -= step;
         if (this.y <= this.yEnd) {
           this.y = this.yEnd;
           this.state = 'HOLD';
@@ -74,7 +76,7 @@ export class Elevator extends DynamicEntity {
 
       case 'FALLING':
         // Move down toward yStart
-        this.y += this.speed;
+        this.y += step;
         if (this.y >= this.yStart) {
           this.y = this.yStart;
           this.state = 'IDLE';
@@ -87,30 +89,9 @@ export class Elevator extends DynamicEntity {
   }
 
   render(ctx: CanvasRenderingContext2D): void {
-    const x = Math.floor(this.x);
-    const y = Math.floor(this.y);
-
-    // Draw elevator platform (simple rectangle)
-    ctx.fillStyle = C64_COLORS.FLOOR;
-    ctx.fillRect(x, y, this.width, this.height);
-
-    // Draw border for visibility
-    ctx.strokeStyle = C64_COLORS.BLACK;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x + 0.5, y + 0.5, this.width - 1, this.height - 1);
-
-    // Status indicator dot (center of elevator)
-    const indicatorX = x + this.width / 2 - 2;
-    const indicatorY = y + this.height / 2 - 2;
-    const indicatorSize = 4;
-
-    // Green = ready (IDLE), Yellow = holding/moving
-    if (this.state === 'IDLE') {
-      ctx.fillStyle = '#00AA00';  // Green - ready
-    } else {
-      ctx.fillStyle = '#AAAA00';  // Yellow - active/holding
-    }
-    ctx.fillRect(indicatorX, indicatorY, indicatorSize, indicatorSize);
+    // Flat blue platform (per video frames - no indicator)
+    ctx.fillStyle = C64_COLORS.BORDER_BLUE;
+    ctx.fillRect(Math.floor(this.x), Math.floor(this.y), this.width, this.height);
   }
 
   isLethal(): boolean {

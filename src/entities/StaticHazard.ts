@@ -75,8 +75,22 @@ export class StaticHazard {
 
   /**
    * Get bounding box for collision detection
+   *
+   * SPIKE sprites are triangles: the full 32x16 box would kill the
+   * player for touching empty corner pixels, making jumps nearly
+   * frame-perfect. Use a centered inset box that approximates the
+   * solid triangle mass instead.
    */
   getBounds(): Bounds {
+    if (this.type === 'SPIKE') {
+      return {
+        x: this.x + 8,
+        y: this.y + 4,
+        width: this.width - 16,
+        height: this.height - 4
+      };
+    }
+
     return {
       x: this.x,
       y: this.y,

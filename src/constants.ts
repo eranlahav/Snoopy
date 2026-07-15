@@ -2,10 +2,11 @@ export const SCREEN = {
   GAME_WIDTH: 320,
   GAME_HEIGHT: 200,
   GROUND_Y: 160,
-  TOP_BAR_HEIGHT: 15,
+  TOP_BAR_HEIGHT: 16,    // Two 8px text rows (C64 char rows)
+  BORDER: 16,            // C64-style screen border (native px per side)
   SCALE: 3,
-  DISPLAY_WIDTH: 960,
-  DISPLAY_HEIGHT: 600,
+  DISPLAY_WIDTH: 1056,   // (320 + 2*16) * 3
+  DISPLAY_HEIGHT: 696,   // (200 + 2*16) * 3
   DEATH_ZONE_Y: 180,
   TILE_WIDTH: 32,        // 320px / 10 tiles = 32px per tile
   TILE_COUNT: 10         // Number of tiles per level
@@ -32,12 +33,15 @@ export const C64_COLORS = {
 
   // Game-specific semantic aliases
   BACKGROUND: '#BBBBBB',      // Light gray (was cyan #70A4B2)
-  DARK_BACKGROUND: '#333333', // Dark grey for level 20
+  DARK_BACKGROUND: '#000000', // Black sky for level 20 "AT NIGHT" (per video)
   FLOOR: '#00CC55',           // C64 green (grass)
   FENCE: '#664400',           // Brown wooden fence
   HAZARD: '#000000',          // Black for skulls/spikes
-  LASER: '#0000AA',           // Blue laser beams
-  WATER: '#0000AA',           // Blue water in pits
+  LASER: '#CC4444',           // Red laser beams (per video frames)
+  WATER: '#7878DC',           // Blue-lavender pool (level 3, per video)
+  WATER_PINK: '#E09080',      // Salmon pool (level 6, per video)
+  BORDER_BLUE: '#4646C8',     // C64 border + HUD bar during gameplay
+  HUD_TEXT: '#1A1A88',        // Dark blue HUD text on the blue bar
 
   // Legacy (keep for any remaining references)
   HAZARD_RED: '#880000',
@@ -57,33 +61,22 @@ export const PHYSICS = {
 } as const;
 
 export const GAME_STATE = {
-  INITIAL_LIVES: 3,
-  LEVEL_COMPLETE_SCORE: 100
+  INITIAL_LIVES: 3
 } as const;
 
 /**
- * HUD positioning constants
+ * UI text constants
  *
- * Layout matches original C64 game:
- * - LIVES on far left
- * - Level name centered
- * - Score on far right
- * - All within 15px black top bar
- *
- * Font: 8px monospace approximates C64 character set
- * Verified against snoopy_1.png through snoopy_7.png
+ * 6px monospace fits two HUD text rows in the 16px top bar,
+ * approximating the C64 character set at this scale.
  */
 export const HUD = {
-  LIVES_X: 5,
-  SCORE_X: 315,
-  LEVEL_NAME_X: 160,
-  TEXT_Y: 10,
-  FONT: '8px monospace'
+  FONT: '6px monospace'
 } as const;
 
 export const TRANSITION = {
-  BLACK_DURATION: 500,    // 0.5s black screen before typing
-  CHAR_INTERVAL: 80,      // ms per character in typing effect
+  BLANK_DURATION: 400,    // Brief empty playfield before typing starts
+  CHAR_INTERVAL: 60,      // ms per character in typing effect
   POST_TYPING_WAIT: 500   // Wait after typing complete
 } as const;
 
@@ -98,22 +91,19 @@ export const AUDIO = {
 } as const;
 
 export const TITLE_SCREEN = {
-  // Colors (from C64 palette analysis)
-  HEADER_COLOR: '#C0C0C0',      // Light gray for header text
-  LOGO_OLIVE: '#6B8E23',        // Olive green for S, n, P, y
-  LOGO_YELLOW: '#DAA520',       // Gold/yellow for O, O
-  PROMPT_COLOR: '#C0C0C0',      // Light gray for prompt
-  CREDIT_COLOR: '#C0C0C0',      // Light gray for credit
+  // Colors (from C64 palette - matching original screenshot)
+  LOGO_GREEN: '#68A941',        // C64 green for S, n, P
+  LOGO_YELLOW: '#DDDD00',       // C64 yellow for O, O, y
 
   // Text positions (native 320x200 resolution)
-  HEADER_Y: 30,                 // "RADARSOFT PROUDLY PRESENTS:"
-  LOGO_Y: 60,                   // "SnOOPy" logo
-  PROMPT_Y: 110,                // "HIT ANY KEY TO START"
-  CREDIT_Y: 140,                // Copyright line
+  HEADER_Y: 20,                 // "RADARSOFT PROUDLY PRESENTS:"
+  LOGO_Y: 30,                   // "SnOOPy" logo (pixel art)
+  PROMPT_Y: 105,                // "HIT ANY KEY TO START"
+  CREDIT_Y: 120,                // Copyright line
 
-  // Sprite position (Snoopy below text)
-  SPRITE_X: 148,                // Centered horizontally (~320/2 - 24/2)
-  SPRITE_Y: 155,                // Below credit text
+  // Sprite position (Snoopy below text - adjusted for 34x64 scaled sprite)
+  SPRITE_X: 143,                // Centered horizontally (~320/2 - 34/2)
+  SPRITE_Y: 130,                // Below text, above bottom of screen
 
   // Text content
   HEADER_TEXT: 'RADARSOFT PROUDLY PRESENTS:',
@@ -122,5 +112,4 @@ export const TITLE_SCREEN = {
 
   // Font sizes
   HEADER_FONT: '8px monospace',
-  LOGO_FONT: '16px monospace',  // Larger for logo emphasis
 } as const;

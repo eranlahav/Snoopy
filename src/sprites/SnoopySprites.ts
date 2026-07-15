@@ -141,10 +141,14 @@ export const SNOOPY_DEAD: string[] = [
   '000000000111100000000000',  // Row 20: Ear bump top (now at bottom)
 ];
 
-// Sprite configuration
+// Sprite configuration (PNG sprites scaled to 25%)
+// PNG source files are 135x255, rendered at 25% = 34x64
 export const SPRITE_CONFIG = {
-  width: 24,
-  height: 21,
+  width: 34,    // Display width (135 / 4)
+  height: 64,   // Display height (255 / 4)
+  pngWidth: 135,   // Original PNG width
+  pngHeight: 255,  // Original PNG height
+  scale: 0.25,     // Scale factor (25%)
   walkFrameDuration: 100,  // ms per walk animation frame
 } as const;
 

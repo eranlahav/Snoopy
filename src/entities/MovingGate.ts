@@ -8,7 +8,7 @@
 
 import { DynamicEntity } from './DynamicEntity';
 import { EntityDef } from '../types';
-import { SCREEN } from '../constants';
+import { SCREEN, C64_COLORS, TIMING } from '../constants';
 
 export class MovingGate extends DynamicEntity {
   private startY: number;   // Closed position (down)
@@ -29,15 +29,17 @@ export class MovingGate extends DynamicEntity {
     this.speed = def.speed ?? 1;
   }
 
-  update(_dt: number): void {
+  update(dt: number): void {
+    // dt scaling lets the loop speed multiplier accelerate the gate
+    const step = this.speed * (dt / TIMING.PHYSICS_DT);
     if (this.movingUp) {
-      this.y -= this.speed;
+      this.y -= step;
       if (this.y <= this.endY) {
         this.y = this.endY;
         this.movingUp = false;
       }
     } else {
-      this.y += this.speed;
+      this.y += step;
       if (this.y >= this.startY) {
         this.y = this.startY;
         this.movingUp = true;
@@ -46,25 +48,14 @@ export class MovingGate extends DynamicEntity {
   }
 
   render(ctx: CanvasRenderingContext2D): void {
-    // Metal/iron gate appearance
-    ctx.fillStyle = '#4A4A4A';  // Dark gray
+    // Original: large ORANGE box (single flat C64 color)
+    ctx.fillStyle = C64_COLORS.ORANGE;
     ctx.fillRect(
       Math.floor(this.x),
       Math.floor(this.y),
       this.width,
       this.height
     );
-
-    // Vertical bars pattern
-    ctx.fillStyle = '#2A2A2A';  // Darker gray
-    for (let i = 4; i < this.width; i += 6) {
-      ctx.fillRect(
-        Math.floor(this.x) + i,
-        Math.floor(this.y),
-        2,
-        this.height
-      );
-    }
   }
 
   isLethal(): boolean {

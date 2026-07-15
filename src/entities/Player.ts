@@ -32,9 +32,9 @@ export class Player {
   // Speed multiplier for game loops (1.0 = normal, 1.1 = loop 2, etc.)
   private speedMultiplier: number = 1.0;
 
-  // Sprite dimensions (24x21 from bitmask data)
-  readonly width: number = 24;
-  readonly height: number = 21;
+  // Sprite dimensions (34x64 from PNG sprites scaled to 25%)
+  readonly width: number = 34;
+  readonly height: number = 64;
 
   // Animation state
   facingRight: boolean = true;
@@ -148,15 +148,9 @@ export class Player {
    * @param dt Delta time in milliseconds
    */
   updateAnimation(dt: number): void {
-    // Update facing direction only when grounded (preserve air direction)
-    if (this.isGrounded) {
-      if (this.velocityX > 0) {
-        this.facingRight = true;
-      } else if (this.velocityX < 0) {
-        this.facingRight = false;
-      }
-      // When velocityX is 0, keep current facing direction
-    }
+    // Original quirk: Snoopy ALWAYS faces right - walking left
+    // "moonwalks" (the C64 game never flips the sprite)
+    this.facingRight = true;
 
     // Cycle walk animation when walking
     if (this.state === PlayerState.WALK) {
@@ -298,6 +292,23 @@ export class Player {
     this.flashCount = 0;
     this.flashState = true;
     this._isFlipped = false;
+  }
+
+  /**
+   * Inset hitbox for LETHAL collisions (hazards, lasers, skulls).
+   *
+   * The 34x64 sprite box includes transparent padding and Snoopy's
+   * wide head; his legs (the part at floor-hazard height) are much
+   * narrower. Using the full box makes spike jumps nearly
+   * frame-perfect. Ground/platform collision still uses the full box.
+   */
+  getHazardBounds(): { x: number; y: number; width: number; height: number } {
+    return {
+      x: this.x + 7,
+      y: this.y + 4,
+      width: this.width - 14,
+      height: this.height - 4
+    };
   }
 
   // For collision detection

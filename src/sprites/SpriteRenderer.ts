@@ -245,7 +245,39 @@ export function initHazardCache(ctx: CanvasRenderingContext2D): void {
   );
   spriteCache.set('SKULL', skullSprite);
 
+  // Bright variants for the dark "AT NIGHT" level (20):
+  // the original inverts hazards to white so they contrast
+  const spikeBright = createSpriteFromBitmask(
+    SPIKE_SPRITE,
+    C64_COLORS.WHITE,
+    ctx,
+    HAZARD_CONFIG.spike.width,
+    HAZARD_CONFIG.spike.height
+  );
+  spriteCache.set('SPIKE_BRIGHT', spikeBright);
+
+  const skullBright = createSpriteFromBitmask(
+    SKULL_SPRITE,
+    C64_COLORS.BLACK,     // Eyes become black holes
+    ctx,
+    HAZARD_CONFIG.skull.width,
+    HAZARD_CONFIG.skull.height,
+    C64_COLORS.WHITE      // Body becomes white
+  );
+  spriteCache.set('SKULL_BRIGHT', skullBright);
+
   // Note: Pillars are rendered as fillRect, no bitmap needed
+}
+
+// Dark-mode flag: level 20 "AT NIGHT" swaps hazards to bright variants
+let hazardDarkMode = false;
+
+export function setHazardDarkMode(active: boolean): void {
+  hazardDarkMode = active;
+}
+
+export function isHazardDarkMode(): boolean {
+  return hazardDarkMode;
 }
 
 /**
@@ -253,6 +285,11 @@ export function initHazardCache(ctx: CanvasRenderingContext2D): void {
  * @param type Hazard type ('SPIKE' or 'SKULL')
  */
 export function getHazardSprite(type: string): ImageData | null {
+  // In dark mode ("AT NIGHT"), serve bright variants so hazards
+  // contrast against the dark background like the original
+  if (hazardDarkMode && (type === 'SPIKE' || type === 'SKULL')) {
+    return spriteCache.get(`${type}_BRIGHT`) || spriteCache.get(type) || null;
+  }
   return spriteCache.get(type) || null;
 }
 
@@ -306,7 +343,8 @@ export function renderPillar(
   width: number,
   height: number
 ): void {
-  ctx.fillStyle = '#000000';  // Black pillars
+  // White in dark mode so pillars stay visible ("AT NIGHT")
+  ctx.fillStyle = hazardDarkMode ? '#FFFFFF' : '#000000';
   ctx.fillRect(Math.floor(x), Math.floor(y), width, height);
 }
 

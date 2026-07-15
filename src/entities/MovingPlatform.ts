@@ -7,7 +7,7 @@
 
 import { DynamicEntity } from './DynamicEntity';
 import { EntityDef } from '../types';
-import { SCREEN } from '../constants';
+import { SCREEN, TIMING } from '../constants';
 
 export class MovingPlatform extends DynamicEntity {
   private startX: number;
@@ -47,21 +47,24 @@ export class MovingPlatform extends DynamicEntity {
     }
   }
 
-  update(_dt: number): void {
+  update(dt: number): void {
     // Store previous position for velocity calculation
     const prevX = this.x;
     const prevY = this.y;
 
+    // dt scaling lets the loop speed multiplier accelerate platforms
+    const step = this.speed * (dt / TIMING.PHYSICS_DT);
+
     if (this.direction === 'horizontal') {
       // Horizontal movement
       if (this.movingForward) {
-        this.x += this.speed;
+        this.x += step;
         if (this.x >= this.endX) {
           this.x = this.endX;
           this.movingForward = false;
         }
       } else {
-        this.x -= this.speed;
+        this.x -= step;
         if (this.x <= this.startX) {
           this.x = this.startX;
           this.movingForward = true;
@@ -70,13 +73,13 @@ export class MovingPlatform extends DynamicEntity {
     } else {
       // Vertical movement
       if (this.movingForward) {
-        this.y -= this.speed;  // Forward = up (toward end, which is lower Y)
+        this.y -= step;  // Forward = up (toward end, which is lower Y)
         if (this.y <= this.endY) {
           this.y = this.endY;
           this.movingForward = false;
         }
       } else {
-        this.y += this.speed;  // Backward = down
+        this.y += step;  // Backward = down
         if (this.y >= this.startY) {
           this.y = this.startY;
           this.movingForward = true;

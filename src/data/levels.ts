@@ -26,15 +26,21 @@ export const LEVELS: Level[] = [
     layout: [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],  // Pit in columns 4-5
     entities: []
   },
+  /**
+   * LEVEL 2: "JUMPING SNOOPY"
+   * Reference: Screenshots/stage 2.png
+   *
+   * Visual audit: TWO black triangles on the floor
+   * (~x58 and ~x188 in native 320px coordinates)
+   */
   {
     id: 2,
     name: 'JUMPING SNOOPY',
     hint: 'Time your jumps',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'SPIKE', x: 80 },   // Left third (quarter from left)
-      { type: 'SPIKE', x: 160 },  // Center (screen midpoint)
-      { type: 'SPIKE', x: 240 }   // Right third (quarter from right)
+      { type: 'SPIKE', x: 58 },   // Left triangle
+      { type: 'SPIKE', x: 188 }   // Center-right triangle
     ]
   },
   {
@@ -43,21 +49,32 @@ export const LEVELS: Level[] = [
     hint: 'Ride the raft',
     layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],  // Water pit in columns 2-5
     entities: [
+      // Pool spans x 64-192; endX keeps the raft's RIGHT edge (x+48)
+      // inside the pool at both extremes (per stage 3 reference shot)
       { type: 'MOVING_PLATFORM', x: 80, y: 140, width: 48, height: 10,
-        startX: 64, endX: 192, speed: 1.5, direction: 'horizontal' }
+        startX: 64, endX: 144, speed: 1.5, direction: 'horizontal' }
     ],
     hasWater: true  // Blue water fills the pit area
   },
+  /**
+   * LEVEL 4: "GOOD LUCK SNOOPY"
+   * Reference: Screenshots/stage 4.png
+   *
+   * Piston bars pump down from the ceiling into the walkway; the
+   * player times a walk under each raised bar. Bars are anti-phased
+   * (1st/3rd start raised, 2nd/4th start extended) so the rhythm
+   * alternates. Static spike guards the exit.
+   */
   {
     id: 4,
     name: 'GOOD LUCK SNOOPY',
     hint: 'Watch the bars',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'HANGING_BAR', x: 80 },
-      { type: 'HANGING_BAR', x: 120 },
-      { type: 'HANGING_BAR', x: 200 },
-      { type: 'HANGING_BAR', x: 240 },
+      { type: 'MOVING_BAR', x: 80, y: 16, speed: 1 },
+      { type: 'MOVING_BAR', x: 120, y: 96, speed: 1 },
+      { type: 'MOVING_BAR', x: 200, y: 16, speed: 1 },
+      { type: 'MOVING_BAR', x: 240, y: 96, speed: 1 },
       { type: 'SPIKE', x: 280 }
     ]
   },
@@ -88,10 +105,9 @@ export const LEVELS: Level[] = [
   /**
    * LEVEL 6: "IT'S POSSIBLE SNOOPY"
    *
-   * This is a moving platform dodge level (not water crossing)
-   * Platforms move horizontally - player jumps over them
-   * Solid floor is intentional - no pits needed
-   * Status: CORRECT as designed
+   * Original (per video): Frogger-style logs sliding along the
+   * FLOOR right-to-left; the player jumps over them against the
+   * flow of traffic. Not floating platforms.
    */
   {
     id: 6,
@@ -99,8 +115,10 @@ export const LEVELS: Level[] = [
     hint: 'Jump over the logs',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     entities: [
-      { type: 'MOVING_PLATFORM', x: 50, y: 120, width: 48, height: 10, startX: 0, endX: 280, speed: 2, direction: 'horizontal' },
-      { type: 'MOVING_PLATFORM', x: 180, y: 100, width: 48, height: 10, startX: 0, endX: 280, speed: 3, direction: 'horizontal' }
+      // Two logs, evenly spaced around the 360px wrap cycle, at a
+      // moderate speed — three fast logs left jump windows too tight
+      { type: 'MOVING_LOG', x: 120, speed: 1.5 },
+      { type: 'MOVING_LOG', x: 300, speed: 1.5 }
     ]
   },
   /**

@@ -46,44 +46,39 @@ export function getFloorTypeAtX(layout: number[], x: number): number {
 }
 
 /**
- * Check if a player-width span is over a pit
- * Checks both left and right edges of the player
+ * Check if a player's center point is over a pit
+ * Uses center-point collision for fair gameplay with larger sprites
  * @param layout The level's layout array
  * @param playerX Player's X position (left edge)
- * @param playerWidth Player's width (typically 16)
- * @returns true if ANY part of player is over a pit
+ * @param playerWidth Player's width
+ * @returns true if player CENTER is over a pit
  */
 export function isOverPit(
   layout: number[],
   playerX: number,
   playerWidth: number
 ): boolean {
-  // Check left edge
-  const leftTileType = getFloorTypeAtX(layout, playerX);
-
-  // Check right edge (minus 1 to stay within bounds)
-  const rightTileType = getFloorTypeAtX(layout, playerX + playerWidth - 1);
-
-  // Player is over pit if EITHER edge is over a pit (type 0)
-  return leftTileType === 0 || rightTileType === 0;
+  // Use center point for fair collision with any sprite size
+  const centerX = playerX + playerWidth / 2;
+  const centerTileType = getFloorTypeAtX(layout, centerX);
+  return centerTileType === 0;
 }
 
 /**
- * Check if player is standing on solid ground
+ * Check if player's center is on solid ground
+ * Uses center-point collision for fair gameplay with larger sprites
  * @param layout The level's layout array
  * @param playerX Player's X position
  * @param playerWidth Player's width
- * @returns true if player has solid ground under both edges
+ * @returns true if player CENTER is on solid ground
  */
 export function isOnSolidGround(
   layout: number[],
   playerX: number,
   playerWidth: number
 ): boolean {
-  const leftTileType = getFloorTypeAtX(layout, playerX);
-  const rightTileType = getFloorTypeAtX(layout, playerX + playerWidth - 1);
-
+  const centerX = playerX + playerWidth / 2;
+  const centerTileType = getFloorTypeAtX(layout, centerX);
   // Solid ground is type 1 or 2 (solid or spike-on-floor)
-  // Both edges must be on solid ground
-  return leftTileType !== 0 && rightTileType !== 0;
+  return centerTileType !== 0;
 }

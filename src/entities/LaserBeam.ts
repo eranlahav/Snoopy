@@ -1,9 +1,12 @@
 /**
  * LaserBeam - Timed on/off hazard for Levels 9 and 10
  *
- * Cycles between active (lethal, visible) and inactive (safe, invisible) states.
- * Shows warning flash 500ms before activation.
- * Spans full height from top bar to ground.
+ * Per video frames:
+ * - Level 9: thin RED vertical beams between small black emitter
+ *   nodes mounted at the ceiling and on the floor.
+ * - Level 10: horizontal beams near the floor between floor nodes
+ *   (the player must jump over the active beam).
+ * Emitter nodes are always visible; the beam cycles on/off.
  */
 
 import { DynamicEntity } from './DynamicEntity';
@@ -11,18 +14,36 @@ import { EntityDef } from '../types';
 import { SCREEN, C64_COLORS } from '../constants';
 
 const WARNING_DURATION = 500;  // 500ms warning flash before activation
-const BEAM_WIDTH = 4;          // Thin beam width
+const BEAM_THICKNESS = 2;      // Thin beam
+const NODE_SIZE = 5;           // Emitter node square
 
 export class LaserBeam extends DynamicEntity {
   private timer: number = 0;
   private interval: number;       // Total cycle time (ms)
   private activeDuration: number; // Time beam is ON (ms)
+  private readonly orientation: 'vertical' | 'horizontal';
 
   constructor(def: EntityDef) {
-    // Beam spans from top bar to ground
-    const beamHeight = SCREEN.GROUND_Y - SCREEN.TOP_BAR_HEIGHT;
+    // Compute geometry before the (required root-level) super call
+    const orientation = def.direction ?? 'vertical';
+    const geometry = orientation === 'vertical'
+      ? {
+          // Beam spans from below the HUD bar to the ground
+          x: def.x,
+          y: SCREEN.TOP_BAR_HEIGHT + NODE_SIZE,
+          width: BEAM_THICKNESS,
+          height: SCREEN.GROUND_Y - SCREEN.TOP_BAR_HEIGHT - NODE_SIZE * 2
+        }
+      : {
+          // Horizontal beam near the floor between def.x and def.endX
+          x: def.x,
+          y: def.y ?? (SCREEN.GROUND_Y - 8),
+          width: (def.endX ?? def.x + 100) - def.x,
+          height: BEAM_THICKNESS
+        };
 
-    super(def.x, SCREEN.TOP_BAR_HEIGHT, BEAM_WIDTH, beamHeight);
+    super(geometry.x, geometry.y, geometry.width, geometry.height);
+    this.orientation = orientation;
 
     // Defaults: 3s cycle, 1s active
     this.interval = def.interval ?? 3000;
@@ -54,32 +75,47 @@ export class LaserBeam extends DynamicEntity {
     return cyclePosition >= warningStart;
   }
 
+  private renderNodes(ctx: CanvasRenderingContext2D): void {
+    ctx.fillStyle = C64_COLORS.BLACK;
+    if (this.orientation === 'vertical') {
+      const nodeX = Math.floor(this.x + this.width / 2 - NODE_SIZE / 2);
+      // Ceiling node (just below HUD bar) and floor node
+      ctx.fillRect(nodeX, SCREEN.TOP_BAR_HEIGHT, NODE_SIZE, NODE_SIZE);
+      ctx.fillRect(nodeX, SCREEN.GROUND_Y - NODE_SIZE, NODE_SIZE, NODE_SIZE);
+    } else {
+      const nodeY = SCREEN.GROUND_Y - NODE_SIZE;
+      ctx.fillRect(Math.floor(this.x) - NODE_SIZE, nodeY, NODE_SIZE, NODE_SIZE);
+      ctx.fillRect(Math.floor(this.x + this.width), nodeY, NODE_SIZE, NODE_SIZE);
+    }
+  }
+
+  private renderBeam(ctx: CanvasRenderingContext2D): void {
+    ctx.fillRect(
+      Math.floor(this.x),
+      Math.floor(this.y),
+      this.width,
+      this.height
+    );
+  }
+
   render(ctx: CanvasRenderingContext2D): void {
+    // Emitter nodes are always visible
+    this.renderNodes(ctx);
+
     if (this.isActive()) {
-      // Active state: solid blue beam (matches C64 original)
-      ctx.fillStyle = C64_COLORS.LASER;  // #0000AA
-      ctx.fillRect(
-        Math.floor(this.x),
-        Math.floor(this.y),
-        this.width,
-        this.height
-      );
+      ctx.fillStyle = C64_COLORS.LASER;
+      this.renderBeam(ctx);
     } else if (this.isWarning()) {
-      // Warning state: flashing blue (toggle every 100ms)
+      // Warning state: flashing (toggle every 100ms)
       const flash = Math.floor(this.timer / 100) % 2 === 0;
       if (flash) {
-        ctx.fillStyle = C64_COLORS.LASER;  // #0000AA
-        ctx.globalAlpha = 0.5;  // Semi-transparent warning
-        ctx.fillRect(
-          Math.floor(this.x),
-          Math.floor(this.y),
-          this.width,
-          this.height
-        );
+        ctx.fillStyle = C64_COLORS.LASER;
+        ctx.globalAlpha = 0.5;
+        this.renderBeam(ctx);
         ctx.globalAlpha = 1.0;
       }
     }
-    // Inactive: nothing rendered (invisible)
+    // Inactive: only nodes rendered
   }
 
   isLethal(): boolean {
