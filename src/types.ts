@@ -3,6 +3,7 @@ export interface GameState {
 }
 
 export enum GameMode {
+  TITLE_SCREEN = 'TITLE_SCREEN',    // Initial state, shown before gameplay
   PLAYING = 'PLAYING',
   LEVEL_TRANSITION = 'LEVEL_TRANSITION',
   GAME_OVER = 'GAME_OVER',
@@ -24,7 +25,7 @@ export enum PlayerState {
 }
 
 // Entity types for level objects
-export type HazardType = 'SPIKE' | 'SKULL' | 'PILLAR';
+export type HazardType = 'SPIKE' | 'SKULL' | 'PILLAR' | 'HANGING_BAR';
 
 // Dynamic entity types (Phase 6 + Phase 7)
 export type DynamicEntityType =
@@ -34,7 +35,10 @@ export type DynamicEntityType =
   | 'MOVING_PLATFORM'
   | 'FALLING_OBJECT'
   | 'MOVING_GATE'
-  | 'INVISIBLE_HAZARD';
+  | 'INVISIBLE_HAZARD'
+  | 'FALLING_SKULL'
+  | 'MOVING_BAR'
+  | 'MOVING_LOG';
 
 export type EntityType = HazardType | DynamicEntityType;
 
@@ -57,6 +61,9 @@ export interface EntityDef {
   direction?: 'horizontal' | 'vertical';
   spawnInterval?: number;   // For falling objects
   fallSpeed?: number;       // For falling objects
+  maxSkulls?: number;       // For FALLING_SKULL spawner pool size
+  color?: string;           // Fill color for blocks (StaticBlock/MovingBlock)
+  stem?: boolean;           // StaticBlock pedestal: draw a thin stem below
 }
 
 // Level definition
@@ -70,4 +77,5 @@ export interface Level {
   hidePlayer?: boolean;    // Level 19: player sprite hidden but controls work
   hideHazards?: boolean;   // Level 13: static hazards hidden but collision active
   darkMode?: boolean;      // Level 20: dark background palette
+  hasWater?: boolean;      // True for water levels (pits show blue water)
 }

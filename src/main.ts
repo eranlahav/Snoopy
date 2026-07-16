@@ -2,21 +2,28 @@ import './style.css';
 import { Renderer, toggleFullscreen } from './engine/Renderer';
 import { GameLoop } from './engine/GameLoop';
 import { Input } from './engine/Input';
-import { SCREEN, C64_COLORS, TRANSITION, GAME_STATE, HUD } from './constants';
+import { SCREEN, C64_COLORS, TRANSITION, HUD } from './constants';
 import { Player } from './entities/Player';
 import { PlayerState, GameMode } from './types';
-import { initSpriteCache, initHazardCache, getPlayerSprite, renderSprite } from './sprites/SpriteRenderer';
+import { initSpriteCache, initHazardCache, initPngSpriteCache, getPlayerSprite, renderSprite, setHazardDarkMode } from './sprites/SpriteRenderer';
 import { LevelManager } from './systems/LevelManager';
 import { StaticHazard, createHazardsFromLevel } from './entities/StaticHazard';
 import { checkAABB, Bounds } from './systems/CollisionSystem';
 import { MovingPlatform } from './entities/MovingPlatform';
 import { Elevator } from './entities/Elevator';
 import { MovingGate } from './entities/MovingGate';
+import { FallingSkullSpawner } from './entities/FallingSkullSpawner';
 import { GameStateManager } from './systems/GameStateManager';
-import { renderHUD, renderGameOver } from './ui/HUD';
+import { renderGameOver } from './ui/HUD';
 import { AudioManager } from './audio/AudioManager';
 import { MusicPlayer } from './audio/MusicPlayer';
 import { playDeathSound } from './audio/SoundEffects';
+import {
+  renderTitleScreen,
+  updateTitleScreen,
+  resetTitleScreen
+} from './ui/TitleScreen';
+import { renderFences, loadFenceSprite } from './sprites/FenceSprites';
 
 const renderer = new Renderer('game');
 const input = new Input();
@@ -82,6 +89,7 @@ let transitionState: TransitionState = {
 // Load current level's hazards
 function loadCurrentLevel(): void {
   hazards = createHazardsFromLevel(levelManager.entities);
+  setHazardDarkMode(!!levelManager.currentLevel.darkMode);
   console.log(`Level ${levelManager.levelNumber}: ${levelManager.currentLevel.name}`);
   console.log(`  Hint: ${levelManager.currentLevel.hint}`);
   console.log(`  Hazards: ${hazards.length}`);
@@ -93,7 +101,7 @@ function updateTransition(dt: number): boolean {
 
   switch (transitionState.phase) {
     case 'BLACK':
-      if (transitionState.timer >= TRANSITION.BLACK_DURATION) {
+      if (transitionState.timer >= TRANSITION.BLANK_DURATION) {
         transitionState.phase = 'TYPING';
         transitionState.timer = 0;
         transitionState.displayedChars = 0;
@@ -128,6 +136,9 @@ function startTransition(levelName: string): void {
     displayedChars: 0
   };
   gameState.startTransition();
+  // Original: no music while the level name types out; it resumes
+  // from where it left off (never restarts)
+  musicPlayer?.pause();
 }
 
 function renderTransition(ctx: CanvasRenderingContext2D): void {
@@ -136,6 +147,7 @@ function renderTransition(ctx: CanvasRenderingContext2D): void {
   ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.GAME_HEIGHT);
 
   // Show typing text only during TYPING and WAIT phases
+  // Original types the level name at the TOP of the screen
   if (transitionState.phase === 'TYPING' || transitionState.phase === 'WAIT') {
     ctx.fillStyle = C64_COLORS.WHITE;
     ctx.font = HUD.FONT;
@@ -143,7 +155,7 @@ function renderTransition(ctx: CanvasRenderingContext2D): void {
     ctx.fillText(
       transitionState.levelName.substring(0, transitionState.displayedChars),
       SCREEN.GAME_WIDTH / 2,
-      SCREEN.GAME_HEIGHT / 2
+      20
     );
     ctx.textAlign = 'left';
   }
@@ -172,13 +184,58 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = bgColor;
   ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.GAME_HEIGHT);
 
-  // Draw black top bar (always black)
-  ctx.fillStyle = C64_COLORS.BLACK;
-  ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.TOP_BAR_HEIGHT);
-
-  // Draw floor
-  ctx.fillStyle = C64_COLORS.FLOOR;
+  // Draw water in pit areas ONLY for water levels (BEFORE floor - water underneath)
+  // Levels without hasWater flag show empty pit (background color shows through)
   const layout = levelManager.layout;
+  if (levelManager.currentLevel.hasWater) {
+    ctx.fillStyle = C64_COLORS.WATER;
+    for (let i = 0; i < layout.length; i++) {
+      if (layout[i] === 0) {  // Pit tile
+        const tileX = i * SCREEN.TILE_WIDTH;
+        ctx.fillRect(
+          tileX,
+          SCREEN.GROUND_Y,
+          SCREEN.TILE_WIDTH,
+          SCREEN.GAME_HEIGHT - SCREEN.GROUND_Y
+        );
+      }
+    }
+
+    // Draw black support posts at water pit edges (STG3-03)
+    let firstPit = -1;
+    let lastPit = -1;
+    for (let i = 0; i < layout.length; i++) {
+      if (layout[i] === 0) {
+        if (firstPit === -1) firstPit = i;
+        lastPit = i;
+      }
+    }
+
+    if (firstPit !== -1) {
+      ctx.fillStyle = C64_COLORS.BLACK;
+      const postWidth = 4;
+      const postHeight = 40;  // Extends above and below water line
+
+      // Left support post (at start of pit)
+      ctx.fillRect(
+        firstPit * SCREEN.TILE_WIDTH,
+        SCREEN.GROUND_Y - 20,
+        postWidth,
+        postHeight
+      );
+
+      // Right support post (at end of pit)
+      ctx.fillRect(
+        (lastPit + 1) * SCREEN.TILE_WIDTH - postWidth,
+        SCREEN.GROUND_Y - 20,
+        postWidth,
+        postHeight
+      );
+    }
+  }
+
+  // Draw floor tiles (solid ground - rendered OVER water)
+  ctx.fillStyle = C64_COLORS.FLOOR;
   for (let i = 0; i < layout.length; i++) {
     if (layout[i] !== 0) {
       const tileX = i * SCREEN.TILE_WIDTH;
@@ -190,6 +247,9 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
       );
     }
   }
+
+  // Draw fences (decorative, behind gameplay elements)
+  renderFences(ctx);
 
   // Draw hazards
   for (const hazard of hazards) {
@@ -208,21 +268,14 @@ function renderGameState(ctx: CanvasRenderingContext2D): void {
     renderSprite(ctx, sprite, player.x, player.y, player.isFlipped());
   }
 
-  // Draw HUD (lives, level name, score, loop count, level number)
-  renderHUD(
-    ctx,
-    gameState.lives,
-    gameState.score,
-    levelManager.currentLevel.name,
-    gameState.loopCount,
-    levelManager.levelNumber
-  );
+  // No in-game HUD: the original shows a clean playfield with no
+  // top bar, lives counter, or score (verified against video frames)
 }
 
 // Create player at starting position
 // Place on ground (GROUND_Y - sprite height for feet on ground)
 const STARTING_X = 20;
-const STARTING_Y = SCREEN.GROUND_Y - 16;
+const STARTING_Y = SCREEN.GROUND_Y - 64;  // 64 = SPRITE_CONFIG.height (PNG scaled to 25%)
 const player = new Player(STARTING_X, STARTING_Y);
 
 // Load initial level
@@ -235,28 +288,48 @@ function triggerDeath(): void {
   player.die();
 }
 
+// Game over -> title screen (original behavior: after losing all
+// lives the game returns to the title screen)
+const GAME_OVER_DURATION = 2500;
+let gameOverTimer = 0;
+
+function returnToTitleScreen(): void {
+  gameOverTimer = 0;
+  gameState.returnToTitle();
+  levelManager.reset();
+  loadCurrentLevel();
+  player.reset(STARTING_X, STARTING_Y);
+  player.setSpeedMultiplier(1.0);
+  musicPlayer?.setSpeedMultiplier(1.0);
+}
+
 // Key handlers
 document.addEventListener('keydown', async (e) => {
   // Initialize audio on first key press
   await initAudio();
 
-  // Game over - space to restart
-  if (gameState.mode === GameMode.GAME_OVER && e.code === 'Space') {
-    gameState.reset();
-    levelManager.reset();
-    loadCurrentLevel();
-    player.reset(STARTING_X, STARTING_Y);
+  // Title screen - any key starts the game
+  if (gameState.mode === GameMode.TITLE_SCREEN) {
+    resetTitleScreen();  // Reset animation state for next time
+    gameState.startGame();
+    startTransition(levelManager.currentLevel.name);
     return;
   }
 
-  // Debug: D for death (only when playing and not already dead)
-  if (e.code === 'KeyD' && gameState.mode === GameMode.PLAYING && player.state !== PlayerState.DEAD) {
+  // Game over - any key skips straight back to the title screen
+  if (gameState.mode === GameMode.GAME_OVER) {
+    returnToTitleScreen();
+    return;
+  }
+
+  // Debug: K for death (only when playing and not already dead)
+  // NOTE: must not use KeyD — D is WASD move-right (see Input.poll)
+  if (e.code === 'KeyK' && gameState.mode === GameMode.PLAYING && player.state !== PlayerState.DEAD) {
     triggerDeath();
   }
 
   // Debug: N for next level (only when playing)
   if (e.code === 'KeyN' && gameState.mode === GameMode.PLAYING) {
-    gameState.addScore(GAME_STATE.LEVEL_COMPLETE_SCORE);
     levelManager.nextLevel();
     loadCurrentLevel();
     startTransition(levelManager.currentLevel.name);
@@ -286,12 +359,21 @@ document.addEventListener('keydown', async (e) => {
 document.addEventListener('click', initAudio);
 
 function update(dt: number): void {
+  // Title screen animation updates
+  if (gameState.mode === GameMode.TITLE_SCREEN) {
+    updateTitleScreen(dt);
+    return;
+  }
+
   // Sync level number to game state
   gameState.setLevelNumber(levelManager.levelNumber);
 
-  // Handle game over - wait for space to restart
+  // Handle game over - show briefly, then return to title screen
   if (gameState.mode === GameMode.GAME_OVER) {
-    // Handled in key listener
+    gameOverTimer += dt;
+    if (gameOverTimer >= GAME_OVER_DURATION) {
+      returnToTitleScreen();
+    }
     return;
   }
 
@@ -301,6 +383,7 @@ function update(dt: number): void {
     if (complete) {
       gameState.endTransition();
       // Level already loaded when transition started
+      musicPlayer?.resume();
     }
     return;
   }
@@ -417,13 +500,10 @@ function update(dt: number): void {
     return;
   }
 
-  // Hazard collision
-  const playerBounds: Bounds = {
-    x: player.x,
-    y: player.y,
-    width: player.width,
-    height: player.height
-  };
+  // Hazard collision — uses the inset hazard hitbox (see
+  // Player.getHazardBounds) so lethal checks match visible pixels,
+  // not the sprite's transparent padding
+  const playerBounds: Bounds = player.getHazardBounds();
 
   for (const hazard of hazards) {
     if (checkAABB(playerBounds, hazard.getBounds())) {
@@ -437,6 +517,19 @@ function update(dt: number): void {
     if (entity.isLethal() && checkAABB(playerBounds, entity.getBounds())) {
       triggerDeath();
       return;
+    }
+  }
+
+  // Falling skull collision (multi-object check)
+  // FallingSkullSpawner manages multiple skulls, so we iterate each active skull's bounds
+  for (const entity of dynamicEntities) {
+    if (entity instanceof FallingSkullSpawner) {
+      for (const skullBounds of entity.getActiveSkullBounds()) {
+        if (checkAABB(playerBounds, skullBounds)) {
+          triggerDeath();
+          return;
+        }
+      }
     }
   }
 
@@ -459,9 +552,6 @@ function update(dt: number): void {
 
   // Level completion - reached right edge
   if (levelManager.isLevelComplete(player.x, player.width)) {
-    // Add score for completing level
-    gameState.addScore(GAME_STATE.LEVEL_COMPLETE_SCORE);
-
     // Check for game loop (completed level 20)
     if (levelManager.levelNumber === 20) {
       // Increment loop counter and speed
@@ -499,6 +589,13 @@ function update(dt: number): void {
 }
 
 function render(): void {
+  // Title screen renders its own content
+  if (gameState.mode === GameMode.TITLE_SCREEN) {
+    renderTitleScreen(renderer.ctx);
+    renderer.present();
+    return;
+  }
+
   // Transition renders its own screen
   if (gameState.mode === GameMode.LEVEL_TRANSITION) {
     renderTransition(renderer.ctx);
@@ -527,9 +624,26 @@ function render(): void {
 }
 
 const gameLoop = new GameLoop(update, render);
-gameLoop.start();
 
-console.log('Snoopy C64 Recreation - Phase 7');
+// Initialize game with async sprite loading
+async function initGame(): Promise<void> {
+  console.log('Loading PNG sprites...');
+  await Promise.all([
+    initPngSpriteCache(),
+    loadFenceSprite()
+  ]);
+  console.log('PNG sprites loaded!');
+
+  // Start game loop after sprites are ready
+  gameLoop.start();
+
+  console.log('Snoopy C64 Recreation - Phase 8');
+  console.log('Press any key to start!');
+}
+
+// Start initialization
+initGame().catch(err => {
+  console.error('Failed to initialize game:', err);
+});
 console.log('Arrow keys/WASD: Move | Space/Up/W: Jump');
 console.log('P: Pause | M: Mute | F: Fullscreen');
-console.log('D: Test death | N: Skip level');

@@ -17,6 +17,9 @@ import { LaserBeam } from '../entities/LaserBeam';
 import { MovingGate } from '../entities/MovingGate';
 import { FallingObject } from '../entities/FallingObject';
 import { InvisibleHazard } from '../entities/InvisibleHazard';
+import { FallingSkullSpawner } from '../entities/FallingSkullSpawner';
+import { MovingLog } from '../entities/MovingLog';
+import { MovingBar } from '../entities/MovingBar';
 
 export class LevelManager {
   private levels: Level[];
@@ -37,7 +40,8 @@ export class LevelManager {
     const dynamicTypes: DynamicEntityType[] = [
       'MOVING_SPIKE', 'ELEVATOR', 'LASER_BEAM',
       'MOVING_PLATFORM', 'FALLING_OBJECT', 'MOVING_GATE',
-      'INVISIBLE_HAZARD'
+      'INVISIBLE_HAZARD', 'FALLING_SKULL', 'MOVING_LOG',
+      'MOVING_BAR'
     ];
 
     return entities
@@ -58,6 +62,12 @@ export class LevelManager {
             return new FallingObject(def);
           case 'INVISIBLE_HAZARD':
             return new InvisibleHazard(def);
+          case 'FALLING_SKULL':
+            return new FallingSkullSpawner(def);
+          case 'MOVING_LOG':
+            return new MovingLog(def);
+          case 'MOVING_BAR':
+            return new MovingBar(def);
           default:
             throw new Error(`Unknown dynamic entity type: ${def.type}`);
         }

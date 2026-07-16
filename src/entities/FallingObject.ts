@@ -7,7 +7,8 @@
 
 import { DynamicEntity } from './DynamicEntity';
 import { EntityDef } from '../types';
-import { SCREEN } from '../constants';
+import { SCREEN, TIMING } from '../constants';
+import { isHazardDarkMode } from '../sprites/SpriteRenderer';
 
 export class FallingObject extends DynamicEntity {
   private spawnInterval: number; // Time between spawns (ms)
@@ -30,8 +31,8 @@ export class FallingObject extends DynamicEntity {
 
   update(dt: number): void {
     if (this.falling) {
-      // Fall down
-      this.y += this.fallSpeed;
+      // Fall down (dt-scaled so loop speed multiplier applies)
+      this.y += this.fallSpeed * (dt / TIMING.PHYSICS_DT);
 
       // Reset when below ground
       if (this.y > SCREEN.GROUND_Y + this.height) {
@@ -52,8 +53,10 @@ export class FallingObject extends DynamicEntity {
   render(ctx: CanvasRenderingContext2D): void {
     if (!this.falling) return;  // Don't render when waiting to spawn
 
-    // Render as a rock/debris
-    ctx.fillStyle = '#6B4423';  // Brown (rock color)
+    // Render as a rock/debris; bright in dark mode ("AT NIGHT")
+    // so hazards contrast against the dark background
+    const dark = isHazardDarkMode();
+    ctx.fillStyle = dark ? '#FFFFFF' : '#6B4423';
     ctx.fillRect(
       Math.floor(this.x),
       Math.floor(this.y),
@@ -62,7 +65,7 @@ export class FallingObject extends DynamicEntity {
     );
 
     // Simple detail
-    ctx.fillStyle = '#4A2F17';  // Darker brown
+    ctx.fillStyle = dark ? '#BBBBBB' : '#4A2F17';
     ctx.fillRect(
       Math.floor(this.x) + 2,
       Math.floor(this.y) + 2,

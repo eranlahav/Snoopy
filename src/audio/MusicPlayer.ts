@@ -1,35 +1,38 @@
 import { AudioManager } from './AudioManager';
-import { NOTE_FREQUENCIES, ENTERTAINER_MELODY } from './MusicData';
+import { NOTE_FREQUENCIES, MELODY_TRACK, BASS_TRACK, STEP_DURATION } from './MusicData';
 
-interface Note {
-  frequency: number;
-  duration: number;
+interface Voice {
+  track: string[];
+  wave: OscillatorType;
+  gain: number;
 }
 
 /**
- * MusicPlayer - plays chiptune melody using individual short notes
- * Each note is a separate oscillator that stops cleanly
- * More reliable than persistent oscillator approach
+ * MusicPlayer - tracker-style two-voice chiptune player.
+ *
+ * Both voices advance on a shared 16th-note step clock, so melody and
+ * bass stay locked together and loop as one pattern. Each note is a
+ * short-lived oscillator that stops cleanly (resilient WebAudio pattern).
+ *
+ * pause()/resume() preserve the step position - the original C64 game
+ * silences music during level-name typing and resumes from where it
+ * left off (it never restarts the tune).
  */
 export class MusicPlayer {
   private audio: AudioManager;
-  private sequence: Note[] = [];
-  private currentNoteIndex = 0;
+  private voices: Voice[] = [
+    { track: MELODY_TRACK, wave: 'square', gain: 0.22 },
+    { track: BASS_TRACK, wave: 'triangle', gain: 0.30 }
+  ];
+  private stepIndex = 0;
   private isPlaying = false;
+  private paused = false;
   private speedMultiplier = 1.0;
-  private _timeoutId: number | null = null; // Stored for potential cleanup
+  private _timeoutId: number | null = null;
   private masterGain: GainNode | null = null;
 
   constructor() {
     this.audio = AudioManager.getInstance();
-    this.loadMelody();
-  }
-
-  private loadMelody(): void {
-    this.sequence = ENTERTAINER_MELODY.map(([note, duration]) => ({
-      frequency: NOTE_FREQUENCIES[note],
-      duration
-    }));
   }
 
   async start(): Promise<void> {
@@ -37,7 +40,6 @@ export class MusicPlayer {
     this.isPlaying = true;
 
     try {
-      // Ensure context is ready
       const ok = await this.audio.ensureContext();
       if (!ok) {
         console.warn('Audio not available for music');
@@ -45,13 +47,14 @@ export class MusicPlayer {
         return;
       }
 
-      // Create master gain for music volume control
       const ctx = this.audio.context;
       this.masterGain = ctx.createGain();
       this.masterGain.gain.value = 0.2; // Music quieter than SFX
       this.masterGain.connect(this.audio.output);
 
-      this.playNextNote();
+      if (!this.paused) {
+        this.playStep();
+      }
     } catch (error) {
       console.warn('Music start failed:', error);
       this.scheduleRetry(2000);
@@ -66,17 +69,29 @@ export class MusicPlayer {
     }, delayMs);
   }
 
-  private playNextNote(): void {
-    if (!this.isPlaying) return;
+  /**
+   * Count how many '.' sustain cells follow a note to get its
+   * full duration in steps (wrapping is not needed - patterns
+   * never sustain across the loop boundary).
+   */
+  private noteDurationSteps(track: string[], index: number): number {
+    let steps = 1;
+    for (let i = index + 1; i < track.length && track[i] === '.'; i++) {
+      steps++;
+    }
+    return steps;
+  }
+
+  private playStep(): void {
+    if (!this.isPlaying || this.paused) return;
 
     try {
       const ctx = this.audio.context;
 
-      // Check context state
       if (ctx.state !== 'running') {
         this.audio.ensureContext().then(() => {
-          if (this.isPlaying) {
-            this._timeoutId = window.setTimeout(() => this.playNextNote(), 500);
+          if (this.isPlaying && !this.paused) {
+            this._timeoutId = window.setTimeout(() => this.playStep(), 500);
           }
         });
         return;
@@ -88,48 +103,53 @@ export class MusicPlayer {
         this.masterGain.connect(this.audio.output);
       }
 
-      const note = this.sequence[this.currentNoteIndex];
-      const scaledDuration = note.duration / this.speedMultiplier;
+      const scaledStep = STEP_DURATION / this.speedMultiplier;
       const now = ctx.currentTime;
 
-      // Create a new oscillator for this note
-      const osc = ctx.createOscillator();
-      osc.type = 'square';
-      osc.frequency.value = note.frequency;
+      for (const voice of this.voices) {
+        const cell = voice.track[this.stepIndex];
+        if (cell === '.' || cell === 'R') continue;
 
-      // Note envelope
-      const noteGain = ctx.createGain();
-      noteGain.gain.setValueAtTime(0.3, now);
-      noteGain.gain.exponentialRampToValueAtTime(0.1, now + scaledDuration * 0.6);
-      noteGain.gain.exponentialRampToValueAtTime(0.001, now + scaledDuration * 0.9);
+        const frequency = NOTE_FREQUENCIES[cell];
+        if (!frequency) continue;
 
-      osc.connect(noteGain);
-      noteGain.connect(this.masterGain);
+        const durationSteps = this.noteDurationSteps(voice.track, this.stepIndex);
+        const duration = durationSteps * scaledStep;
 
-      osc.start(now);
-      osc.stop(now + scaledDuration);
+        const osc = ctx.createOscillator();
+        osc.type = voice.wave;
+        osc.frequency.value = frequency;
 
-      // Cleanup
-      osc.onended = () => {
-        try {
-          osc.disconnect();
-          noteGain.disconnect();
-        } catch { /* ignore */ }
-      };
+        const noteGain = ctx.createGain();
+        noteGain.gain.setValueAtTime(voice.gain, now);
+        noteGain.gain.exponentialRampToValueAtTime(voice.gain * 0.4, now + duration * 0.7);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.95);
 
-      // Advance to next note
-      this.currentNoteIndex = (this.currentNoteIndex + 1) % this.sequence.length;
+        osc.connect(noteGain);
+        noteGain.connect(this.masterGain);
 
-      // Schedule next note
+        osc.start(now);
+        osc.stop(now + duration);
+
+        osc.onended = () => {
+          try {
+            osc.disconnect();
+            noteGain.disconnect();
+          } catch { /* ignore */ }
+        };
+      }
+
+      // Advance shared step clock (both tracks are the same length)
+      this.stepIndex = (this.stepIndex + 1) % this.voices[0].track.length;
+
       this._timeoutId = window.setTimeout(
-        () => this.playNextNote(),
-        scaledDuration * 1000
+        () => this.playStep(),
+        scaledStep * 1000
       );
 
     } catch (error) {
-      console.warn('Note error:', error);
-      // Try again after a delay
-      this._timeoutId = window.setTimeout(() => this.playNextNote(), 500);
+      console.warn('Music step error:', error);
+      this._timeoutId = window.setTimeout(() => this.playStep(), 500);
     }
   }
 
@@ -137,8 +157,28 @@ export class MusicPlayer {
     this.speedMultiplier = multiplier;
   }
 
+  /** Silence music but keep position (used during level transitions). */
+  pause(): void {
+    this.paused = true;
+    if (this._timeoutId !== null) {
+      window.clearTimeout(this._timeoutId);
+      this._timeoutId = null;
+    }
+  }
+
+  /** Resume from the exact step where pause() left off. */
+  resume(): void {
+    if (!this.paused) return;
+    this.paused = false;
+    if (this.isPlaying) {
+      this.playStep();
+    }
+  }
+
   stop(): void {
     this.isPlaying = false;
+    this.paused = false;
+    this.stepIndex = 0;
     if (this._timeoutId !== null) {
       window.clearTimeout(this._timeoutId);
       this._timeoutId = null;

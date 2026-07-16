@@ -7,8 +7,8 @@
 
 import { DynamicEntity } from './DynamicEntity';
 import { EntityDef } from '../types';
-import { SCREEN } from '../constants';
-import { getHazardSprite, renderSprite } from '../sprites/SpriteRenderer';
+import { SCREEN, TIMING } from '../constants';
+import { getHazardSprite, renderHazardSprite } from '../sprites/SpriteRenderer';
 import { HAZARD_CONFIG } from '../sprites/HazardSprites';
 
 export class MovingSpike extends DynamicEntity {
@@ -39,9 +39,11 @@ export class MovingSpike extends DynamicEntity {
     this.initialDirection = this.direction;
   }
 
-  update(_dt: number): void {
-    // Move in current direction (speed is per-frame, not per-ms for C64 feel)
-    this.x += this.speed * this.direction;
+  update(dt: number): void {
+    // Speed is per-frame for C64 feel; dt scaling lets the loop
+    // speed multiplier accelerate hazards (original speeds EVERYTHING up)
+    const frames = dt / TIMING.PHYSICS_DT;
+    this.x += this.speed * this.direction * frames;
 
     // Reverse at boundaries
     if (this.x >= this.endX) {
@@ -57,12 +59,26 @@ export class MovingSpike extends DynamicEntity {
     // Use existing spike sprite from HazardSprites
     const sprite = getHazardSprite('SPIKE');
     if (sprite) {
-      renderSprite(ctx, sprite, Math.floor(this.x), Math.floor(this.y), false);
+      renderHazardSprite(ctx, sprite, Math.floor(this.x), Math.floor(this.y), this.width, this.height);
     }
   }
 
   isLethal(): boolean {
     return true;  // Always kills on contact
+  }
+
+  /**
+   * Triangle-shaped hazard: use a centered inset box matching the
+   * solid triangle mass (same as StaticHazard SPIKE) so grazing the
+   * transparent corners doesn't kill the player.
+   */
+  getBounds() {
+    return {
+      x: this.x + 8,
+      y: this.y + 4,
+      width: this.width - 16,
+      height: this.height - 4
+    };
   }
 
   reset(): void {

@@ -2,60 +2,71 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-01-26)
+See: .planning/PROJECT.md (updated 2026-01-28)
 
-**Core value:** Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs - but running smoothly at modern resolutions
-**Current focus:** Milestone v2.0 Visual Parity
+**Core value:** Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs
+**Current focus:** v3.0 Extended Visual Accuracy — frame-accurate fidelity from video analysis
 
 ## Current Position
 
-Milestone: v2.0 Visual Parity
-Phase: 8 of 11 (Snoopy Sprite + Title Screen) - Not Started
-Status: Milestone initialized, ready to plan Phase 8
-Last activity: 2026-01-26 - Started v2.0 milestone
+Milestone: v3.0 Extended Visual Accuracy
+Phase: 15 of 16 (Stage 5 Falling Skulls) — COMPLETE
+Plan: 1 of 1 complete
+Status: Phase complete
+Last activity: 2026-01-28 — Completed 15-01-PLAN.md (falling skull spawner)
 
-Progress: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0%
+Progress: [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 40%
 
-## v2.0 Scope
+## Milestones Complete
 
-**Goal:** Pixel-perfect visual alignment with original C64 game
+| Version | Name | Phases | Shipped |
+|---------|------|--------|---------|
+| v1.0 | MVP | 1-7 (24 plans) | 2026-01-26 |
+| v2.0 | Visual Parity | 8-11 (18 plans) | 2026-01-27 |
 
-**Phases:**
-- Phase 8: Snoopy Sprite + Title Screen (11 requirements)
-- Phase 9: Colors + Decorations + Hazards (10 requirements)
-- Phase 10: Water + Level Layout Alignment (11 requirements)
-- Phase 11: Visual Verification Pass (verification)
+**v3.0 Structure:**
+- Phase 12: Title Screen Enhancements (5 requirements) - 1 plan complete
+- Phase 13: Stage 1-3 Corrections (7 requirements) - 2 of 2 plans complete
+- Phase 14: Stage 4 Static Hazards (4 requirements) - 1 of 1 plan complete
+- Phase 15: Stage 5 Falling Skulls (4 requirements) - 1 of 1 plan complete
+- Phase 16: Stage 6 Lava Platforms (3 requirements)
 
-**Reference Materials:**
-- Screenshots/snoopy_1-8.png (gameplay screenshots)
-- Screenshots/snoopy-sprite_1-5.png (sprite closeups)
-- YouTube video: https://www.youtube.com/watch?v=fAtX_UmBx1U
-
-## v1.0 Summary (Complete)
-
-**Delivered:** Faithful recreation of 1984 C64 Snoopy platformer
-
-**Stats:**
-- 7 phases, 29 plans
-- 28 TypeScript files
-- 3,703 lines of code
-- 109 git commits
-- 3 days (2026-01-24 → 2026-01-26)
-
-**Archives:**
-- `.planning/milestones/v1.0-ROADMAP.md`
-- `.planning/milestones/v1.0-REQUIREMENTS.md`
+**Coverage:** 23/23 requirements mapped
 
 ## Accumulated Context
 
-### Key Decisions (v1.0)
+### Key Decisions
 
-All decisions documented in `.planning/milestones/v1.0-ROADMAP.md`:
-- 3x integer scaling (960x600) for pixel-perfect rendering
-- Dual-canvas architecture for native resolution game logic
-- lockedVelocityX pattern for committed jump arcs
-- Per-note oscillators for reliable WebAudio playback
-- Speed multiplier = 1.0 + (loopCount * 0.1)
+See `.planning/PROJECT.md` for full decision log.
+
+Recent v2.0 decisions:
+- PNG sprites at 25% scale for pixel-perfect rendering
+- Ternary sprite encoding (transparent/outline/fill)
+- Water renders before floor for correct z-order
+
+Recent v3.0 decisions (12-01):
+- 8-color rainbow palette from C64 colors for title screen cycling
+- 10-frame cycle rate for smooth color changes
+- Module-level animation state with reset function pattern
+
+Recent v3.0 decisions (13-01):
+- Fence inset 32px from each screen edge (LEFT_X=32, RIGHT_X=288)
+- Spike dimensions doubled to 32x16 matching C64 original
+
+Recent v3.0 decisions (13-02):
+- Support posts at pit boundaries (firstPit and lastPit+1 edges)
+- Raft moves x=64 to x=192 at speed 1.5 for balanced gameplay
+
+Recent v3.0 decisions (14-01):
+- HANGING_BAR uses C64 blue (#0000AA) matching laser color
+- Bar dimensions 8x40 for narrow vertical bars from C64 original
+- Level 4 has static bars only (removed incorrect MOVING_SPIKE)
+
+Recent v3.0 decisions (15-01):
+- Skull spawn interval 1000ms (~60 frames at 60fps)
+- Fall speed 2 pixels per frame (not dt-based for C64 feel)
+- Object pool of 8 skulls for multi-skull collision
+- Spawn X range [40, 264] avoiding fence edges
 
 ### Pending Todos
 
@@ -67,9 +78,10 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-26
-Stopped at: v2.0 milestone initialized
+Last session: 2026-01-28
+Stopped at: Completed Phase 15 (Stage 5 Falling Skulls)
 Resume file: None
+Next phase: Phase 16 (Stage 6 Lava Platforms)
 
 ---
-*Next action: /gsd:plan-phase 8*
+*Phase 15 complete. FallingSkullSpawner entity added with object pool pattern. Level 5 now has continuous falling skulls at random X positions matching C64 original. Ready for Phase 16.*

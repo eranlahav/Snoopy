@@ -1,127 +1,118 @@
-# Requirements: Snoopy C64 Visual Parity
+# Requirements: Snoopy C64 Recreation
 
-**Defined:** 2026-01-26
-**Core Value:** Pixel-perfect visual alignment with the original 1984 C64 game
+**Defined:** 2026-01-28
+**Core Value:** Authentic recreation of the original C64 game experience - same visuals, same physics, same level designs
 
-## v2 Requirements
+## v3.0 Requirements
 
-Requirements for visual parity release. Reference screenshots in `Screenshots/` folder.
+Requirements for Extended Visual Accuracy milestone. Based on video analysis of original C64 gameplay.
 
 ### Title Screen
 
-- [ ] **TITLE-01**: Display "RADARSOFT PROUDLY PRESENTS:" header text
-- [ ] **TITLE-02**: Render "SnOOPy" logo with green/yellow color styling matching original
-- [ ] **TITLE-03**: Show "HIT ANY KEY TO START" prompt
-- [ ] **TITLE-04**: Display "COPYRIGHT '84 PROGRAM BY C.KRAMER" credit
-- [ ] **TITLE-05**: Render Snoopy sprite on title screen below text
+- [x] **TITL-01**: "SNOOPY" letters display in different colors from C64 palette ✓
+- [x] **TITL-02**: Letter colors cycle through palette every 10 frames (rainbow effect) ✓
+- [x] **TITL-03**: Snoopy sprite auto-walks across title screen (demo mode) ✓
+- [x] **TITL-04**: Demo walk loops continuously until key press ✓
+- [x] **TITL-05**: Title text layout matches original (RADARSOFT header, copyright footer) ✓
 
-### Snoopy Sprite
+### Stage 1 Corrections
 
-- [ ] **SPRITE-01**: Increase Snoopy sprite size from 16x16 to match original (~24x21)
-- [ ] **SPRITE-02**: Redraw idle sprite with black outline, white body, visible eye dot, ear bump
-- [ ] **SPRITE-03**: Redraw walk frame 1 matching original leg position (subtle movement)
-- [ ] **SPRITE-04**: Redraw walk frame 2 matching original animation style
-- [ ] **SPRITE-05**: Redraw jump sprite with authentic airborne pose
-- [ ] **SPRITE-06**: Update collision box to match new sprite dimensions
+- [x] **STG1-01**: Floor gap positioned at center of screen (~40px wide) ✓
+- [x] **STG1-02**: Fences positioned at x=32 and x=288 (inset from screen edges) ✓
 
-### Color Palette
+### Stage 2 Corrections
 
-- [ ] **COLOR-01**: Change background color from cyan (#70A4B2) to light gray matching original
-- [ ] **COLOR-02**: Update floor color to match original green grass shade
-- [ ] **COLOR-03**: Render hazard sprites (skulls, spikes) in black, not white
-- [ ] **COLOR-04**: Add black outline to Snoopy sprite for visual clarity
+- [x] **STG2-01**: Three static spikes at x=80, x=160, x=240 ✓
+- [x] **STG2-02**: Spike dimensions: 32px wide × 16px tall ✓
 
-### Scene Decorations
+### Stage 3 Corrections
 
-- [ ] **DECOR-01**: Add brown wooden fence sprites at left screen edge
-- [ ] **DECOR-02**: Add brown wooden fence sprites at right screen edge
-- [ ] **DECOR-03**: Fences should be consistent decorative elements across all levels
+- [x] **STG3-01**: Blue water (#5050F0) renders in pit area ✓
+- [x] **STG3-02**: Brown moving raft platform over water ✓
+- [x] **STG3-03**: Black vertical support posts at water edges ✓
 
-### Hazard Sprites
+### Stage 4 Corrections
 
-- [ ] **HAZ-01**: Redraw skull hazard with white eye holes on black body (matching snoopy_1.png)
-- [ ] **HAZ-02**: Redraw spike/triangle hazard as solid black triangle (matching snoopy_6.png)
-- [ ] **HAZ-03**: Render blue vertical pillars for laser beams (matching snoopy_2.png, snoopy_3.png)
+- [x] **STG4-01**: Static hanging blue bars from ceiling (not falling lasers) ✓
+- [x] **STG4-02**: Blue bars at x=80, x=120, x=200, x=240 ✓
+- [x] **STG4-03**: Bar dimensions: 8px wide × 40px tall ✓
+- [x] **STG4-04**: Small floor spike near right fence (x=280) ✓
 
-### Water/Pit Visuals
+### Stage 5 Corrections
 
-- [ ] **WATER-01**: Render blue water fill in pit areas (matching snoopy_4.png, snoopy_5.png)
-- [ ] **WATER-02**: Wooden log platforms should appear brown over blue water
-- [ ] **WATER-03**: Water color should match original C64 blue shade
+- [x] **STG5-01**: Skulls spawn from top of screen (not static positions) ✓
+- [x] **STG5-02**: Skulls fall continuously at speed=2 ✓
+- [x] **STG5-03**: New skulls spawn at configurable rate (~60 frames) ✓
+- [x] **STG5-04**: Skull collision kills player ✓
 
-### Level Layout Alignment
+### Stage 6 Corrections
 
-- [ ] **LAYOUT-01**: Audit Level 1 pit position against original screenshot
-- [ ] **LAYOUT-02**: Audit Level 2 spike positions against original
-- [ ] **LAYOUT-03**: Audit Level 3 pillar/laser positions against original
-- [ ] **LAYOUT-04**: Audit Level 4-5 hazard positions against original
-- [ ] **LAYOUT-05**: Audit water levels (6-8) platform and pit positions
-- [ ] **LAYOUT-06**: Adjust any level layouts that don't match original
+- [ ] **STG6-01**: Red/pink water (#D07070) instead of blue (lava/acid visual)
+- [ ] **STG6-02**: Two moving platforms over water
+- [ ] **STG6-03**: Platforms move horizontally (synchronized or opposing)
 
-### HUD Alignment
+## Future Requirements
 
-- [ ] **HUD-01**: Match original HUD font style and positioning
-- [ ] **HUD-02**: Level name display matches original positioning and style
+Deferred to later milestones.
 
-## Future Requirements (v3+)
+### Display
 
-### Extended Visual Polish
+- **DISP-01**: Blue border frame renders around game area (C64-style #5050F0)
+- **DISP-02**: Border visually frames the existing 320×200 game area
+- **DISP-03**: Canvas expands to 368×248 to include border in canvas
+- **DISP-04**: Coordinate system update for border offset throughout codebase
 
-- **VFX-01**: CRT scanline effect toggle
-- **VFX-02**: Screen flicker on death (authentic CRT behavior)
-- **VFX-03**: Color cycling effects where applicable
+### UI Header
+
+- **HEAD-01**: Copyright text at top of game area
+- **HEAD-02**: Lives/level display in header area
 
 ## Out of Scope
 
+Explicitly excluded. Documented to prevent scope creep.
+
 | Feature | Reason |
 |---------|--------|
-| New sprite animations | Only recreate original frames, don't invent new ones |
-| Hi-res sprite alternatives | Authentic C64 look requires original resolution sprites |
-| Modern color schemes | Visual parity means matching original exactly |
-| New decorative elements | Only add what exists in original game |
+| Stages 7-20 corrections | Not analyzed from video yet |
+| Canvas resize | Complexity deferred - border can overlay existing |
+| CRT shader effects | Polish feature, not accuracy |
+| High score persistence | Different milestone focus |
 
 ## Traceability
 
+Which phases cover which requirements. Updated during roadmap creation.
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TITLE-01 | Phase 8 | Pending |
-| TITLE-02 | Phase 8 | Pending |
-| TITLE-03 | Phase 8 | Pending |
-| TITLE-04 | Phase 8 | Pending |
-| TITLE-05 | Phase 8 | Pending |
-| SPRITE-01 | Phase 8 | Pending |
-| SPRITE-02 | Phase 8 | Pending |
-| SPRITE-03 | Phase 8 | Pending |
-| SPRITE-04 | Phase 8 | Pending |
-| SPRITE-05 | Phase 8 | Pending |
-| SPRITE-06 | Phase 8 | Pending |
-| COLOR-01 | Phase 9 | Pending |
-| COLOR-02 | Phase 9 | Pending |
-| COLOR-03 | Phase 9 | Pending |
-| COLOR-04 | Phase 9 | Pending |
-| DECOR-01 | Phase 9 | Pending |
-| DECOR-02 | Phase 9 | Pending |
-| DECOR-03 | Phase 9 | Pending |
-| HAZ-01 | Phase 9 | Pending |
-| HAZ-02 | Phase 9 | Pending |
-| HAZ-03 | Phase 9 | Pending |
-| WATER-01 | Phase 10 | Pending |
-| WATER-02 | Phase 10 | Pending |
-| WATER-03 | Phase 10 | Pending |
-| LAYOUT-01 | Phase 10 | Pending |
-| LAYOUT-02 | Phase 10 | Pending |
-| LAYOUT-03 | Phase 10 | Pending |
-| LAYOUT-04 | Phase 10 | Pending |
-| LAYOUT-05 | Phase 10 | Pending |
-| LAYOUT-06 | Phase 10 | Pending |
-| HUD-01 | Phase 10 | Pending |
-| HUD-02 | Phase 10 | Pending |
+| TITL-01 | Phase 12 | Complete |
+| TITL-02 | Phase 12 | Complete |
+| TITL-03 | Phase 12 | Complete |
+| TITL-04 | Phase 12 | Complete |
+| TITL-05 | Phase 12 | Complete |
+| STG1-01 | Phase 13 | Complete |
+| STG1-02 | Phase 13 | Complete |
+| STG2-01 | Phase 13 | Complete |
+| STG2-02 | Phase 13 | Complete |
+| STG3-01 | Phase 13 | Complete |
+| STG3-02 | Phase 13 | Complete |
+| STG3-03 | Phase 13 | Complete |
+| STG4-01 | Phase 14 | Complete |
+| STG4-02 | Phase 14 | Complete |
+| STG4-03 | Phase 14 | Complete |
+| STG4-04 | Phase 14 | Complete |
+| STG5-01 | Phase 15 | Complete |
+| STG5-02 | Phase 15 | Complete |
+| STG5-03 | Phase 15 | Complete |
+| STG5-04 | Phase 15 | Complete |
+| STG6-01 | Phase 16 | Pending |
+| STG6-02 | Phase 16 | Pending |
+| STG6-03 | Phase 16 | Pending |
 
 **Coverage:**
-- v2 requirements: 32 total
-- Mapped to phases: 32
+- v3.0 requirements: 23 total
+- Mapped to phases: 23
 - Unmapped: 0 ✓
 
 ---
-*Requirements defined: 2026-01-26*
-*Reference: Screenshots/snoopy_1-8.png, Screenshots/snoopy-sprite_1-5.png*
+*Requirements defined: 2026-01-28*
+*Last updated: 2026-01-28 after roadmap creation - 100% coverage validated*

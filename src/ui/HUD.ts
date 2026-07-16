@@ -1,47 +1,53 @@
+/**
+ * UI overlays for Snoopy C64 Recreation
+ *
+ * The original shows a two-line HUD bar at the top of the playfield
+ * (same blue as the screen border, so they blend together):
+ *   Line 1: (C) RADARSOFT 1984  PROGRAM BY C KRAMER
+ *   Line 2: LIVES: 3 LEVEL 01: LOOK OUT SNOOPY
+ * Verified against video frames (Screenshots/video-frames/).
+ */
 import { C64_COLORS, HUD as HUD_CONST, SCREEN } from '../constants';
 
+const LINE1 = '(C) RADARSOFT 1984  PROGRAM BY C KRAMER';
+
 /**
- * Render the in-game HUD (top bar)
- * Shows lives on left, level name centered, score on right
- * Optional loop count shows between level name and score when looping
+ * Build the second HUD line (the part that types out on transitions)
  */
-export function renderHUD(
+export function buildStatusLine(lives: number, levelNumber: number, levelName: string): string {
+  const nn = String(levelNumber).padStart(2, '0');
+  return `LIVES: ${lives} LEVEL ${nn}: ${levelName}`;
+}
+
+/**
+ * Render the top HUD bar.
+ * @param typedChars If provided, only that many characters of line 2 are
+ *                   shown (level-transition typing effect). Omit for full.
+ */
+export function renderTopBar(
   ctx: CanvasRenderingContext2D,
   lives: number,
-  score: number,
+  levelNumber: number,
   levelName: string,
-  loopCount?: number,
-  levelNumber?: number
+  typedChars?: number
 ): void {
-  ctx.fillStyle = C64_COLORS.WHITE;
+  // Bar background (same blue as border so they blend)
+  ctx.fillStyle = C64_COLORS.BORDER_BLUE;
+  ctx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.TOP_BAR_HEIGHT);
+
+  ctx.fillStyle = C64_COLORS.HUD_TEXT;
   ctx.font = HUD_CONST.FONT;
-
-  // Lives on left: "LIVES: 3"
   ctx.textAlign = 'left';
-  ctx.fillText(`LIVES: ${lives}`, HUD_CONST.LIVES_X, HUD_CONST.TEXT_Y);
 
-  // Show stage/level number after lives
-  if (levelNumber !== undefined) {
-    ctx.fillText(`STAGE ${levelNumber}`, 70, HUD_CONST.TEXT_Y);
+  // Line 1: copyright (always fully visible)
+  ctx.fillText(LINE1, 4, 7);
+
+  // Line 2: lives + level (types out during transitions)
+  let status = buildStatusLine(lives, levelNumber, levelName);
+  if (typedChars !== undefined) {
+    status = status.substring(0, typedChars);
   }
-
-  // Level name centered
-  ctx.textAlign = 'center';
-  ctx.fillText(levelName, HUD_CONST.LEVEL_NAME_X, HUD_CONST.TEXT_Y);
-
-  // Show loop indicator if looping (loop > 0)
-  // loopCount 0 = first playthrough (no display), loopCount 1 = "LOOP 2", etc.
-  if (loopCount && loopCount > 0) {
-    ctx.textAlign = 'right';
-    ctx.fillText(`LOOP ${loopCount + 1}`, SCREEN.GAME_WIDTH - 60, HUD_CONST.TEXT_Y);
-  }
-
-  // Score on right (pad with zeros for consistent width)
-  ctx.textAlign = 'right';
-  ctx.fillText(`${score}`, HUD_CONST.SCORE_X, HUD_CONST.TEXT_Y);
-
-  // Reset alignment for other rendering
-  ctx.textAlign = 'left';
+  ctx.fillText(status, 4, 14);
 }
 
 /**
@@ -58,6 +64,5 @@ export function renderGameOver(ctx: CanvasRenderingContext2D): void {
   ctx.font = HUD_CONST.FONT;
   ctx.textAlign = 'center';
   ctx.fillText('GAME OVER', SCREEN.GAME_WIDTH / 2, SCREEN.GAME_HEIGHT / 2);
-  ctx.fillText('PRESS SPACE TO RESTART', SCREEN.GAME_WIDTH / 2, SCREEN.GAME_HEIGHT / 2 + 15);
   ctx.textAlign = 'left';
 }

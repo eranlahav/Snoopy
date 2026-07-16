@@ -6,6 +6,9 @@ export class Renderer {
   private displayCanvas: HTMLCanvasElement;
   private displayCtx: CanvasRenderingContext2D;
 
+  // C64-style screen border: grey on title screen, blue in game
+  private borderColor: string = C64_COLORS.BACKGROUND;
+
   constructor(displayCanvasId: string) {
     // Get visible canvas
     this.displayCanvas = document.getElementById(displayCanvasId) as HTMLCanvasElement;
@@ -28,22 +31,25 @@ export class Renderer {
   }
 
   clear(): void {
-    // Fill with C64 cyan background
     this.gameCtx.fillStyle = C64_COLORS.BACKGROUND;
     this.gameCtx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.GAME_HEIGHT);
+  }
 
-    // Draw black top bar
-    this.gameCtx.fillStyle = C64_COLORS.BLACK;
-    this.gameCtx.fillRect(0, 0, SCREEN.GAME_WIDTH, SCREEN.TOP_BAR_HEIGHT);
+  setBorderColor(color: string): void {
+    this.borderColor = color;
   }
 
   present(): void {
-    // Scale game canvas to display canvas (pixel-perfect)
+    // C64-style border fills the display, playfield inset inside it
+    this.displayCtx.fillStyle = this.borderColor;
+    this.displayCtx.fillRect(0, 0, SCREEN.DISPLAY_WIDTH, SCREEN.DISPLAY_HEIGHT);
+
+    const inset = SCREEN.BORDER * SCREEN.SCALE;
     this.displayCtx.drawImage(
       this.gameCanvas,
-      0, 0,
-      SCREEN.DISPLAY_WIDTH,
-      SCREEN.DISPLAY_HEIGHT
+      inset, inset,
+      SCREEN.GAME_WIDTH * SCREEN.SCALE,
+      SCREEN.GAME_HEIGHT * SCREEN.SCALE
     );
   }
 }

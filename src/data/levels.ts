@@ -11,6 +11,14 @@ import { Level } from '../types';
  * Entity x positions are in native 320px coordinates
  */
 export const LEVELS: Level[] = [
+  /**
+   * LEVEL 1: "LOOK OUT SNOOPY"
+   * Reference: snoopy_7.png
+   *
+   * Visual audit: Pit in center-right area, ~2 tiles wide
+   * Layout columns 4-5 = x: 128-191 pixels
+   * Status: MATCHES original screenshot
+   */
   {
     id: 1,
     name: 'LOOK OUT SNOOPY',
@@ -18,59 +26,109 @@ export const LEVELS: Level[] = [
     layout: [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],  // Pit in columns 4-5
     entities: []
   },
+  /**
+   * LEVEL 2: "JUMPING SNOOPY"
+   * Reference: Screenshots/stage 2.png
+   *
+   * Visual audit: TWO black triangles on the floor
+   * (~x58 and ~x188 in native 320px coordinates)
+   */
   {
     id: 2,
     name: 'JUMPING SNOOPY',
     hint: 'Time your jumps',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'SPIKE', x: 80 },   // Column ~2.5
-      { type: 'SPIKE', x: 144 },  // Column ~4.5
-      { type: 'SPIKE', x: 208 }   // Column ~6.5
+      { type: 'SPIKE', x: 58 },   // Left triangle
+      { type: 'SPIKE', x: 188 }   // Center-right triangle
     ]
   },
   {
     id: 3,
     name: 'TAKE CARE SNOOPY',
-    hint: 'Watch the bars',
-    layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
+    hint: 'Ride the raft',
+    layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],  // Water pit in columns 2-5
     entities: [
-      { type: 'PILLAR', x: 100, height: 80, from: 'TOP' },
-      { type: 'PILLAR', x: 200, height: 60, from: 'BOTTOM' }
-    ]
+      // Pool spans x 64-192; endX keeps the raft's RIGHT edge (x+48)
+      // inside the pool at both extremes (per stage 3 reference shot)
+      { type: 'MOVING_PLATFORM', x: 80, y: 140, width: 48, height: 10,
+        startX: 64, endX: 144, speed: 1.5, direction: 'horizontal' }
+    ],
+    hasWater: true  // Blue water fills the pit area
   },
+  /**
+   * LEVEL 4: "GOOD LUCK SNOOPY"
+   * Reference: Screenshots/stage 4.png
+   *
+   * Piston bars pump down from the ceiling into the walkway; the
+   * player times a walk under each raised bar. Bars are anti-phased
+   * (1st/3rd start raised, 2nd/4th start extended) so the rhythm
+   * alternates. Static spike guards the exit.
+   */
   {
     id: 4,
     name: 'GOOD LUCK SNOOPY',
-    hint: 'Moving triangle',
+    hint: 'Watch the bars',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'MOVING_SPIKE', x: 80, startX: 60, endX: 240, speed: 1.5 }
+      { type: 'MOVING_BAR', x: 80, y: 16, speed: 1 },
+      { type: 'MOVING_BAR', x: 120, y: 96, speed: 1 },
+      { type: 'MOVING_BAR', x: 200, y: 16, speed: 1 },
+      { type: 'MOVING_BAR', x: 240, y: 96, speed: 1 },
+      { type: 'SPIKE', x: 280 }
     ]
   },
+  /**
+   * LEVEL 5: "BEWARE SNOOPY"
+   * Reference: Screenshots/stage 5.png
+   *
+   * Visual audit: Skulls falling from top of screen at different heights
+   * Screenshot proves continuous falling behavior (not static floor skulls)
+   * Status: CORRECTED to match C64 original falling skull behavior
+   */
   {
     id: 5,
     name: 'BEWARE SNOOPY',
-    hint: 'Watch the skulls',
+    hint: 'Falling skulls!',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  // Solid floor
     entities: [
-      { type: 'SKULL', x: 80 },
-      { type: 'SKULL', x: 140 },
-      { type: 'SKULL', x: 200 },
-      { type: 'SKULL', x: 260 }
+      {
+        type: 'FALLING_SKULL',
+        x: 0,  // X not used - spawner creates at random positions
+        spawnInterval: 1000,  // ~60 frames at 60fps
+        fallSpeed: 2,
+        maxSkulls: 8
+      }
     ]
   },
   // ===== LEVELS 6-12: Dynamic Entities (Phase 6) =====
+  /**
+   * LEVEL 6: "IT'S POSSIBLE SNOOPY"
+   *
+   * Original (per video): Frogger-style logs sliding along the
+   * FLOOR right-to-left; the player jumps over them against the
+   * flow of traffic. Not floating platforms.
+   */
   {
     id: 6,
     name: "IT'S POSSIBLE SNOOPY",
     hint: 'Jump over the logs',
     layout: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     entities: [
-      { type: 'MOVING_PLATFORM', x: 50, y: 120, width: 48, height: 10, startX: 0, endX: 280, speed: 2, direction: 'horizontal' },
-      { type: 'MOVING_PLATFORM', x: 180, y: 100, width: 48, height: 10, startX: 0, endX: 280, speed: 3, direction: 'horizontal' }
+      // Two logs, evenly spaced around the 360px wrap cycle, at a
+      // moderate speed — three fast logs left jump windows too tight
+      { type: 'MOVING_LOG', x: 120, speed: 1.5 },
+      { type: 'MOVING_LOG', x: 300, speed: 1.5 }
     ]
   },
+  /**
+   * LEVEL 7: "UP YOU GO SNOOPY"
+   * Reference: snoopy_4.png, snoopy_5.png
+   *
+   * Visual audit: Wide water pit with elevator
+   * Layout columns 2-5 = pit spans 4 tiles (128px)
+   * Status: MATCHES water level style
+   */
   {
     id: 7,
     name: 'UP YOU GO SNOOPY',
@@ -78,8 +136,17 @@ export const LEVELS: Level[] = [
     layout: [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
     entities: [
       { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.5 }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
+  /**
+   * LEVEL 8: "YOU CAN DO IT"
+   * Reference: snoopy_5.png
+   *
+   * Visual audit: Wide water pit with moving platforms
+   * Layout columns 2-7 = pit spans 6 tiles (192px)
+   * Status: MATCHES wider water level style
+   */
   {
     id: 8,
     name: 'YOU CAN DO IT',
@@ -88,7 +155,8 @@ export const LEVELS: Level[] = [
     entities: [
       { type: 'MOVING_PLATFORM', x: 64, y: 130, width: 48, height: 10, startX: 64, endX: 200, speed: 1.5, direction: 'horizontal' },
       { type: 'MOVING_PLATFORM', x: 150, y: 100, width: 48, height: 10, startX: 100, endX: 230, speed: 2, direction: 'horizontal' }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   {
     id: 9,
@@ -184,7 +252,8 @@ export const LEVELS: Level[] = [
     entities: [
       { type: 'ELEVATOR', x: 70, startY: 150, endY: 50, speed: 1.2 },
       { type: 'MOVING_PLATFORM', x: 150, y: 100, width: 48, height: 10, startX: 130, endX: 220, speed: 1.5, direction: 'horizontal' }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   {
     id: 18,
@@ -196,7 +265,8 @@ export const LEVELS: Level[] = [
       { type: 'MOVING_PLATFORM', x: 100, y: 120, width: 48, height: 10, startX: 96, endX: 192, speed: 2, direction: 'horizontal' },
       { type: 'FALLING_OBJECT', x: 200, spawnInterval: 2500, fallSpeed: 3.5 },
       { type: 'SPIKE', x: 250 }
-    ]
+    ],
+    hasWater: true  // Water crossing level
   },
   {
     id: 19,
